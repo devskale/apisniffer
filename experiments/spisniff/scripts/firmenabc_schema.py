@@ -64,9 +64,9 @@ GS_ENDE_BETEILIGUNGEN = 'Beteiligungen von'
 # lazy bis zum span-Ende.
 
 GS_ENTRY_RE = re.compile(
-    r'<a [^>]*?'                                    # (a/b) <a …
-    r'(?:href="(?P<slug>/[^"]+)")?[^>]*>'           #    href optional (b)
-    r'.*?'                                          #    icons/klassen dazwischen
+    r'<a [^>]*?'
+    r'href="(?P<slug>/[^"]+)"[^>]*>'           # href PFLICHT (für optional:
+    r'.*?'                                      #   GS_INVALID_LINK_RE nutzen)
     r'<span[^>]*>\s*(?P<name>[^<]{3,120}?)\s*</span>'  # der Name-span
     r'.*?</a>'                                      # bis </a>
     r'.*?Anteil:\s*'                                # … dann der Anteil
@@ -91,15 +91,20 @@ GS_NAME_TRASH = re.compile(
     re.IGNORECASE,
 )
 
-# Privatpersonen-Gesellschafter: „Privatperson" steht IM Text, danach der
-# Name, dann der Anteil. Struktur variabel — bewusst großzügig, Dedupe per
-# Name im Client (kein Doppel-Eintrag wenn Firma mit gleichem Namen existiert).
-# BEFUND: noch kein Fall live gesehen — Parser best-effort, bei Erstfund hier
-# verfeinern.
-GS_PERSON_RE = re.compile(
-    r'Privatperson\s*(?:</[^>]+>)?\s*(?:<[^>]+>\s*)*'
-    r'(?P<name>[^<]{3,80}?)\s*<'
-    r'.*?Anteil:\s*(?P<pct>[\d,.]+)\s*%',
+# Privatpersonen-Gesellschafter: <a href="/person/…">-Links (HBT-Befund
+# 2026-10-11: „Herr Berger Andreas“, „Herr Putz Marco“ — je 50 %). Name trägt
+# Anrede; slug beginnt mit /person/ → typ=person.
+# Das alte Text-Muster („Privatperson“ + Name) lieferte False-Positives
+# („Anteil: 50,00%“ als Name) und ist ersetzt.
+GS_PERSON_LINK_RE = re.compile(
+    r'<a [^>]*?'
+    r'href="(?P<slug>/person/[^"]+)"[^>]*'
+    r'(?:title="(?P<title>[^"]*)")?[^>]*>'
+    r'.*?'
+    r'<span[^>]*>\s*(?P<name>[^<]{3,120}?)\s*</span>'
+    r'.*?</a>'
+    r'.*?Anteil:\s*'
+    r'(?:€\s*(?P<eur>[\d.,]+)|(?P<pct>[\d,.]+)\s*%)',
     re.S,
 )
 

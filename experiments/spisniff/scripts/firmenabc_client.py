@@ -153,7 +153,7 @@ def detail(s: requests.Session, slug: str) -> dict:
         events.append((m.start(), 'firma', m))
     for m in S.GS_INVALID_LINK_RE.finditer(sec):
         events.append((m.start(), 'invalid', m))
-    for m in S.GS_PERSON_RE.finditer(sec):
+    for m in S.GS_PERSON_LINK_RE.finditer(sec):
         events.append((m.start(), 'person', m))
     for m in S.GS_ENTRY_OHNE_ANTEIL_RE.finditer(sec):
         # nur wenn nicht schon mit anteil gematcht (position dedupe später)
@@ -176,10 +176,13 @@ def detail(s: requests.Session, slug: str) -> dict:
             if not name or S.GS_NAME_TRASH.search(name):
                 continue
             pct, eur = S.pct_aus(m.group('pct'), m.group('eur'))
+            slug_g = m.group('slug')
             out.append({
-                'name': name, 'typ': 'firma', 'rolle': rolle,
+                'name': name,
+                'typ': 'person' if slug_g and slug_g.startswith('/person/') else 'firma',
+                'rolle': rolle,
                 'anteil_pct': pct, 'anteil_eur': eur,
-                'detail_slug': m.group('slug'),
+                'detail_slug': slug_g,
             })
         elif art == 'ohne_anteil':
             name = S.name_sauber(m.group('title') or m.group('name'))
@@ -192,16 +195,15 @@ def detail(s: requests.Session, slug: str) -> dict:
                 'anteil_pct': None, 'anteil_eur': None,
                 'detail_slug': m.group('slug'),
             })
-        elif art in ('invalid', 'person'):
+        elif art == 'invalid':
             name = S.name_sauber(m.group('name'))
             if name.lower().startswith('firma '):
                 name = name[6:].strip()
             if not name or any(g['name'] == name for g in out):
                 continue
-            pct, eur = S.pct_aus(m.group('pct') if art == 'person' else m.group('pct'),
-                                 None if art == 'person' else m.group('eur'))
+            pct, eur = S.pct_aus(m.group('pct'), m.group('eur'))
             out.append({
-                'name': name, 'typ': 'person' if art == 'person' else 'firma',
+                'name': name, 'typ': 'firma',
                 'rolle': rolle, 'anteil_pct': pct, 'anteil_eur': eur,
                 'detail_slug': None,
             })
