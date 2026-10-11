@@ -13,9 +13,32 @@
 | **rodney** (leer, about:blank) | 5 | ~400 MB | — | Start-Overhead allein |
 | **nodriver** (System-Chrome 155, headless) | 12 | **~1.500 MB** | ~0 (nutzt installiertes Chrome) | Python 3.14: Lib war kaputt (encoding-Bug, gepatcht) |
 | **chrome-headless-shell 155** (direkt, CDP) | 4 | **~420 MB** | 203 MB | offizielles Google-Binary, kein volles Chrome |
+| **rodney + chrome-headless-shell** ✅ getestet | 4 | **~480 MB** | 203 MB | via `ROD_CHROME_BIN`, alle Features grün |
+| **specter** (Excision, live gemessen) ✅ | 4–5 | **~470–540 MB** | 203 MB (shell) + venv | README-Angabe „~42 MB" = V8-Heap, NICHT Prozess-RSS |
 | **Camoufox** (nicht gemessen) | — | Firefox-typisch ~400–800 MB | **~500 MB** Binary | laut Doku (camoufox-pi: „~500 MB disk") |
-| **specter** (Kandidat, nicht gemessen) | — | **~180 MB** Standard / **~42 MB** Excision | chrome-headless-shell | laut eigener Bench — Excision-Mode schaltet Images/Audio/WebGL ab |
-| **curl_cffi** (kein Browser) | 1 | **~14 MB** | 6,4 MB wheel | TLS-Fingerprint reicht oft statt Browser |
+| **curl_cffi + node-Solver** ✅ getestet | 1 (+node kurzlebig) | **14 MB Python + 38 MB node-Peak** | 6,4 MB wheel | löst die FirmenABC-Challenge komplett headless |
+
+## Live-Tests 2026-10-11 (specter + curl_cffi nachgemessen)
+
+### specter (v0.1.0, GitHub-Klon, venv-Install)
+- Install: reibungslos (`pip install -e .` + `python -m specter install`
+  lädt chrome-headless-shell 155 selbst)
+- **Anti-Bot-Test FirmenABC: BESTANDEN** — lädt die Challenge-Seite, löst sie
+  im Browser, danach Detail-Seite mit `Anteil: 100,00%` ✅
+  (Homepage → 5 s warten → Detail-Seite → `document.body.innerText.includes('Anteil')` = true)
+- RAM real: **~470–540 MB** (Standard wie Excision — die „42 MB" aus dem
+  76 README sind der V8-JS-Heap, nicht der Prozess-Baum)
+- Nav: ~100–300 ms pro Seite (nach Pool-Warmup)
+- AXTree-Snapshot: 124–141 Nodes / ~8 KB Text für firmenabc.at — LLM-lesbar
+- Stolperer: junge API, `ProcessPool.shutdown()` (nicht `.stop()`),
+  `get_page_text` liefert Readability-Extrakt (Cookie-Banner stört),
+  `session.send("Runtime.evaluate", …)` mit `returnByValue: True` nötig
+
+### curl_cffi + node-Solver (der Champion)
+- **14 MB Python-RSS + 38 MB node-Peak (kurzlebig)** — kein Browser
+- FirmenABC komplett: Challenge lösen (61 ms) + Detail-Seite mit Anteil
+  (**239 ms total**)
+- Skaliert parallel (N Prozesse, kein Shared-State-Problem)
 
 ## Einordnung
 
@@ -49,16 +72,27 @@ Rust/Python-Harness GENAU für „slim agent browser" gebaut:
 - CreepJS-Trust 100 % (stealth!), 429/403-Auto-Rotation
 - Junge Codebase (2026), keine Releases getestet — Risiko
 
-## Empfehlung für „slim agent browser"
+## Empfehlung für „slim agent browser" (final, nach Live-Tests)
 
 ```
-Nur fetchen, kein JS nötig      → curl_cffi (14 MB) — 90 % der Fälle
-Slim + Seiten-JS + Agent-Antrieb → specter ausprobieren (42–180 MB)
-                                 ODER chrome-headless-shell + eigenes dünnes CLI
-Rodney weiter nutzen, wenn      → Persistenz/CI/PDFs/Formulare zählen und
-                                   660 MB ok sind (Mac mit 16 GB: irrelevant)
-nodriver                        → nur wenn Stealth zwingend (1,5 GB!)
+1. curl_cffi + node-Solver   → 14–50 MB, kein Browser. Löst sogar
+   JS-Challenges (FirmenABC-Beweis). IMMER zuerst probieren — 90 %+ der Fälle.
+2. specter                    → ~500 MB real, ABER: besteht Anti-Bot-Tests
+   (FirmenABC-Challenge im Browser gelöst!), LLM-native AXTree-Snapshots,
+   100 ms-Nav. Der beste „agent browser", wenn ein echter Browser nötig ist.
+   Jung (v0.1.0) — API kann sich noch ändern.
+3. rodney + chrome-headless-shell → ~480 MB, via ROD_CHROME_BIN (bereits
+   eingerichtet). Bewährte CLI/Sessions/PDFs — wenn rodneys Werkzeugkasten
+   zählt.
+4. rodney (rod-Chromium)      → ~660 MB — nur noch fallback, kein Grund
+   gegen Variante 3.
+5. nodriver                   → ~1.500 MB — nur wenn Stealth zwingend
+   (und selbst dann ist specter die bessere Wahl: bestand denselben Test).
 ```
+
+**Klare Empfehlung:** curl_cffi zuerst, specter wenn Browser, rodney+chs
+für CI/PDF/Formular-Automatisierung. nodriver ist obsolet für unseren
+Use-Case (schwerer UND kaputt auf Python 3.14).
 
 ### Konkreter Pfad für rodney selbst (falls slim gewünscht)
 
