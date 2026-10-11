@@ -219,3 +219,19 @@ Potential APIs to discover:
 ---
 
 *Last updated: 2026-06-19*
+
+---
+
+## Neue Befunde (2026-10) — dokumentiert in experiments/spisniff/
+
+| API | Base URL | Auth | Doku | Status |
+|-----|----------|------|------|--------|
+| **FirmenABC** | `firmenabc.at` | Anti-Bot (JS-Challenge) — headless gelöst: curl_cffi + node-Solver | [experiments/spisniff/2026-10-11-firmenabc/](experiments/spisniff/2026-10-11-firmenabc/) | ✅ Complete — Gesellschafter + Anteil %, FN, UID, Bilanz; Client + Tests 7/7 grün |
+| **FALTER Events** | `falter.at/events/suche` | Open (GET-Query) | [experiments/spisniff/2026-10-12-falter-events/](experiments/spisniff/2026-10-12-falter-events/) | ✅ Complete — filterbare Eventliste (span, katid, region, is_free, …) + Detailseiten mit schema.org/Event-Microdata |
+
+**FALTER Events Kernpunkte:**
+- `GET /events/suche?region=Wien&is_free=true&katid[0]=22&span=2026-10-12:2026-10-12` — serverseitig gefiltert, 16/Seite, `page=N` (404 über letzter Seite)
+- `span=START:ENDE` (Doppelpunkt!), `katid[N]` Array-Notation, Bools als `true`
+- Alternativ: Livewire v3 POST an `/livewire-{hash}/update` (Endpoint in `window.livewireScriptConfig.uri`, CSRF nötig) — nur nötig, wenn GET nicht reicht
+- `termintypid` (Vernissage) wirkt **nicht** (Server-seitig ohne Funktion)
+- Tool: `fetch_events.py` (GET-Weg, Pagination, Detail-Extraktion inkl. Beschreibung)

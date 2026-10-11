@@ -77,14 +77,35 @@ Form-Submit** → 404 (TYPO3 validiert den Request-Kontext / fehlende Parameter)
 - Kombiniert mit Bilanzdaten (Eigenkapital, Bilanzgewinn) → Beteiligungswert abschätzbar
 - 800.000+ Firmen (laut Eigenwerbung)
 
-## Offene Punkte / nächste Schritte
+## Headless-Client (Stand 2026-10-11): komplett ohne Browser ✅
 
-- [ ] `sweet-cookie` + curl replay testen (Challenge-Cookie extrahierbar?)
+Der Workflow oben (surf eval) war der Befund-Weg. Produktionsspur ist jetzt **komplett headless**:
+
+| Baustein | Datei | Zweck |
+|----------|-------|-------|
+| Client | `../scripts/firmenabc_client.py` | curl_cffi (Chrome-TLS-Impersonation) + Challenge-Solver, CLI: `lookup("OMV ...")`, `detail(slug)`, `search(q)` |
+| Challenge-Solver | `../scripts/firmenabc_solver.js` | node vm-Sandbox führt das Anti-Bot-JS aus → Cookie-Zeile |
+| Parser | `../scripts/firmenabc_schema.py` | alle HTML-Parsing-Regexes (Name, FN, UID, Gesellschafter, Anteile, Bilanz) |
+| Personen | `../scripts/firmenabc_person.py` | Personen-Suche (z.B. GF einer Firma) |
+| Tests | `../scripts/firmenabc_tests.py` | Smoke: `python3 firmenabc_tests.py` → 7 Fixtures (OMV, Red Bull, STRABAG, Person) — **Stand 2026-10-12: 7/7 grün** |
+
+```bash
+cd experiments/spisniff/scripts
+python3 firmenabc_client.py "STRABAG AG" --fn "61689 w"   # Detail mit Gesellschaftern
+python3 firmenabc_tests.py                                  # Smoke
+```
+
+**Anti-Bot-Lösung:** curl_cffi `impersonate="chrome"` reicht für TLS-Fingerprint; die JS-Challenge
+löst der node-Solver (vm-Sandbox, kein Browser). Danach Session-Cookie setzen → alle Endpoints offen.
+
+## Offene Punkte / nächste Schungen
+
+- [x] ~~Parser-Script: HTML → JSON~~ (firmenabc_client.py + schema)
+- [x] ~~Headless ohne Browser~~ (curl_cffi + node-Solver)
 - [ ] Pagination-Crawl über alle Treffer (pointer-Parameter)
-- [ ] Parser-Script: HTML → JSON (Name, FN, Gesellschafter[], Anteile[], Bilanz)
 - [ ] Kette crawlen: Gesellschafter-Firma → eigene Detail-Seite → rekursiv
-- [ ] Rate-Limits austesten (wie schnell hintereinander geht fetch?)
-- [ ] Firmensuche nach Branche (`whatIndustry`-Parameter) erkunden
+- [ ] Rate-Limits austesten
+- [ ] Firmensuche nach Branche (`whatIndustry`-Parameter)
 
 ## Captures
 
