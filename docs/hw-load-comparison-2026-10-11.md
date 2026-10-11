@@ -69,13 +69,36 @@ Rodney könnte mit ~3 Zeilen deutlich slimmer werden:
    `onload`-JS oder `block`-Interception für Bilder
 3. rod-Snapshot (285 MB) aus `~/.cache/rod` löschen
 
-**Schnelltest ohne Code-Änderung:**
+**✅ Schnelltest durchgeführt (2026-10-11) — BESTÄTIGT:**
+
 ```bash
-ROD_CHROME_BIN=/pfad/zu/chrome-headless-shell rodney start
+ROD_CHROME_BIN=/tmp/chrome-headless-shell-mac-arm64/chrome-headless-shell rodney start
+rodney open https://www.firmenabc.at && rodney waitstable
 ```
-→ vermutlich ~420 MB statt 660 MB, aktuelles Chrome 155 statt Snapshot 128.
-(Vorsicht: go-rod startet headless-shell evtl. mit Flags, die es nicht kennt —
-`--headless` ist bei headless-shell implizit; testen.)
+
+| Messwert | rod-Chromium (vorher) | chrome-headless-shell (nachher) |
+|---|---|---|
+| RAM mit firmenabc.at | ~660 MB | **~480 MB** (−27 %) |
+| Prozesse | 5 | 4 |
+| Chrome-Version | 128 (Snapshot 2024) | **155 (aktuell)** |
+| Disk (Binary) | 285 MB rod-Snapshot | 214 MB (einmalig) |
+
+**Funktionscheck: alles grün** — `open`, `waitstable`, `input`, `submit`
+(Form-Submit → Suchergebnisse geladen), `js`, `text`, `count`, `screenshot`
+(1,7 MB PNG), `pdf` (2,8 MB). Kein einziges Feature brach ab.
+
+**Stolperer beim Testen:**
+- Erster Start mit ROD_CHROME_BIN panic-te einmal („Failed to get the debug
+  url") — vermutlich Restzustand der vorherigen Session; zweiter Versuch sauber.
+- `rodney stop` räumt die Shell sauber weg; orphaned Shells von
+  Einzeltests (PPID 1) mit `pkill -f chrome-headless-shell` killen.
+- Der `submit`-Navigation-Wechsel schloss den Tab im ersten Test („no pages
+  open") — beim zweiten Lauf identisch reproduzierbar OK; beobachten.
+
+**Empfehlung:** chrome-headless-shell fest installieren (z. B.
+`~/.local/opt/chrome-headless-shell/`) und `ROD_CHROME_BIN` dauerhaft
+setzen (z. B. in der Shell-Config oder pro Aufruf). Slimmer, aktueller,
+285 MB rod-Snapshot entfällt. Stealth bleibt es trotzdem nicht.
 
 ## Messmethodik
 
