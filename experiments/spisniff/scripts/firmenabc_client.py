@@ -2,10 +2,13 @@
 """FirmenABC-Client — Gesellschafter + Anteil % + FN + UID, komplett headless.
 
 curl_cffi (Chrome-TLS) + node-Sandbox-Challenge-Solver, kein Browser.
+Alle Parsing-Regexes leben in firmenabc_schema.py — hier nur noch Logik.
 
 Usage:
     python3 firmenabc_client.py "OMV (IRAN) onshore Exploration GmbH"
+    python3 firmenabc_client.py "STRABAG AG" --fn "61689 w"
     python3 firmenabc_client.py --slug /omv-iran-onshore-exploration-gmbh_KNqB
+    python3 firmenabc_client.py "Zimmerei" --nur-suche
 """
 from __future__ import annotations
 
@@ -13,11 +16,13 @@ import argparse
 import json
 import re
 import subprocess
-import sys
 import time
+import urllib.parse
 from pathlib import Path
 
 from curl_cffi import requests
+
+import firmenabc_schema as S
 
 BASE = 'https://www.firmenabc.at'
 SOLVER = Path(__file__).parent / 'firmenabc_solver.js'
@@ -58,28 +63,40 @@ def session() -> requests.Session:
     return s
 
 
-def _strip_tags(s: str) -> str:
-    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()
-
-
 def search(s: requests.Session, query: str) -> list[dict]:
-    """Sucht Firmen, liefert [{slug, name}] (max. erste Ergebnisseite)."""
-    import urllib.parse
+    """Sucht Firmen, liefert [{slug, name}] (erste Ergebnisseite)."""
     url = BASE + SEARCH_PATH.format(q=urllib.parse.quote(query))
     r = s.get(url, impersonate='chrome')
     if r.status_code != 200:
         raise RuntimeError(f'Suche fehlgeschlagen: HTTP {r.status_code}')
     out, seen = [], set()
-    for m in re.finditer(r'<a [^>]*href="(/[a-z0-9-]+_[A-Za-z0-9]{4})"[^>]*>(.*?)</a>',
-                         r.text, re.S):
-        slug, inner = m.groups()
+    for m in S.SEARCH_HIT_RE.finditer(r.text):
+        slug = m.group('slug')
         if slug in seen:
             continue
         seen.add(slug)
-        text = _strip_tags(inner)
-        if text and len(text) < 120:
-            out.append({'slug': slug, 'name': text})
+        name = S.name_sauber(m.group('name'))
+        if name and len(name) < 120:
+            out.append({'slug': slug, 'name': name})
     return out
+
+
+def _gesellschafter_sektion(html: str) -> str:
+    """Der Gesellschafter-Ausschnitt: von GS_ANFANG bis zum frühesten Ende.
+
+    Zwei Enden (siehe schema): Disclaimer ODER „Beteiligungen von" —
+    sonst laufen Töchter mit in die Gesellschafter-Liste (Red-Bull-Befund).
+    """
+    i = html.find(S.GS_ANFANG)
+    if i == -1:
+        return ''
+    enden = [e for e in (
+        html.find(S.GS_ENDE_ALLE_ANGABEN, i),
+        html.find(S.GS_ENDE_BETEILIGUNGEN, i),
+    ) if e > -1]
+    if not enden:
+        return ''
+    return html[i:min(enden)]
 
 
 def detail(s: requests.Session, slug: str) -> dict:
@@ -88,46 +105,119 @@ def detail(s: requests.Session, slug: str) -> dict:
     if r.status_code != 200:
         raise RuntimeError(f'Detail fehlgeschlagen: HTTP {r.status_code}')
     html = r.text
-    d = {'slug': slug, 'quelle': 'firmenabc.at'}
+    d: dict = {'slug': slug, 'quelle': 'firmenabc.at'}
 
-    m = re.search(r'Firmenbuchnummer:\s*</h4></div><div[^>]*><p[^>]*>\s*FN ([^<]+?)\s*</p>', html)
-    d['fn'] = m.group(1).strip() if m else None
-    m = re.search(r'UID-Nummer:\s*</h4></div><div[^>]*><p[^>]*>\s*([^<]+?)\s*</p>', html)
-    d['uid'] = m.group(1).strip() if m else None
-    m = re.search(r'<h1[^>]*>(.*?)</h1>', html, re.S)
-    d['name'] = _strip_tags(m.group(1)).replace(' in Wien', '') if m else None
+    if m := S.FN_RE.search(html):
+        d['fn'] = m.group('fn').strip()
+    else:
+        d['fn'] = None
+    if m := S.UID_RE.search(html):
+        d['uid'] = m.group('uid').strip()
+    else:
+        d['uid'] = None
+    if m := S.H1_RE.search(html):
+        # h1 = „FIRMA in ORT“ — name- und ort-anteil trennen (der Sitz ist
+        # nützlich für den FN-Abgleich gegen company_cache)
+        h1_text = S.name_sauber(m.group('name'))
+        mm = re.match(r'^(.*?)\s+in\s+([A-Za-zäöüßÄÖÜ][^/]*)$', h1_text)
+        if mm:
+            d['name'] = mm.group(1).strip()
+            d['ort'] = mm.group(2).strip()
+        else:
+            d['name'] = h1_text.strip()
+            d['ort'] = None
+    else:
+        d['name'] = None
+        d['ort'] = None
 
-    # Gesellschafter-Sektion: von '>Gesellschafter<' bis 'Alle Angaben erfolgen'
-    i = html.find('>Gesellschafter<')
-    j = html.find('Alle Angaben erfolgen', i if i > -1 else 0)
-    sec = html[i:j] if i > -1 and j > -1 else ''
-    gesellschafter = []
-    # Eintrag: <a ... href="/slug" title="NAME">… NAME …</a> … Anteil: X% (oder € Betrag)
-    # (manche Anteile sind Kapitalbeträge „Anteil: € 18.168,21" — dann anteil_pct=None)
-    for m in re.finditer(
-            r'<a [^>]*href="(/[^"]+)"[^>]*title="([^"]*)"[^>]*>(.*?)</a>.*?Anteil:\s*(?:€\s*([\d.,]+)|([\d,.]+)\s*%)',
-            sec, re.S):
-        slug_g, title, inner, eur, pct = m.groups()
-        name_g = (_strip_tags(title) or _strip_tags(inner)).replace('&amp;', '&')
-        gesellschafter.append({
-            'name': name_g,
-            'typ': 'firma',
-            'anteil_pct': float(pct.replace('.', '').replace(',', '.')) if pct else None,
-            'anteil_eur': float(eur.replace('.', '').replace(',', '.')) if eur else None,
-            'detail_slug': slug_g,
-        })
-    # Privatpersonen-Gesellschafter: Name … Privatperson … Anteil: X% (Struktur variabel)
-    for m in re.finditer(
-            r'Privatperson\s*(?:</[^>]+>)?\s*(?:<[^>]+>\s*)*([^<]{3,80}?)\s*<.*?Anteil:\s*([\d,.]+)\s*%',
-            sec, re.S):
-        name_p, anteil = m.groups()
-        name_p = _strip_tags(name_p)
-        if name_p and not any(g['name'] == name_p for g in gesellschafter):
-            gesellschafter.append({
-                'name': name_p, 'typ': 'person',
-                'anteil_pct': float(anteil.replace('.', '').replace(',', '.')),
+    sec = _gesellschafter_sektion(html)
+    gesellschafter: list[dict] = []
+
+    # Rollen-H4s, die zur Eigentümerschaft zählen (Kommanditist/Komplementär/
+    # persönlich haftender Gesellschafter haben EIGENE h4-Sektionen bei KGs —
+    # STRABAG-Befund 2026-10-11: ARGE GKI stand unter „persönlich haftender
+    # Gesellschafter" und fiel sonst durch das Raster). Gesamt-Sektion:
+    # vom GS-Block bis zum Disclaimer über ALLE Rollen-H4s.
+    # → Wir vergrößern die Sektion: nächstes Ende ist der Disclaimer, und
+    #   alle h4-Rollen in der Sektion werden pro Eintrag mitgeloggt.
+    # (Einfacher Ansatz: die Einträge selbst tragen ihre Rolle nicht — wir
+    #  ordnen sie dem nächsten vorangehenden Rollen-h4 zu.)
+    rolle = None
+    out: list[dict] = []
+
+    # sammle rollen-markierungen + einträge in dokumenten-reihenfolge
+    events: list[tuple[int, str, re.Match]] = []
+    for m in re.finditer(r'<h4[^>]*>([^<]+)</h4>', sec):
+        events.append((m.start(), 'rolle', m))
+    for m in S.GS_ENTRY_RE.finditer(sec):
+        events.append((m.start(), 'firma', m))
+    for m in S.GS_INVALID_LINK_RE.finditer(sec):
+        events.append((m.start(), 'invalid', m))
+    for m in S.GS_PERSON_RE.finditer(sec):
+        events.append((m.start(), 'person', m))
+    for m in S.GS_ENTRY_OHNE_ANTEIL_RE.finditer(sec):
+        # nur wenn nicht schon mit anteil gematcht (position dedupe später)
+        events.append((m.start(), 'ohne_anteil', m))
+    events.sort(key=lambda e: e[0])
+
+    ROLLEN_EIGENTUM = {'gesellschafter', 'kommanditist', 'komplementär',
+                       'persönlich haftender gesellschafter', 'aktionär'}
+
+    for pos, art, m in events:
+        if art == 'rolle':
+            rolle = S.name_sauber(m.group(1)).rstrip(':').lower()
+            continue
+        if rolle is not None and rolle not in ROLLEN_EIGENTUM:
+            continue  # GF/AR/Vorstand etc. sind keine Eigentümer
+        if art == 'firma':
+            name = S.name_sauber(m.group('name'))
+            if name.lower().startswith('firma '):
+                name = name[6:].strip()
+            if not name or S.GS_NAME_TRASH.search(name):
+                continue
+            pct, eur = S.pct_aus(m.group('pct'), m.group('eur'))
+            out.append({
+                'name': name, 'typ': 'firma', 'rolle': rolle,
+                'anteil_pct': pct, 'anteil_eur': eur,
+                'detail_slug': m.group('slug'),
+            })
+        elif art == 'ohne_anteil':
+            name = S.name_sauber(m.group('title') or m.group('name'))
+            if name.lower().startswith('firma '):
+                name = name[6:].strip()
+            if not name or S.GS_NAME_TRASH.search(name):
+                continue
+            out.append({
+                'name': name, 'typ': 'firma', 'rolle': rolle,
+                'anteil_pct': None, 'anteil_eur': None,
+                'detail_slug': m.group('slug'),
+            })
+        elif art in ('invalid', 'person'):
+            name = S.name_sauber(m.group('name'))
+            if name.lower().startswith('firma '):
+                name = name[6:].strip()
+            if not name or any(g['name'] == name for g in out):
+                continue
+            pct, eur = S.pct_aus(m.group('pct') if art == 'person' else m.group('pct'),
+                                 None if art == 'person' else m.group('eur'))
+            out.append({
+                'name': name, 'typ': 'person' if art == 'person' else 'firma',
+                'rolle': rolle, 'anteil_pct': pct, 'anteil_eur': eur,
                 'detail_slug': None,
             })
+
+    # nur Eigentums-Rollen behalten (GF/AR/Vorstand-Rauschfilter);
+    # Einträge VOR der ersten Rollen-Markierung gehören zur GS-Grundsektion
+    vor_rolle = [g for g in out if g['rolle'] is None]
+    eigentum = [g for g in out if g['rolle'] in ROLLEN_EIGENTUM]
+    # dedupe per name (erste nennung gewinnt)
+    gesellschafter, seen_names = [], set()
+    for g in vor_rolle + eigentum:
+        if g['name'] in seen_names:
+            continue
+        seen_names.add(g['name'])
+        gesellschafter.append(g)
+
     d['gesellschafter'] = gesellschafter
     return d
 
@@ -142,6 +232,7 @@ def lookup(s: requests.Session, firmenname: str, fn: str | None = None) -> dict:
     if not hits:
         raise RuntimeError(f'keine Treffer für {firmenname!r}')
     q = firmenname.lower().strip()
+
     def score(h):
         n = h['name'].lower().strip()
         if n == q:
@@ -151,8 +242,9 @@ def lookup(s: requests.Session, firmenname: str, fn: str | None = None) -> dict:
         if q in n or n in q:
             return 3 + len(n) / 1000
         return 4
+
     best = min(hits, key=score)
-    # FN-Disambiguierung: alle gleichnamigen kandidaten durchprobieren (max 5)
+    # FN-Disambiguierung: alle gleichnamigen Kandidaten durchprobieren (max 5)
     if fn:
         fn_norm = fn.strip().lower()
         kandidaten = [h for h in hits if h['name'].lower().startswith(q.split()[0].lower())][:5]
@@ -181,8 +273,7 @@ def main():
     if args.slug:
         d = detail(s, args.slug)
     elif args.nur_suche:
-        hits = search(s, args.name)
-        d = {'treffer': hits}
+        d = {'treffer': search(s, args.name)}
     else:
         d = lookup(s, args.name, fn=args.fn)
     d['_dauer_s'] = round(time.time() - t0, 2)
