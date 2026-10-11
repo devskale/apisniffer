@@ -52,6 +52,31 @@ def _solve_challenge(html: str) -> str:
     return cookie
 
 
+def _429_renew(s: requests.Session) -> bool:
+    """429 erkannt → Challenge neu lösen, Cookie in Session erneuern. True bei Erfolg."""
+    r = s.get(BASE, impersonate='chrome')
+    if r.status_code != 429:
+        return False
+    cookie = _solve_challenge(r.text)
+    name, rest = cookie.split('=', 1)
+    s.cookies.set(name, rest.split(';')[0], domain='.firmenabc.at')
+    return True
+
+
+def _get(s: requests.Session, url: str, retries: int = 2):
+    """GET mit 429-Auto-Renew: Challenge-Cookie ist zeitgebunden — bei Ablauf
+    neu lösen und den Request wiederholen (Rate-Limit-Befund 2026-10-11:
+    Serien-Smokes kippen nach ~10-15 Calls in 429)."""
+    for i in range(retries + 1):
+        r = s.get(url, impersonate='chrome')
+        if r.status_code == 429 and i < retries:
+            time.sleep(1.5)
+            if _429_renew(s):
+                continue
+        return r
+    return r
+
+
 def session() -> requests.Session:
     """Session mit gelöstem Anti-Bot-Challenge-Cookie."""
     s = requests.Session()
@@ -66,7 +91,7 @@ def session() -> requests.Session:
 def search(s: requests.Session, query: str) -> list[dict]:
     """Sucht Firmen, liefert [{slug, name}] (erste Ergebnisseite)."""
     url = BASE + SEARCH_PATH.format(q=urllib.parse.quote(query))
-    r = s.get(url, impersonate='chrome')
+    r = _get(s, url)
     if r.status_code != 200:
         raise RuntimeError(f'Suche fehlgeschlagen: HTTP {r.status_code}')
     out, seen = [], set()
@@ -109,7 +134,7 @@ def _gesellschafter_sektion(html: str) -> str:
 
 def detail(s: requests.Session, slug: str) -> dict:
     """Lädt eine Firmen-Detailseite, parst FN, UID, Gesellschafter + Anteile."""
-    r = s.get(BASE + slug, impersonate='chrome')
+    r = _get(s, BASE + slug)
     if r.status_code != 200:
         raise RuntimeError(f'Detail fehlgeschlagen: HTTP {r.status_code}')
     html = r.text
