@@ -95,6 +95,12 @@ def _gesellschafter_sektion(html: str) -> str:
     if not anfänge:
         return ''
     i = min(anfänge)
+    # auf die h4-Öffnung zurückgehen, damit Rollen-H4-Regex den ersten Block
+    # noch erkennt (Sonst beginnt die Sektion mitten im Tag — STRABAG-Befund:
+    # '>Aktionär<' als Marke schnitt '<h4 …' ab)
+    h4_start = html.rfind('<h4', 0, i)
+    if h4_start > -1:
+        i = h4_start
     j = html.find(S.GS_ENDE_ALLE_ANGABEN, i)
     if j == -1:
         return ''
@@ -235,10 +241,22 @@ def detail(s: requests.Session, slug: str) -> dict:
             name = S.name_sauber(m.group('name'))
             if not name or any(g['name'] == name for g in out):
                 continue
+            pct, eur = S.pct_aus(m.group('pct'), m.group('eur'))
             out.append({
                 'name': name, 'typ': 'person', 'rolle': rolle,
-                'anteil_pct': None, 'anteil_eur': None, 'detail_slug': None,
+                'anteil_pct': pct, 'anteil_eur': eur, 'detail_slug': None,
             })
+
+    # AG-Spezialfall: existiert ein 'aktionär'-H4, sind die Einträge unter dem
+    # GS-H4 keine Gesellschafter der AG, sondern Tochter-Anteile (STRABAG-Befund
+    # 2026-10-11: EFKON 100%, SITEC 94,9% … stehen unter GS-H4, die echten
+    # Eigentümer unter Aktionär: Bau Holding 99,97 %). Umsortieren.
+    hat_aktionaer_h4 = any(e[1] == 'rolle' and 'aktionär' in S.name_sauber(e[2].group(1)).lower()
+                           for e in events)
+    if hat_aktionaer_h4:
+        for g in out:
+            if g.get('rolle') == 'gesellschafter':
+                g['rolle'] = 'beteiligung (tochter)'
 
     # aufteilen: eigentümer (GS/KG-Komplementär/pHG/Aktionär) vs töchter
     # (beteiligung) vs vor-rollen-Einträge (Grund-Sektion)

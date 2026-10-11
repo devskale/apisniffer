@@ -138,7 +138,8 @@ GS_ENTRY_OHNE_ANTEIL_RE = re.compile(
 # „Herr Posch Klaus / Privatperson / alleinvertretungsberechtigt“).
 GS_PERSON_NAKED_RE = re.compile(
     r'<span[^>]*>\s*(?P<name>(?:Herr|Frau|Mag\.|Dr\.|DI|MMag\.)[^<]{2,100}?)\s*</span>'
-    r'\s*<span[^>]*>\s*Privatperson\s*</span>',
+    r'\s*<span[^>]*>\s*Privatperson\s*</span>'
+    r'(?:.*?Anteil:\s*(?:€\s*(?P<eur>[\d.,]+)|(?P<pct>[\d,.]+)\s*%))?',
     re.S,
 )
 
