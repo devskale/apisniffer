@@ -222,6 +222,29 @@ def detail(s: requests.Session, slug: str) -> dict:
     return d
 
 
+def lookup_fn(s: requests.Session, fn: str, name: str | None = None) -> dict:
+    """FN-basierter Lookup — der firmenbuch_AT-Standardfall.
+
+    FirmenABC hat KEINE FN-Suche; der Weg läuft über den Firmennamen (aus der
+    eigenen DB, hier ``name``) + FN-Rückverifikation. Damit ist das Ergebnis
+    bewiesen: detail.fn == fn sonst → explicit {'status': 'fn_mismatch'}.
+
+    ``name`` optional: ohne Name wird die Suche übersprungen und nur der
+    Namens-Zwilling-Fallback probiert (nur sinnvoll mit bekanntem slug in
+    ``lookup`` — hier: name ist Pflicht für den Suchweg).
+    """
+    if not name:
+        raise ValueError('FirmenABC hat keine FN-Suche — name mitgeben '
+                         '(aus company_cache.firmenwortlaut_einzeilig)')
+    d = lookup(s, name, fn=fn)
+    if d.get('fn') and d['fn'].strip().lower() == fn.strip().lower():
+        d['status'] = 'ok'
+        return d
+    d['status'] = 'fn_mismatch'
+    d['erwartete_fn'] = fn
+    return d
+
+
 def lookup(s: requests.Session, firmenname: str, fn: str | None = None) -> dict:
     """Suche nach Name → bester Treffer → Detail (FN, UID, Gesellschafter+Anteile).
 
@@ -274,8 +297,10 @@ def main():
         d = detail(s, args.slug)
     elif args.nur_suche:
         d = {'treffer': search(s, args.name)}
+    elif args.fn:
+        d = lookup_fn(s, args.fn, name=args.name)
     else:
-        d = lookup(s, args.name, fn=args.fn)
+        d = lookup(s, args.name)
     d['_dauer_s'] = round(time.time() - t0, 2)
     print(json.dumps(d, indent=2, ensure_ascii=False))
 
