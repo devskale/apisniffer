@@ -9,6 +9,7 @@ Reference docs for the APISniffer pack. Generic, reusable across targets.
 | [auth-cookies.md](auth-cookies.md) | sweet-cookie workflow, reading Chrome's cookie DB, cookie-header construction |
 | [anti-bot.md](anti-bot.md) | Kasada / PerimeterX / Turnstile — why sweet-cookie can't bypass, the `evaluate_script` solution |
 | [cookie-sources.md](cookie-sources.md) | Chrome vs Chrome Beta, Firefox, Safari — picking the right browser profile |
+| [sota-check-2026-10-11.md](sota-check-2026-10-11.md) | SOTA-Check 2026: TLS/JA4 (curl_cffi), Challenge-Solver (node-Sandbox), nodriver/Camoufox/Patchright, Entscheidungsbaum |
 
 ## Patterns
 

@@ -125,11 +125,34 @@ Then trigger the user action. Every fetch call is logged with full headers — c
 
 ## When evaluate_script Fails: Other Options
 
+**SOTA 2026 — erst den Layer bestimmen, dann das Werkzeug** (voller
+Entscheidungsbaum: [sota-check-2026-10-11.md](sota-check-2026-10-11.md)):
+
+1. **403/429 trotz Browser-UA → TLS-Fingerprint (JA3/JA4):**
+   **curl_cffi** (`impersonate="chrome"`) — HTTP-Client mit echter
+   Chrome-TLS-Form, kein Browser nötig. Häufigste Block-Ursache überhaupt.
+2. **JS-Challenge lösbar ohne Browser:** Challenge-Script in
+   **node vm-Sandbox** ausführen (DOM/location/setTimeout mocken) →
+   Cookie extrahieren → mit curl_cffi replayen. Beweis: FirmenABC
+   (2026-10-11) — komplett headless geknackt, kein Browser nötig.
+3. **Echter Browser nötig:**
+   - **surf** (macOS, echte eingeloggte Session — erste Wahl am Mac)
+   - **nodriver** — system-Chrome direkt über CDP, kein Playwright-Shim;
+     Benchmark-Gewinner 2026 (28/31, 0 blocks); bereits installiert
+   - **Camoufox** — Firefox-Fork, C-Level-Fingerprint-Spoofing, für
+     fingerprint-lastige Ziele (Cloudflare Turnstile, DataDome)
+   - **Patchright** — gepatchter Playwright (fixt Runtime.enable-CDP-Leak)
+4. **Verhaltens-Analyse (DataDome/HUMAN):** echte Session, langsam fahren.
+
 | Tool | Use case |
 |------|----------|
-| **rodney** (headless Chrome CLI) | Run JS in a persistent headless Chrome. May or may not bypass anti-bot (some SDKs detect headless mode). |
-| **mitmproxy** + custom JS solver | Intercept PoW challenge, solve it with a JS script that mimics the SDK, replay with tokens. Time-sensitive. |
-| **Puppeteer/Playwright** (stealth mode) | Drive a real browser with anti-detection patches. Most likely to bypass but heaviest setup. |
+| **curl_cffi** | TLS/JA4-Block — kein Browser, schnellste Lösung |
+| **node vm-Sandbox** | JS-Challenge-Solver (Cookie-Extraktion) — headless, skriptbar |
+| **surf** | Echte macOS-Session, eingeloggt, JS im Seitenkontext |
+| **nodriver** | Headless ohne Playwright-Shim (AGPL beachten) |
+| **Camoufox** | Fingerprint-lastige Ziele (MPL-2.0, noch beta) |
+| **rodney** (headless Chrome CLI) | Persistenter headless Chrome; ROD_CHROME_BIN auf System-Chrome zeigen lassen (rod-Snapshot ist alt) |
+| **mitmproxy** + custom JS solver | Intercept PoW challenge, time-sensitive |
 
 ## See Also
 
