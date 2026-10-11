@@ -10,6 +10,7 @@ Reference docs for the APISniffer pack. Generic, reusable across targets.
 | [anti-bot.md](anti-bot.md) | Anti-Bot-Layer 2026: TLS/JA4 (curl_cffi) → Challenge-Solver (node-Sandbox) → Browser (surf/nodriver/Camoufox) — Entscheidungsbaum |
 | [cookie-sources.md](cookie-sources.md) | Chrome vs Chrome Beta, Firefox, Safari — picking the right browser profile |
 | [sota-check-2026-10-11.md](sota-check-2026-10-11.md) | SOTA-Check 2026: TLS/JA4 (curl_cffi), Challenge-Solver (node-Sandbox), nodriver/Camoufox/Patchright, Entscheidungsbaum |
+| [stealth-landscape-2026.md](stealth-landscape-2026.md) | nodriver vs. Camoufox (zwei Strategien) + Rodneys ehrliche Positionierung: nicht stealth, aber excelt bei Automatisierung ohne Anti-Bot |
 
 ## Tool-Auswahl 2026 (macOS)
 
