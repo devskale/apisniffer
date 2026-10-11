@@ -142,4 +142,3 @@ The one that returns cookie names is the one with a valid session.
 ## See Also
 
 - [auth-cookies.md](auth-cookies.md) — sweet-cookie workflow
-- [../scripts/cookie-fetch.sh](../scripts/cookie-fetch.sh) — generic cookie reader wrapper

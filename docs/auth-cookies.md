@@ -136,5 +136,3 @@ If the API is on a different subdomain than the cookie was set on, SameSite=Stri
 
 - [cookie-sources.md](cookie-sources.md) — picking the right browser profile
 - [anti-bot.md](anti-bot.md) — when sweet-cookie isn't enough
-- [../scripts/cookie-fetch.sh](../scripts/cookie-fetch.sh) — generic sweet-cookie wrapper
-- [../scripts/examples/](../scripts/examples/) — usage examples

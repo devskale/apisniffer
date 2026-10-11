@@ -156,6 +156,5 @@ Entscheidungsbaum: [sota-check-2026-10-11.md](sota-check-2026-10-11.md)):
 
 ## See Also
 
-- [patterns/evaluate-script.md](patterns/evaluate-script.md) — full JS injection patterns
+- [sota-check-2026-10-11.md](sota-check-2026-10-11.md) — vollständiger Entscheidungsbaum + Benchmark-Quellen
 - [auth-cookies.md](auth-cookies.md) — when sweet-cookie alone is enough
-- [../scripts/](../scripts/) — generic and site-specific helper scripts

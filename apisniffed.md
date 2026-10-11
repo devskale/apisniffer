@@ -1,6 +1,11 @@
 # APISniffed — Discovered & Documented APIs
 
-A living index of all HTTP APIs reverse-engineered through this project using Chrome DevTools MCP, sweet-cookie, and manual validation.
+A living index of all HTTP APIs reverse-engineered through this project.
+
+> **⚠️ Historisches Dokument:** Die verlinkten `APIs/*`-Dokumentationen sind verloren
+> (Ziel-Ordner `~/code/APIs` existiert nicht mehr). Dieser Index dokumentiert, WAS
+> einst entdeckt wurde. Neue Befunde leben in [experiments/spisniff/](experiments/spisniff/),
+> Methodik in [docs/](docs/).
 
 ---
 
@@ -22,11 +27,11 @@ A living index of all HTTP APIs reverse-engineered through this project using Ch
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **BEV Kataster** | `kataster.bev.gv.at` | Open | [`APIs/kataster-bev/`](APIs/kataster-bev/) | ✅ Complete |
-| **Willhaben** | `willhaben.at` | Cookie | [`APIs/willhaben/`](APIs/willhaben/) | ✅ Complete |
-| **DerStandard Immo** | `derstandard.at/immo` | TBD | [`APIs/derstandard-immo/`](APIs/derstandard-immo/) | ✅ Documented |
-| **Firmenbuch** | `firmenbuch.at` | TBD | [`APIs/firmenbuch/`](APIs/firmenbuch/) | ✅ Documented |
-| **WKO Firmen** | `wko.at` | TBD | [`APIs/wko-firmen/`](APIs/wko-firmen/) | ✅ Documented |
+| **BEV Kataster** | `kataster.bev.gv.at` | Open | `APIs/kataster-bev/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
+| **Willhaben** | `willhaben.at` | Cookie | `APIs/willhaben/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
+| **DerStandard Immo** | `derstandard.at/immo` | TBD | `APIs/derstandard-immo/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
+| **Firmenbuch** | `firmenbuch.at` | TBD | `APIs/firmenbuch/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
+| **WKO Firmen** | `wko.at` | TBD | `APIs/wko-firmen/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
 
 **Key Endpoints:**
 - BEV: `/api/all/` (search), `/api/gst/{kg}/{gnr}/` (parcel detail)
@@ -38,8 +43,8 @@ A living index of all HTTP APIs reverse-engineered through this project using Ch
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **Ryanair** | `ryanair.com` | TBD | [`APIs/ryanair/`](APIs/ryanair/) | ✅ Documented |
-| **Wizz Air** | `wizzair.com` | Cookie | [`APIs/wizzair/`](APIs/wizzair/) | ✅ Complete |
+| **Ryanair** | `ryanair.com` | TBD | `APIs/ryanair/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
+| **Wizz Air** | `wizzair.com` | Cookie | `APIs/wizzair/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
 
 **Key Endpoints:**
 - Ryanair: Fares search, booking flow
@@ -51,8 +56,8 @@ A living index of all HTTP APIs reverse-engineered through this project using Ch
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **Geizhals** | `geizhals.at` | TBD | [`APIs/geizhals/`](APIs/geizhals/) | ✅ Documented |
-| **Energie APIs** | Various | TBD | [`APIs/EnergieApis/`](APIs/EnergieApis/) | ✅ Documented |
+| **Geizhals** | `geizhals.at` | TBD | `APIs/geizhals/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
+| **Energie APIs** | Various | TBD | `APIs/EnergieApis/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
 
 ---
 
@@ -60,8 +65,8 @@ A living index of all HTTP APIs reverse-engineered through this project using Ch
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **X/Twitter** | `twitter.com` / `x.com` | Anti-bot | [`APIs/x-twitter/`](APIs/x-twitter/) | ✅ Complete |
-| **Reddit** | `reddit.com` | TBD | [`APIs/reddit/`](APIs/reddit/) | ✅ Documented |
+| **X/Twitter** | `twitter.com` / `x.com` | Anti-bot | `APIs/x-twitter/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
+| **Reddit** | `reddit.com` | TBD | `APIs/reddit/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
 
 **Key Endpoints:**
 - Twitter: Auth, timeline read, tweet write, media upload

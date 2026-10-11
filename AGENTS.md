@@ -6,8 +6,14 @@ Discover, validate, and document HTTP APIs from live browser traffic.
 
 | Tool | Purpose |
 |------|---------|
-| **Chrome DevTools MCP** | Sniff live browser traffic, run JS in page context |
-| **sweet-cookie** | Read browser cookies for CLI replay |
+| **curl / curl_cffi** | Open endpoints · TLS/JA4-gated (curl_cffi `impersonate="chrome"`) |
+| **surf** | Echte eingeloggte macOS-Session (AppleScript) — erste Wahl für cookie-auth + JS im Seitenkontext |
+| **rodney** | Isolierter headless Chrome (CI, Formulare) — `ROD_CHROME_BIN` auf System-Chrome |
+| **node vm-Sandbox** | JS-Challenge-Solver ohne Browser (FirmenABC-Muster, siehe experiments/) |
+| **Chrome DevTools MCP** | Live-Traffic-Sniffing in Chrome Beta, Netzwerk-Inspect, evaluate_script |
+| **sweet-cookie** | Browser-Cookie-DB lesen für CLI-Replay (Legacy, meist durch curl_cffi-Session ersetzbar) |
+
+Voller Entscheidungsbaum + SOTA-Check: [docs/sota-check-2026-10-11.md](docs/sota-check-2026-10-11.md), Tool-Matrix: [docs/README.md](docs/README.md).
 | `curl` + `jq` | Validate and inspect |
 
 ## Setup
@@ -57,12 +63,11 @@ sweet-cookie installed → reads from **regular Chrome** (not Beta). Both browse
 ## Workflow
 
 ```
-1. NAVIGATE  → mcp chrome_devtools_navigate_page
-2. CAPTURE   → mcp chrome_devtools_list_network_requests
-3. INSPECT   → mcp chrome_devtools_get_network_request { reqid: N }
-4. CLASSIFY  → open | cookie-auth | anti-bot
-5. VALIDATE  → curl | sweet-cookie + curl | evaluate_script
-6. DOCUMENT  → APIs/{name}/
+1. CLASSIFY  → open | TLS-gated | cookie-auth | anti-bot (JS-Challenge)
+2. VALIDATE  → curl | curl_cffi (impersonate) | surf eval (Seitenkontext)
+               | node-Sandbox-Solver (Challenge headless lösen)
+3. CAPTURE   → bei Live-Traffic: Chrome DevTools MCP (navigate → list → inspect)
+4. DOCUMENT  → experiments/spisniff/<datum>-<thema>/ + Befund in docs/
 ```
 
 ## Three Auth Patterns
@@ -103,7 +108,9 @@ mcp({ tool: "chrome_devtools_evaluate_script", args: { function: "async () => {
 
 ## Discovered APIs
 
-`APIs/` → `~/code/APIs/`. Each API gets its own directory with themed docs and scripts.
+Historischer Index: [apisniffed.md](apisniffed.md) (die `APIs/*`-Dokumentationen
+selbst sind verloren). Neue Befunde in `experiments/spisniff/<datum>-<thema>/`.
+
 
 ## Guidelines
 
