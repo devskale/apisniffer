@@ -22,7 +22,7 @@ FAST_CASES = [
      {'uid': 'ATU51436502', 'min_gs': 1, 'enthält': ['OMV Exploration & Production']}, None),
     ('Red Bull GmbH', '56247 t',
      {'uid': 'ATU33864707', 'min_gs': 3, 'enthält': ['FIDES Trustees', 'TC Agro']},
-     '/red-bull-gmbh_gsn'),
+     '/red-bull-gmbh_gsn'),  # 3 direkte GS + 9 Kommanditisten; 26 Beteiligungen separat
     ('Red Bull Service GmbH', '278717 d',
      {'uid': 'ATU62544802', 'min_gs': 1, 'enthält': ['Red Bull GmbH']}, None),
     ('STRABAG AG', '61689 w',

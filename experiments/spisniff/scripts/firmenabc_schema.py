@@ -36,17 +36,29 @@ H1_RE = re.compile(r'<h1[^>]*>(?P<name>.*?)</h1>', re.S)
 
 # ── Gesellschafter-Sektion: Abgrenzung ─────────────────────────────────────
 
-# Sektions-Anfang (find-String, kein Regex nötig — aber hier dokumentiert):
-GS_ANFANG = '>Gesellschafter<'
+# Sektions-Anfang: das ERSTE Vorkommen eines Rollen-H4s (als find-Strings —
+# kein Regex nötig). Ein einziges '>Gesellschafter<' als Anfang reicht NICHT:
+# OGs/KGs haben NUR „persönlich haftender Gesellschafter“/„Kommanditist“-
+# Sektionen ohne GS-H4 (EFFIZIENT-OG-Befund 2026-10-11 — der Gesellschafter-
+# Block bestand NUR aus dem pHG-H4 + 2 Personen).
+GS_ANFANG_MARKEN = (
+    '>Gesellschafter<',
+    '>Kommanditist<',
+    '>Komplementär<',
+    '>persönlich haftender Gesellschafter<',
+    '>Aktionär<',
+)
 
-# Sektions-Enden — das FRÜHESTE Vorkommen gewinnt. Zwei Enden nötig:
-#   * ALLE_ANGABEN: Disclaimer nach der Sektion (jede Detail-Seite)
-#   * BETEILIGUNGEN: „Beteiligungen von {Firma}" — die TÖCHTER-Liste.
-#     Ohne dieses Ende laufen Töchter mit in die Gesellschafter-Liste.
-#     BEFUND: Red Bull GmbH (gsn) — FIDES/Distribution/TC Agro waren GS,
-#     Terra Mater & Co. standen hinter „Beteiligungen von" — 2026-10-11
+# Sektions-Ende: der Disclaimer (jede Detail-Seite). NICHT „Beteiligungen von" —
+# das ist keine Grenze, sondern ein Abschnitt-Marker IN der Sektion: Einträge
+# danach sind TÖCHTER (typ/rolle „beteiligung"), keine Gesellschafter.
+# (Alt-Befund: als Ende gesetzt, Schnitt mitten in der STRABAG-Aktionärs-Sektion
+# 2026-10-11 — Aktionär @239k, Beteiligungen @251k, GS @253k.)
 GS_ENDE_ALLE_ANGABEN = 'Alle Angaben erfolgen'
-GS_ENDE_BETEILIGUNGEN = 'Beteiligungen von'
+
+# Töchter-Marker: Einträge zwischen diesem Marker und der nächsten Rollen-H4
+# gehören der Firma selbst (Beteiligungen), nicht den Eigentümern.
+BETEILIGUNGEN_MARKER = 'Beteiligungen von'
 
 # ── Gesellschafter-Einträge ────────────────────────────────────────────────
 
@@ -118,6 +130,15 @@ GS_ENTRY_OHNE_ANTEIL_RE = re.compile(
     r'(?:(?!</a>).)*?'
     r'<span[^>]*>\s*(?P<name>[^<]{3,120}?)\s*</span>'
     r'(?:(?!</a>).)*?</a>',
+    re.S,
+)
+
+# Format (d): nackte Personen-Divs OHNE Link und OHNE Anteil — OGs listen so
+# ihre persönlich haftenden Gesellschafter (EFFIZIENT-OG-Befund 2026-10-11:
+# „Herr Posch Klaus / Privatperson / alleinvertretungsberechtigt“).
+GS_PERSON_NAKED_RE = re.compile(
+    r'<span[^>]*>\s*(?P<name>(?:Herr|Frau|Mag\.|Dr\.|DI|MMag\.)[^<]{2,100}?)\s*</span>'
+    r'\s*<span[^>]*>\s*Privatperson\s*</span>',
     re.S,
 )
 

@@ -82,21 +82,23 @@ def search(s: requests.Session, query: str) -> list[dict]:
 
 
 def _gesellschafter_sektion(html: str) -> str:
-    """Der Gesellschafter-Ausschnitt: von GS_ANFANG bis zum frühesten Ende.
+    """Der Gesellschafter-Ausschnitt: vom ersten Rollen-H4 bis zum Disclaimer.
 
-    Zwei Enden (siehe schema): Disclaimer ODER „Beteiligungen von" —
-    sonst laufen Töchter mit in die Gesellschafter-Liste (Red-Bull-Befund).
+    Anfang = früheste GS_ANFANG_MARK (OGs haben kein GS-H4, nur pHG —
+    EFFIZIENT-Befund; STRABAG-Aktionärs-Sektion ist auch Eigentum und muss
+    rein — Befund: Bau Holding 99,97 % stand im Aktionär-H4).
+    Ende = nur der Disclaimer. „Beteiligungen von" ist KEIN Ende, sondern ein
+    Abschnitt-Marker — Einträge danach sind Töchter (rolle='beteiligung').
     """
-    i = html.find(S.GS_ANFANG)
-    if i == -1:
+    anfänge = [html.find(m) for m in S.GS_ANFANG_MARKEN]
+    anfänge = [a for a in anfänge if a > -1]
+    if not anfänge:
         return ''
-    enden = [e for e in (
-        html.find(S.GS_ENDE_ALLE_ANGABEN, i),
-        html.find(S.GS_ENDE_BETEILIGUNGEN, i),
-    ) if e > -1]
-    if not enden:
+    i = min(anfänge)
+    j = html.find(S.GS_ENDE_ALLE_ANGABEN, i)
+    if j == -1:
         return ''
-    return html[i:min(enden)]
+    return html[i:j]
 
 
 def detail(s: requests.Session, slug: str) -> dict:
@@ -143,20 +145,29 @@ def detail(s: requests.Session, slug: str) -> dict:
     # (Einfacher Ansatz: die Einträge selbst tragen ihre Rolle nicht — wir
     #  ordnen sie dem nächsten vorangehenden Rollen-h4 zu.)
     rolle = None
+    letzte_marker_pos: int | None = None
     out: list[dict] = []
 
     # sammle rollen-markierungen + einträge in dokumenten-reihenfolge
     events: list[tuple[int, str, re.Match]] = []
     for m in re.finditer(r'<h4[^>]*>([^<]+)</h4>', sec):
         events.append((m.start(), 'rolle', m))
+    # „Beteiligungen von“-Marker als Pseudo-Rolle — Einträge danach sind Töchter
+    for m in re.finditer(re.escape(S.BETEILIGUNGEN_MARKER), sec):
+        events.append((m.start(), 'rolle_beteiligung', m))
     for m in S.GS_ENTRY_RE.finditer(sec):
         events.append((m.start(), 'firma', m))
     for m in S.GS_INVALID_LINK_RE.finditer(sec):
         events.append((m.start(), 'invalid', m))
     for m in S.GS_PERSON_LINK_RE.finditer(sec):
         events.append((m.start(), 'person', m))
+    for m in S.GS_PERSON_NAKED_RE.finditer(sec):
+        events.append((m.start(), 'person_naked', m))
+    mit_anteil_pos = [m.start() for m in S.GS_ENTRY_RE.finditer(sec)]
     for m in S.GS_ENTRY_OHNE_ANTEIL_RE.finditer(sec):
-        # nur wenn nicht schon mit anteil gematcht (position dedupe später)
+        # nur wenn nicht schon mit anteil gematcht (gleiche <a>-position = doppelt)
+        if any(abs(m.start() - p) < 5 for p in mit_anteil_pos):
+            continue
         events.append((m.start(), 'ohne_anteil', m))
     events.sort(key=lambda e: e[0])
 
@@ -166,8 +177,21 @@ def detail(s: requests.Session, slug: str) -> dict:
     for pos, art, m in events:
         if art == 'rolle':
             rolle = S.name_sauber(m.group(1)).rstrip(':').lower()
+            # TYPO3-Struktur: nach „Beteiligungen von {Firma}" (h3) folgt ein
+            # eigenes „Gesellschafter"-h4 für die Töchter-Liste — das darf die
+            # Beteiligungs-Rolle NICHT zurücksetzen (Red-Bull-Befund: Marker @3508,
+            # GS-H4 @3550). Kompensation: wenn die letzte Rolle „beteiligung" ist
+            # und dieses H4 ein GS-H4 kurz danach ist → Rolle behalten.
+            if (rolle == 'gesellschafter'
+                    and letzte_marker_pos is not None
+                    and 0 <= m.start() - letzte_marker_pos < 600):
+                rolle = 'beteiligung (tochter)'
             continue
-        if rolle is not None and rolle not in ROLLEN_EIGENTUM:
+        if art == 'rolle_beteiligung':
+            rolle = 'beteiligung (tochter)'
+            letzte_marker_pos = m.start()
+            continue
+        if rolle is not None and rolle not in ROLLEN_EIGENTUM | {'beteiligung (tochter)'}:
             continue  # GF/AR/Vorstand etc. sind keine Eigentümer
         if art == 'firma':
             name = S.name_sauber(m.group('name'))
@@ -207,11 +231,20 @@ def detail(s: requests.Session, slug: str) -> dict:
                 'rolle': rolle, 'anteil_pct': pct, 'anteil_eur': eur,
                 'detail_slug': None,
             })
+        elif art == 'person_naked':
+            name = S.name_sauber(m.group('name'))
+            if not name or any(g['name'] == name for g in out):
+                continue
+            out.append({
+                'name': name, 'typ': 'person', 'rolle': rolle,
+                'anteil_pct': None, 'anteil_eur': None, 'detail_slug': None,
+            })
 
-    # nur Eigentums-Rollen behalten (GF/AR/Vorstand-Rauschfilter);
-    # Einträge VOR der ersten Rollen-Markierung gehören zur GS-Grundsektion
+    # aufteilen: eigentümer (GS/KG-Komplementär/pHG/Aktionär) vs töchter
+    # (beteiligung) vs vor-rollen-Einträge (Grund-Sektion)
     vor_rolle = [g for g in out if g['rolle'] is None]
-    eigentum = [g for g in out if g['rolle'] in ROLLEN_EIGENTUM]
+    eigentum = [g for g in out if g.get('rolle') in ROLLEN_EIGENTUM]
+    toechter = [g for g in out if g.get('rolle') == 'beteiligung (tochter)']
     # dedupe per name (erste nennung gewinnt)
     gesellschafter, seen_names = [], set()
     for g in vor_rolle + eigentum:
@@ -219,7 +252,7 @@ def detail(s: requests.Session, slug: str) -> dict:
             continue
         seen_names.add(g['name'])
         gesellschafter.append(g)
-
+    d['beteiligungen'] = toechter
     d['gesellschafter'] = gesellschafter
     return d
 
