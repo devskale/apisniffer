@@ -1,4 +1,7 @@
 APIs/
+experiments/spisniff/sandbox/
+experiments/spisniff/logs/
+experiments/spisniff/captures/
 node_modules/
 .DS_Store
 *.log
