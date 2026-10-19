@@ -1,0 +1,3 @@
+# Artefakte: groß und/oder tokenhaltig (Booking-URLs mit Session-Tokens)
+*.html
+headless-poll-resp.json

@@ -5,7 +5,8 @@
       "args": [
         "chrome-devtools-mcp@latest",
         "--autoConnect",
-        "--channel=beta"
+        "--channel=beta",
+        "--workspaceRoots=/Users/johannwaldherr/code/clones/apisniffer,/Users/johannwaldherr/code"
       ]
     }
   }

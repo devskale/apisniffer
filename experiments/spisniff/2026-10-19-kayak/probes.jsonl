@@ -1,0 +1,7 @@
+{"ts": "2026-10-19T14:41:38", "probe": "smoke_page", "status": "PASS", "evidence": "200, 1141 KB, akamai_cookie=False, cookies=['Apache', 'cluster', 'p1.med.sid', 'kayak.t', 'kayak.mc', 'mst_iBfK2w', 'mst_client', 'mst_ADIrlA', 'csid']", "next_step": null}
+{"ts": "2026-10-19T14:41:38", "probe": "form_token", "status": "PASS", "evidence": "token gefunden (87 Zeichen)", "next_step": null}
+{"ts": "2026-10-19T14:41:38", "probe": "csrf_usability", "status": "PASS", "evidence": "400 'Invalid search Id' \u2014 x-csrf akzeptiert, nur searchId ung\u00fcltig", "next_step": null}
+{"ts": "2026-10-19T14:41:38", "probe": "searchid_in_doc", "status": "FAIL", "evidence": "keine searchId im SSR-HTML (server-gepr\u00e4gt, page-transport n\u00f6tig)", "next_step": "Browser-Harvest: /book/flight?code= aus gerenderter Seite"}
+{"ts": "2026-10-19T14:42:09", "probe": "poll_replay_known", "status": "FAIL", "evidence": "sid=vREiIRwlE4 \u2192 keine results", "next_step": "searchId evtl. abgelaufen; neu harvesten"}
+{"ts": "2026-10-19T14:42:09", "probe": "searchid_binding", "status": "FAIL", "evidence": "mutierter poll ohne results", "next_step": null}
+{"ts": "2026-10-19T14:42:09", "probe": "results_parse", "status": "FAIL", "evidence": "keine results zum parsen", "next_step": null}

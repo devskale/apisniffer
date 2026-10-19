@@ -22,7 +22,7 @@ Voller Entscheidungsbaum + SOTA-Check: [docs/sota-check-2026-10-11.md](docs/sota
 
 Chrome Beta must be running (with your normal profile — cookies, logins, everything).
 
-MCP config (`.mcp.json`):
+MCP config (`.mcp.json`) — `--workspaceRoots` setzen, damit `filePath`/`responseFilePath` im Repo funktionieren (sonst Kosten-Duplikation durch Inline-Payloads):
 ```json
 {
   "mcpServers": {
@@ -31,7 +31,8 @@ MCP config (`.mcp.json`):
       "args": [
         "chrome-devtools-mcp@latest",
         "--autoConnect",
-        "--channel=beta"
+        "--channel=beta",
+        "--workspaceRoots=/Users/johannwaldherr/code/clones/apisniffer"
       ]
     }
   }
@@ -64,11 +65,25 @@ sweet-cookie installed → reads from **regular Chrome** (not Beta). Both browse
 
 ```
 1. CLASSIFY  → open | TLS-gated | cookie-auth | anti-bot (JS-Challenge)
-2. VALIDATE  → curl | curl_cffi (impersonate) | surf eval (Seitenkontext)
-               | node-Sandbox-Solver (Challenge headless lösen)
+2. VALIDATE  → Transport-Leiter (2026-10, siehe unten): runter = billig, hoch = zuverlässig
 3. CAPTURE   → bei Live-Traffic: Chrome DevTools MCP (navigate → list → inspect)
 4. DOCUMENT  → experiments/spisniff/<datum>-<thema>/ + Befund in docs/
 ```
+
+### Transport-Leiter (Stand 2026-10-19 — ersetzt „Browser zuerst")
+
+| Stufe | Wann | Beweis-Session |
+|---|---|---|
+| 1. `curl` / `curl_cffi` smoke (1 Request) | immer zuerst; nur zum Schicht-Befund | — |
+| 2. `curl_cffi` + Session-Bootstrap (Homepage-GET → Cookies klauen) | meist ausreichend; scriptbar, billig | Ryanair farfnd: Cookie-Gate [2026-10-15-flights] |
+| 3. Browser-Kontext fetch (MCP evaluate_script / surf eval) | JS-Challenges, searchId-Harvest, wenn Stufe 2 403-anonym leidet | Kayak poll.js [2026-10-19-kayak] |
+
+**Kritische Muster:**
+- **HTTP 200 + leere Daten = Sabotage, kein Erfolg** (Ryanair farfnd ohne Cookies). Immer gegen eine known-good-Route canary-checken — Module in `experiments/spisniff/` machen das.
+- **403 CloudFront/WAF auf Endpoint = deterministisch.** Eine Variante testen, dann Transportstufe hoch — nicht Parameter/Header endlos variieren.
+- **`ANONYMOUS_ACCESS_DENIED` (Kayak) = IP/Reputations-Gate**: headless flüchtig, Browser-Kontext zuverlässig.
+- **searchIds/CSRF-Tokens server-geprägt → im Browser ernten** (`/book/flight?code=`, `window.R9.formToken`), headless replayen.
+- **Nach 3 erfolglosen Proben: prior art web-searchen** (`web-search "<api-endpunkt> reverse"`), bevor die 4. geraten wird — hat 2026-10-19 die Kayak-Jagd in einem Call gelöst.
 
 ## Three Auth Patterns
 
@@ -109,7 +124,15 @@ mcp({ tool: "chrome_devtools_evaluate_script", args: { function: "async () => {
 ## Discovered APIs
 
 Historischer Index: [apisniffed.md](apisniffed.md) (die `APIs/*`-Dokumentationen
-selbst sind verloren). Neue Befunde in `experiments/spisniff/<datum>-<thema>/`.
+selbst sind verloren — ** Nachfolger: `experiments/spisniff/`**, jedes Thema hat ein
+README mit Befunden; aktive Module: [flights 2026-10-15](experiments/spisniff/2026-10-15-flights/README.md),
+[kayak 2026-10-19](experiments/spisniff/2026-10-19-kayak/README.md)).
+
+## Guardrail
+
+`scripts/smoke.sh` — py_compile + Data-Hygiene + Parse-Regressionen
+(+ optionaler Netz-Canary). Läuft als pre-commit (ohne Netz) — **nach neuen
+Modulen/Edits einmal laufen lassen**, bevor committet wird.
 
 
 ## Guidelines
