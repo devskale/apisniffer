@@ -56,7 +56,7 @@ Tage < 31 = Route nicht täglich / Kalender noch teilweise im Loading.
 | `farfnd/v4/roundTripFares` | 200, aber leer (`fares:[]`) auch mit Cookies — für RT lieber 2× oneWay |
 | `booking/v4/…/availability` | **409 „Availability declined"** — braucht volle Booking-Flow-Session; für Preissuchen irrelevant |
 | `locate/v1/autocomplete/routes` | **403 CloudFront** — WAF, auch mit vollen Headern. Workaround: Route-Enumeration per farfnd-Probing |
-| Wizz `be.wizzair.com/29.21.0/Api/search/timetable` | erreichbar; Payload-Validierung iteriert: `LanguageCodeNotFound` → `MissingFlights` (flights[]-Varianten gebracht, bleibt). Nächster Schritt: Network-Capture der echten Suche, nicht weiter blind raten |
+| Wizz `be.wizzair.com` | **Stand 2026-10-19 (Capture-Versuch am Zug):** UI-Pfad an Train-Wifi gescheitert (Hydration-Crash, 429, Chunk-Timeouts). Neue Erkenntnisse: gültige Such-URL `/de-de/booking/search?...` (alte `/flights/suche` = 404), `POST /Api/search/search` **existiert → 429 Rate-Gate** (klassisches flightList-Payload unverifiziert), timetable-Validierung bleibt bei `MissingFlights` hängen (29.x-Innenform nirgends öffentlich). Finale Lösung: UI-Suche bei stabilem Wifi fahren + Network-Capture. Siehe wizz.py-Docstring (komplette Leiter) |
 
 ## Tool-Strategie-Update (2026-10-15)
 
