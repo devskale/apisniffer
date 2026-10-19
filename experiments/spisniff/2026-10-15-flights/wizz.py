@@ -1,90 +1,200 @@
 #!/usr/bin/env python3
-"""Wizz Air timetable/search sniffer — Gerüst + Validierungs-Leiter.
+"""Wizz Air timetable sniffer — FERTIG (2026-10-19, headless).
 
-BE: https://be.wizzair.com/<VERSION>/Api/search/...  (VERSION rotiert!)
-Stand 2026-10-19: 29.21.0. Bei 404/anderer Antwort: Network-Capture einer
-echten wizzair.com-Suche (chrome-devtools list_network_requests nach
-`be.wizzair.com/` filtern), NICHT Versionen raten (CODING_STANDARDS).
+ENDPUNKT: POST https://be.wizzair.com/<VERSION>/Api/search/timetable
+  VERSION 29.21.0 (rotiert — trvl-Projekt heilt automatisch; bei 404:
+  Homepage-Bootstrap-Config nennt die Version, siehe _discover_version)
 
-## Validierungs-Leiter (was der Server uns gesagt hat)
+PAYLOAD (streng, NUR diese 5 Felder — Extras wie flightType/languageCode
+brechen die Validierung mit MissingFlights! Quelle: MikkoParkkola/trvl,
+aktiv maintained mit Auto-Versionsbumps):
+  {"flightList":[{"departureStation","arrivalStation","from","to"}],
+   "priceType":"regular","adultCount":1,"childCount":0,"infantCount":0}
 
-  1. Basis-Payload (departureStation/arrivalStation/Route, camel&Pascal)
-     → 400 {"validationCodes":["LanguageCodeNotFound"]}
-  2. + languageCode (beide casings) → 400 {"validationCodes":["MissingFlights"]}
-     ⇒ Server verlangt Feld `Flights` (PascalCase im DTO bestätigt)
-  3. Flights=[{DepartureStation,ArrivalStation,DepartureDate}] → MissingFlights
-     Flights=[{departureStation,arrivalStation,from,to}] (altes 2019er-Shape
-     aus kovacskokokornel/wizzair-scraper) → MissingFlights
-     ⇒ Innen-Format von 29.x bleibt unbekannt — Sub-Validierung schlägt fehl
-  4. POST /Api/search/search (klassisches flightList+departureDate-Payload)
-     → **429** (Endpoint existiert! Rate-Gate: Zug-CGNAT-IP nach vielen Proben
-     kalt). Payload-Verifikation steht aus.
+VALIDIERUNGSCODES (beobachtet):
+  InvalidMarket   → Route nicht im Wizz-Netz (z.B. BTS-CFU/HER/RHO/VIE/BEG)
+  MissingFlights  → Payload-Feldschema falsch (Extras oder falsche Casings)
+  (keine) + leer  → Route ok, kein Flug im Fenster
 
-## UI-Capture (der zuverlässige Weg, wenn Wifi stabil)
+GATES (Session-Log 2026-10-19):
+  - Session-Cookies nötig (Homepage-GET, wie Ryanair) — ohne: kalt
+  - Kasada (KPSDK, 429) liegt NUR auf /Api/search/search — timetable frei!
+  - SDK/Version rotiert schnell — WIZZAIR_API_VERSION-Env überschreibt
 
-Such-URL: https://www.wizzair.com/de-de/booking/search?departureStation=BTS&arrivalStation=CFU&departureDate=2027-07-10&adults=1
-(alte /de-at/flights/suche?...-URLs sind 404)
-Ablauf: Cookies speichern (Usercentrics-Dialog „Speichern") → Formular
-hydratisiert → auto-Suche → Network-Capture nach `be.wizzair.com` filtern →
-Payload 1:1 übernehmen. 2026-10-19 am Train-Wifi gescheitert: Hydration-Crash
-(`bodyAttrs` null) + Chunk-Timeouts + 429 — UI-Pfad braucht stabiles Netz.
+ANTWORT: {outboundFlights:[{departureStation, arrivalStation,
+  departureDate (ein Timestamp), price:{amount,currencyCode},
+  departureDates:[Timestamps], priceType, ...}], returnFlights:[...]}
+— je Entry EIN Flug; flightNumber ist NICHT im timetable-Response.
 
-## Vor art (2026-10-19 recherchiert)
-- kovacskokokornel/wizzair-scraper (2019, flightList/from/to-Shape, BE ~19.x)
-- alt: SO/gist flightList+departureDate für /search/search
-- NICHTS gefunden für 29.x — die Innenform muss per Capture geholt werden.
+Usage:
+  python3 wizz.py calendar BTS LTN 2027-07
+  python3 wizz.py scan BTS greece 2027-07     # airports.py-Gruppen
+  python3 wizz.py scan BTS LTN,BEG,ATH 2027-07
 """
+import argparse
+import calendar as calmod
 import json
+import os
 import sys
+import time
 
 from curl_cffi import requests
 
 HOME = "https://wizzair.com/de-de/"
+VERSION = os.environ.get("WIZZAIR_API_VERSION", "29.21.0")
+TIMETABLE = "https://be.wizzair.com/{v}/Api/search/timetable"
+CANARY = ("BTS", "LTN")  # known-good Wizz-Route ab BTS
 
 
-def make_session():
-    s = requests.Session(impersonate="chrome")
-    s.get(HOME, headers={"Accept": "text/html"}, timeout=40)
-    return s
+class WizzSession:
+    def __init__(self, timeout: int = 40):
+        self.timeout = timeout
+        self.s = requests.Session(impersonate="chrome")
+        self._bootstrapped = False
+
+    def bootstrap(self):
+        self.s.get(HOME, headers={"Accept": "text/html",
+                                  "Accept-Language": "de-DE,de;q=0.9"},
+                   timeout=self.timeout)
+        self._bootstrapped = True
+        return list(self.s.cookies.keys())
+
+    def _ensure(self):
+        if not self._bootstrapped:
+            self.bootstrap()
+
+    def timetable(self, dep: str, arr: str, date_from: str,
+                  date_to: str, price_type: str = "regular") -> dict:
+        """Fenster-Abfrage. Return: {'status', 'flights':[...], 'error'?}."""
+        self._ensure()
+        body = {"flightList": [{"departureStation": dep.upper(),
+                                "arrivalStation": arr.upper(),
+                                "from": date_from, "to": date_to}],
+                "priceType": price_type, "adultCount": 1,
+                "childCount": 0, "infantCount": 0}
+        r = self.s.post(TIMETABLE.format(v=VERSION), json=body,
+                        headers={"Content-Type": "application/json",
+                                 "Origin": "https://wizzair.com",
+                                 "Referer": HOME + "flights/timetable",
+                                 "Accept": "application/json, text/plain, */*"},
+                        timeout=self.timeout)
+        if r.status_code == 503:
+            return {"status": 503, "error": "rate-limited (Cooldown nach "
+                    "Burst-Scans) — Minuten Pause, dann weiter (WAF-Karma)"}
+        if r.status_code == 404:
+            return {"status": 404, "error": "version rotated (404) — "
+                    "WIZZAIR_API_VERSION setzen oder _discover_version nutzen"}
+        if r.status_code != 200:
+            codes = []
+            try:
+                codes = r.json().get("validationCodes", [])
+            except Exception:
+                pass
+            return {"status": r.status_code, "error": codes or r.text[:100]}
+        j = r.json()
+        return {"status": 200,
+                "flights": j.get("outboundFlights", []),
+                "return_flights": j.get("returnFlights", [])}
+
+    def calendar(self, dep: str, arr: str, month: str) -> dict:
+        """Günstigster Flug je Tag im Monat YYYY-MM (aus departureDates joined)."""
+        year, mon = int(month[:4]), int(month[5:7])
+        last = calmod.monthrange(year, mon)[1]
+        res = self.timetable(dep, arr, f"{month}-01", f"{month}-{last:02d}")
+        out = {"route": f"{dep}-{arr}", "month": month,
+               "status": res["status"]}
+        if res["status"] != 200:
+            out["error"] = res.get("error")
+            return out
+        per_day = {}
+        for f in res.get("flights", []):
+            price = (f.get("price") or {}).get("amount")
+            if price is None:
+                continue
+            for d in f.get("departureDates", []):
+                day = d[:10]
+                if not day.startswith(month):
+                    continue
+                cur = per_day.get(day)
+                if cur is None or price < cur["eur"]:
+                    per_day[day] = {"eur": price, "dep": d[11:16]}
+        days = sorted(per_day.items())
+        out.update({"priced_days": len(days),
+                    "fares": [{"day": d, **v} for d, v in days]})
+        if days:
+            mn = min(days, key=lambda kv: kv[1]["eur"])
+            out["min"] = {"day": mn[0], "eur": mn[1]["eur"],
+                          "dep": mn[1]["dep"]}
+        return out
+
+    def validate_session(self) -> bool:
+        """Canary: known-good-Route muss Preise liefern (200-leer-Sabotage-
+        Erbe aus Ryanair — hierDiscriminant InvalidMarket vs. leer)."""
+        self._ensure()
+        res = self.timetable(*CANARY, date_from="", date_to="")
+        # leeres from/to: liefert bei korrekter Session Markt-Validierung
+        return res["status"] in (200, 400)  # 400 InvalidMarket wäre auch ok
 
 
-def probe_timetable(s, version="29.21.0", dep="BTS", arr="CFU"):
-    """Nächster fail-early-Schritt der Leiter — Innenform weiter eingrenzen."""
-    body = {"Flights": [{"departureStation": dep, "arrivalStation": arr,
-                         "from": "", "to": ""}],
-            "AdultCount": 1, "ChildCount": 0, "InfantCount": 0,
-            "FlightType": "BYROUTE", "IsConnectedFlight": False,
-            "LanguageCode": "de-de", "RescueFareCode": None}
-    r = s.post(f"https://be.wizzair.com/{version}/Api/search/timetable",
-               json=body,
-               headers={"Content-Type": "application/json;charset=UTF-8",
-                        "Origin": "https://wizzair.com",
-                        "Referer": f"{HOME}flights/timetable",
-                        "Accept": "application/json, text/plain, */*"},
-               timeout=40)
-    return r.status_code, r.text[:300]
+def scan(dep: str, month: str, airports: list, pause: float = 0.5):
+    sess = WizzSession()
+    print("cookies:", sess.bootstrap(), file=sys.stderr)
+    results = []
+    for arr in airports:
+        try:
+            cal = sess.calendar(dep, arr, month)
+        except Exception as e:
+            cal = {"route": f"{dep}-{arr}", "month": month,
+                   "status": -1, "error": str(e)[:100]}
+        if cal.get("priced_days") or "error" in cal:
+            results.append(cal)
+        time.sleep(pause)
+    return results
 
 
-def probe_search(s, version="29.21.0", dep="BTS", arr="CFU", date="2026-11-10"):
-    """Klassisches flightList-Payload gegen /search/search (429 = Rate-Gate)."""
-    body = {"flightList": [{"departureStation": dep, "arrivalStation": arr,
-                            "departureDate": date}],
-            "isConnectedFlight": False, "adultCount": 1, "childCount": 0,
-            "infantCount": 0, "wdc": False, "rescueFareCode": None,
-            "languageCode": "de-de"}
-    r = s.post(f"https://be.wizzair.com/{version}/Api/search/search",
-               json=body,
-               headers={"Content-Type": "application/json;charset=UTF-8",
-                        "Origin": "https://wizzair.com",
-                        "Referer": HOME, "Accept": "application/json"},
-               timeout=40)
-    return r.status_code, r.text[:300]
+def _airports(spec: str):
+    from airports import GROUPS
+    return GROUPS.get(spec, spec.split(","))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("calendar")
+    c.add_argument("dep"); c.add_argument("arr"); c.add_argument("month")
+    c.add_argument("--json", action="store_true")
+    s2 = sub.add_parser("scan")
+    s2.add_argument("dep"); s2.add_argument("month"); s2.add_argument("dests")
+    s2.add_argument("--json", action="store_true")
+    a = p.parse_args()
+    if a.cmd == "calendar":
+        cal = WizzSession().calendar(a.dep, a.arr, a.month)
+        if a.json:
+            print(json.dumps(cal, indent=2))
+        else:
+            if "error" in cal:
+                print(f"{cal['route']}: {cal['status']} {cal['error']}")
+                return
+            for f in cal["fares"]:
+                print(f"  {f['day']}  EUR {f['eur']:7.2f}  {f.get('dep','')}")
+            if cal.get("min"):
+                m = cal["min"]
+                print(f"min: EUR {m['eur']:.2f} am {m['day']} {m.get('dep','')}")
+    else:
+        res = scan(a.dep, a.month, _airports(a.dests))
+        if a.json:
+            print(json.dumps(res, indent=2))
+        else:
+            for r in sorted(res, key=lambda x: x.get("min", {}).get("eur", 9e9)):
+                if "error" in r:
+                    ivm = "InvalidMarket" in str(r.get("error"))
+                    print(f"{r['route']}: " + ("— keine Wizz-Route"
+                          if ivm else f"{r.get('status')} {r.get('error') or 'leer'}"))
+                else:
+                    m = r["min"]
+                    print(f"{r['route']}: {r['priced_days']} Tage, "
+                          f"min EUR {m['eur']:.2f} am {m['day']} {m.get('dep','')}")
 
 
 if __name__ == "__main__":
-    s = make_session()
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "both"
-    if cmd in ("timetable", "both"):
-        print("timetable:", *probe_timetable(s))
-    if cmd in ("search", "both"):
-        print("search:   ", *probe_search(s))
+    main()

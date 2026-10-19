@@ -48,6 +48,22 @@ klar VIE.)
 
 Tage < 31 = Route nicht täglich / Kalender noch teilweise im Loading.
 
+### Wizz Juli-2027Erste Befunde (2026-10-19, vor Cooldown)
+
+| Route | min | notiert |
+|---|---|---|
+| BTS-LTN | 29,99 | 24.07. (Kalender voll bepreist) |
+| BTS-ATH | 35,99 | 14.07. |
+| BTS-NAP | **14,99** | 29.07. |
+| BTS-FCO | **14,99** | 16.07. |
+| BTS-PMO | 31,99 | 31.07. |
+| BTS-AGP | 59,99 | 07.07. |
+| BTS-SJJ | 49,99 | 03.07. |
+
+Wizz ab BTS: KEINE griechischen Inseln (CFU/HER/RHO/CHQ = InvalidMarket)
+— Griechenland nur ATH. Die Insel-Konkurrenz zu Ryanair kommt also NICHT
+von Wizz ab BTS. VIE-Scans nach dem Cooldown (503-Gate, Minuten warten).
+
 ## Weitere Endpunkte
 
 | Endpunkt | Status |
@@ -56,7 +72,7 @@ Tage < 31 = Route nicht täglich / Kalender noch teilweise im Loading.
 | `farfnd/v4/roundTripFares` | 200, aber leer (`fares:[]`) auch mit Cookies — für RT lieber 2× oneWay |
 | `booking/v4/…/availability` | **409 „Availability declined"** — braucht volle Booking-Flow-Session; für Preissuchen irrelevant |
 | `locate/v1/autocomplete/routes` | **403 CloudFront** — WAF, auch mit vollen Headern. Workaround: Route-Enumeration per farfnd-Probing |
-| Wizz `be.wizzair.com` | **Stand 2026-10-19 (Capture-Versuch am Zug):** UI-Pfad an Train-Wifi gescheitert (Hydration-Crash, 429, Chunk-Timeouts). Neue Erkenntnisse: gültige Such-URL `/de-de/booking/search?...` (alte `/flights/suche` = 404), `POST /Api/search/search` **existiert → 429 Rate-Gate** (klassisches flightList-Payload unverifiziert), timetable-Validierung bleibt bei `MissingFlights` hängen (29.x-Innenform nirgends öffentlich). Finale Lösung: UI-Suche bei stabilem Wifi fahren + Network-Capture. Siehe wizz.py-Docstring (komplette Leiter) |
+| Wizz `be.wizzair.com/29.21.0/Api/search/timetable` | ✅ **FERTIG (2026-10-19, headless!)**: exaktes 5-Feld-Payload via trvl-Projekt gefunden (flightList+from/to+priceType regular — Extras brechen Validation). `InvalidMarket` = keine Wizz-Route (BTS: nur ATH+LTN-Typ-Routen, KEINE Inseln!), 503 = Cooldown nach Burst. **Kasada (KPSDK, 429) liegt NUR auf /Api/search/search** — timetable frei. wizz.py: calendar+scan+airports-Gruppen |
 
 ## Tool-Strategie-Update (2026-10-15)
 
