@@ -29,10 +29,18 @@ for g, lst in airports.GROUPS.items():
 if bad:
     print(f"FAIL airports.py: ungültige IATA: {bad}")
     sys.exit(1)
-dupes = {a for l in airports.GROUPS.values() for a in l
-         if sum(l.count(a) for l in airports.GROUPS.values()) > 1}
+dupes = []
+for g, lst in airports.GROUPS.items():
+    seen = set()
+    for a in lst:
+        if a in seen:
+            dupes.append((g, a))
+        seen.add(a)
+# gruppenübergreifende Überschneidungen sind legitim (MED = Union von
+# Themen); gefangen werden soll Junk (BTS0, CYP-LCA) via 3-Letter-Regel
+# und intra-group-Doppelungen wie oben.
 if dupes:
-    print(f"FAIL airports.py: doppelte IATA gruppenübergreifend: {sorted(dupes)}")
+    print(f"FAIL airports.py: intra-group Dupes: {sorted(dupes)}")
     sys.exit(1)
 print(f"OK  airports.py ({sum(len(l) for l in airports.GROUPS.values())} IATA in {len(airports.GROUPS)} Gruppen)")
 EOF

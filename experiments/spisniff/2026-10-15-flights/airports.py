@@ -47,4 +47,10 @@ SUMMER_LEISURE = [
 CITY = ["STN", "LGW", "MAN", "BVA", "CRL", "MMX", "NYO", "RIX", "WAW",
         "PRG", "KRK", "GDN", "TSF", "BGY", "MXP"]
 
-GROUPS = {"greece": GREECE, "summer": SUMMER_LEISURE, "city": CITY}
+# Mittelmeer-Kern (beide Airlines, live Routen ab BTS/VIE lt. 2026-10-19-Scan)
+MED = ["NAP", "FCO", "PMO", "PSA", "AHO", "CTA",  # Italien
+       "AGP", "ALC", "VLC", "BCN",                 # Spanien
+       "ATH", "SKG", "CFU", "HER", "CHQ",          # Griechenland
+       "PMI", "MLA", "PFO", "LCA", "TIA", "TIV"]   # Inseln + Balkan
+
+GROUPS = {"greece": GREECE, "summer": SUMMER_LEISURE, "city": CITY, "med": MED}
