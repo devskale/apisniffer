@@ -53,4 +53,8 @@ MED = ["NAP", "FCO", "PMO", "PSA", "AHO", "CTA",  # Italien
        "ATH", "SKG", "CFU", "HER", "CHQ",          # Griechenland
        "PMI", "MLA", "PFO", "LCA", "TIA", "TIV"]   # Inseln + Balkan
 
+# Griechische Inseln — kanonische Liste für ALLE Tools (ryanair.py, wizz.py,
+# routes.py, explore.py importieren von hier; keine zweite Kopie).
+GREEK_ISLANDS = [a for a in GREECE if a not in ("ATH", "SKG")]
+
 GROUPS = {"greece": GREECE, "summer": SUMMER_LEISURE, "city": CITY, "med": MED}

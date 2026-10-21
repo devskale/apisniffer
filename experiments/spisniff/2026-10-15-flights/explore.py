@@ -177,16 +177,22 @@ def weekends(origins, dests, months, out_wd, back_wd, span=(1, 4), refresh=False
                 for (a2, _, _), rm2 in rev.items():
                     if a2 != airline:
                         cands.append((a2, rm2.get(b.isoformat())))
-                rp = min((p for _, p in cands if p), default=None)
-                if rp:
-                    results.append({
-                        "route": f"{dep}-{arr}", "out_day": d_str,
-                        "back_day": b.isoformat(), "nights": extra,
-                        "out_eur": op, "back_eur": rp, "total": op + rp,
-                        "airline": airline,
-                        "mixed": (lambda cs: any(a != "same" and p == rp
-                                                 for a, p in cs if p))(cands),
-                    })
+                # GLEICHSTAND: das gewählte Kandidaten-Objekt entscheidet,
+                # nicht der Preis-Vergleich (Retro 2026-10-20: bei
+                # identischem Preis wurde MIX gemeldet, obwohl derselbe
+                # Airline-Rückflug gewählt war).
+                valid = [c for c in cands if c[1] is not None]
+                if not valid:
+                    continue
+                tag, rp = min(valid, key=lambda c: c[1])
+                results.append({
+                    "route": f"{dep}-{arr}", "out_day": d_str,
+                    "back_day": b.isoformat(), "nights": extra,
+                    "out_eur": op, "back_eur": rp, "total": op + rp,
+                    "airline": airline,
+                    "mixed": tag != "same",
+                    "back_airline": None if tag == "same" else tag,
+                })
     return sorted(results, key=lambda x: x["total"])
 
 

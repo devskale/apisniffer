@@ -37,13 +37,11 @@ HDRS = {
     "Locale": "de-AT",
     "Currency": "EUR",
 }
+from airports import GREEK_ISLANDS  # Single Source of Truth (siehe airports.py)
+
 # Known-good validation routes (cheap, always-loaded): if these return
 # zero priced days, the session itself is sabotaged — not the route.
 CANARY_ROUTES = [("BTS", "STN"), ("VIE", "STN")]
-GREEK_ISLANDS = [
-    "HER", "RHO", "CFU", "JTR", "JMK", "KGS", "PVK", "ZTH",
-    "CHQ", "EFL", "VOL", "JTY", "SMI", "AOK", "KZS", "MJT", "LRS", "AXD",
-]
 
 
 class RyanairSession:

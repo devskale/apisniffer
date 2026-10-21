@@ -33,17 +33,24 @@ Usage:
 """
 import argparse
 import calendar as calmod
+import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 
 from curl_cffi import requests
 
+from airports import GREEK_ISLANDS  # Single Source of Truth (siehe airports.py)
+
 HOME = "https://wizzair.com/de-de/"
 VERSION = os.environ.get("WIZZAIR_API_VERSION", "29.21.0")
 TIMETABLE = "https://be.wizzair.com/{v}/Api/search/timetable"
 CANARY = ("BTS", "LTN")  # known-good Wizz-Route ab BTS
+# Canary-Datum: weit genug in der Zukunft, dass die Route im Kalender steht
+# (BTS-LTN fliegt ganzjährig), aber nah genug für günstige Calls.
+CANARY_DAYS_AHEAD = 21
 
 
 class WizzSession:
@@ -53,11 +60,36 @@ class WizzSession:
         self._bootstrapped = False
 
     def bootstrap(self):
-        self.s.get(HOME, headers={"Accept": "text/html",
-                                  "Accept-Language": "de-DE,de;q=0.9"},
-                   timeout=self.timeout)
+        r = self.s.get(HOME, headers={"Accept": "text/html",
+                                      "Accept-Language": "de-DE,de;q=0.9"},
+                       timeout=self.timeout)
         self._bootstrapped = True
+        self._version = self._discover_version(r.text)
         return list(self.s.cookies.keys())
+
+    def _discover_version(self, html: str):
+        """API-Version aus der Homepage-Bootstrap-Config (NUXT public config).
+
+        Real existierender Pfad (Retro 2026-10-20): die Version rotiert
+        häufig (29.15.1 → 29.20.0 → 29.21.0 …) und ein 404 auf der alten
+        Version ist der einzige Warnhinweis. Die Homepage nennt die
+        aktuelle Version im Config-Blob:
+            apiUrl:"https://be.wizzair.com/29.21.0/Api"
+        """
+        m = re.search(r"apiUrl\s*:\s*\"https://be\.wizzair\.com/(\d+\.\d+\.\d+)",
+                      html or "")
+        if m:
+            return m.group(1)
+        return None
+
+    def resolve_version(self) -> str:
+        """Aktive Version: Env-Override > Homepage-Discovery > Default."""
+        env = os.environ.get("WIZZAIR_API_VERSION", "").strip()
+        if env:
+            return env
+        if getattr(self, "_version", None):
+            return self._version
+        return VERSION
 
     def _ensure(self):
         if not self._bootstrapped:
@@ -72,7 +104,7 @@ class WizzSession:
                                 "from": date_from, "to": date_to}],
                 "priceType": price_type, "adultCount": 1,
                 "childCount": 0, "infantCount": 0}
-        r = self.s.post(TIMETABLE.format(v=VERSION), json=body,
+        r = self.s.post(TIMETABLE.format(v=self.resolve_version()), json=body,
                         headers={"Content-Type": "application/json",
                                  "Origin": "https://wizzair.com",
                                  "Referer": HOME + "flights/timetable",
@@ -83,7 +115,8 @@ class WizzSession:
                     "Burst-Scans) — Minuten Pause, dann weiter (WAF-Karma)"}
         if r.status_code == 404:
             return {"status": 404, "error": "version rotated (404) — "
-                    "WIZZAIR_API_VERSION setzen oder _discover_version nutzen"}
+                    "Homepage neu booten (discover) oder WIZZAIR_API_VERSION "
+                    "setzen"}
         if r.status_code != 200:
             codes = []
             try:
@@ -128,12 +161,22 @@ class WizzSession:
         return out
 
     def validate_session(self) -> bool:
-        """Canary: known-good-Route muss Preise liefern (200-leer-Sabotage-
-        Erbe aus Ryanair — hierDiscriminant InvalidMarket vs. leer)."""
+        """Canary: known-good-Route MUSS echte Preise liefern.
+
+        Wichtig (Retro 2026-10-20): der alte Canary.acceptierte 200 *und* 400
+        und war damit IMMER grün — auch bei toter Session. Ein Canary, der
+        nicht rot werden kann, tarnt WAF-/Session-Ausfälle als „keine Route".
+        Kriterium jetzt: 200 + mind. 1 Flug + Preis > 0.
+        """
         self._ensure()
-        res = self.timetable(*CANARY, date_from="", date_to="")
-        # leeres from/to: liefert bei korrekter Session Markt-Validierung
-        return res["status"] in (200, 400)  # 400 InvalidMarket wäre auch ok
+        day = (dt.date.today() + dt.timedelta(days=CANARY_DAYS_AHEAD)).isoformat()
+        res = self.timetable(CANARY[0], CANARY[1], day, day)
+        if res["status"] != 200:
+            return False
+        for f in res.get("flights", []):
+            if (f.get("price") or {}).get("amount"):
+                return True
+        return False
 
 
 def scan(dep: str, month: str, airports: list, pause: float = 0.5):

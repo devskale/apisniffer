@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# apisniffer pre-commit: Smoke ohne Netz (Zug-tauglich).
+# Wird via `git config core.hooksPath .githooks` aktiviert (tracked!).
+exec ./scripts/smoke.sh --skip-network
