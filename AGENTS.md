@@ -134,6 +134,10 @@ README mit Befunden; aktive Module: [flights 2026-10-15](experiments/spisniff/20
 (+ optionaler Netz-Canary). Läuft als pre-commit (ohne Netz) — **nach neuen
 Modulen/Edits einmal laufen lassen**, bevor committet wird.
 
+`scripts/cleanup_tabs.py` — schließt nach Sniff-Runden die offenen
+Browser-Tabs (Chrome CDP-Port 9222). Wird nach jedem Chrome-Tab-Block
+angewendet (Nutzer-Regel 2026-10-21: Tabs nicht horten).
+
 
 ## Guidelines
 

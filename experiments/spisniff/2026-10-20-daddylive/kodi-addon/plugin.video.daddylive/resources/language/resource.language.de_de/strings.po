@@ -1,0 +1,19 @@
+msgctxt "#30000"
+msgid "DaddyLive"
+msgstr "DaddyLive"
+
+msgctxt "#30001"
+msgid "Search"
+msgstr "Suche"
+
+msgctxt "#30002"
+msgid "Categories"
+msgstr "Kategorien"
+
+msgctxt "#30003"
+msgid "No catalogue available"
+msgstr "Kein Katalog abrufbar"
+
+msgctxt "#30004"
+msgid "No playable source found"
+msgstr "Keine abspielbare Quelle gefunden"

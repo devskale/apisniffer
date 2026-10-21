@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings>
+  <category label="Daddylive">
+    <setting id="base_url" type="text" label="Basis-URL" default="https://daddylive.app"/>
+    <setting id="cache_ttl_min" type="number" label="Katalog-Cache (Minuten)" default="15"/>
+    <setting id="search_limit" type="number" label="Max. Suchtreffer" default="50"/>
+    <setting id="resolver_url" type="text" label="Resolver-Service (Rodney)" default="http://127.0.0.1:8191"/>
+  </category>
+</settings>

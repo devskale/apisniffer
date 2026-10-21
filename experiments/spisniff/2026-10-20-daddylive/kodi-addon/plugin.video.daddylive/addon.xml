@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.daddylive" name="DaddyLive Listings" version="1.0.0" provider-name="apisniffer">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_gb">Browse DaddyLive's live listings (categories, days, events, channels) in Kodi</summary>
+    <summary lang="de_de">DaddyLive Live-Programm (Kategorien, Tage, Events, Channels) in Kodi durchsuchen</summary>
+    <description lang="en_gb">Lists the DaddyLive event catalogue (categories, schedules per day, events with their channels and source links). Playback resolves the public embed chain to a playable HLS URL.</description>
+    <description lang="de_de">Listet den DaddyLive-Event-Katalog (Kategorien, Tages-Schedules, Events mit Channels und Quell-Links). Wiedergabe löst die öffentliche Embed-Kette zu einer abspielbaren HLS-URL auf.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <language>en</language>
+    <source>https://github.com/</source>
+    <news>Initial release: catalogue browsing for daddylive.app (2026-10-20).</news>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.png</fanart>
+    </assets>
+    <reuselanguageinvoker>false</reuselanguageinvoker>
+  </extension>
+</addon>
