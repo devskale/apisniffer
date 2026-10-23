@@ -1,4 +1,4 @@
-# Geizhals Re-Sniff (2026-10-23): läuft wieder — SSR-HTML + Budget-Diziplin
+# Geizhals Re-Sniff (2026-10-23): läuft wieder — SSR-Suche + anonyme Preisverlauf-API
 
 Auslöser: Re-Check der historischen Befunde — Geizhals stand auf „heute WAF-403"
 (403 Cloudflare schon für chrome-impersonierten Anonymous-Curl). Frage: wieder
@@ -9,8 +9,9 @@ maschinenlesbar kriegen?
 **Kein hartes Gate — ein weiches Anonymous-Budget hinter Cloudflare.** Frische
 Session + Browser-Header → 200; Burst (≥ ~4 Requests/Minute) → IP-Flag → 403
 für alle weiteren Sessions bis Abkühlung (Minuten). Browser-Kontext (echtes
-Chrome) unbeeindruckt. Es gibt **keine Produkt-JSON-APIs mehr** — die Suche ist
-komplett server-gerendert; Lesen = SSR-HTML parsen.
+Chrome) unbeeindruckt. **Produkt-Suche ist reines SSR-HTML** (keine JSON-API),
+ABER: **`POST /api/gh0/price_history` ist anonym offen** (kein Cookie, kein
+CSRF, CORS `*`) — vollständiger Preisverlauf je Variante.
 
 ## Beweislage
 
@@ -31,17 +32,40 @@ komplett server-gerendert; Lesen = SSR-HTML parsen.
 - URL: `a.galleryview__image-link` `@href` (Achtung: `href` steht im Tag vor `class`)
 - Preis: `€ x,xx` (erster Match im Card-Text), Angebote: `(\d+) Angebote`, Rating: `x.x von 5`
 
+## Produkt-Detail + Preisverlauf (Folge-Sniff, gleiche Session)
+
+- **Produktseite**: SSR-HTML mit `application/ld+json` (schema.org `ProductGroup`:
+  name, brand, aggregateRating, `hasVariant[]` — Varianten-URLs enthalten ihre
+  phist-ID als `a<id>.html`). Preisverlauf-Chart-Div `gh-chart-<id>`.
+- **Preisentwicklung**: eigene Seite `/?phist=<id>&age=<days>` (auch direkt
+  verlinkbar), lädt per `POST /api/gh0/price_history`.
+- **API**: `POST /api/gh0/price_history` — Body `{"id":<id>,"params":{"days":<n>,"loc":"at"}}`.
+  **Anonym offen** (getestet: 200 ohne Cookies/Bootstrap). **`days` ist ein Enum**
+  ({7, 31, 91, 183, 365, 1095, 9999}) — andere Werte → 400 `phistAge`-Validation.
+  Response: `meta` (min/max/current_best/last_formatted) + `response` = Punkte
+  `[ts_ms, preis, offers?]` (91 Tage → 91 Punkte).
+- 400-Body ist JSON mit klarer Fehlermeldung — erst lesen, dann Auth vermuten
+  (hier war es der Enum, nicht ein Gate).
+
 ## Nutzung
 
-`geizhals_read.py "nvme 2tb" [--limit N] [--json] [--from-sample …]`
+```
+geizhals_read.py "nvme 2tb"                              # Suche -> Cards
+geizhals_read.py --url https://geizhals.at/kingston-nv3-v169664.html   # Detail (JSON-LD + phist-ID)
+geizhals_read.py --phist 3248579 --days 365               # Preisverlauf (anonyme API)
+```
 
 **Budget-Regeln** (wie Reddit-RSS): 1 Request pro Minute als Faustregel, frische
 Session pro Lauf, keine Schleifen ohne Pause; bei Exit 2 (403) Minuten warten
 oder Browser-Route (Tab + fetch, siehe Module 2026-10-21-reddit/2026-10-23-wayback).
+Ausnahme: die Preisverlauf-API lief im Test unabhängig vom HTML-Budget.
 
 ## Dateien
 
 | Datei | Was |
 |---|---|
-| `geizhals_read.py` | Suche → Cards (Name/Preis/Offers/Rating/URL) |
-| `raw/search-ssd-full.html` | Browser-geerntetes Sample (375 KB, 30 Cards, Parse-Regression) |
+| `geizhals_read.py` | Suche / Produkt-Detail / Preisverlauf in einem Tool |
+| `raw/search-ssd-full.html` | Browser-geerntetes Such-Sample (375 KB, 30 Cards) |
+| `raw/product-kingston-nv3.html` | Produkt-Sample (504 KB, JSON-LD + gh-chart-ID) |
+| `raw/product-kingston-nv3.jsonld` | JSON-LD-Extrakt (schema.org ProductGroup) |
+| `raw/price-history-req/-resp.network-*` | API-Capture (Body: `{id, params{days, loc}}` → Serie) |
