@@ -58,9 +58,20 @@ wie `2026-10-23-immo/immo_watch.py` (reuse willhaben_kfz/as24_search).
 | `raw/wh-searchconfig-3.network-response` | Kategorien+Sort-Config Auto&Motor |
 | `raw/as24-lst.html` | AS24-SSR-Sample (Parse-Regression) |
 
-## Offen
+## Offen → erledigt 2026-10-24 (Folge-Lauf)
 
-- AS24 `vehicleDetails` (km/Baujahr) mappen
-- `ad-search.willhaben.at/restapi/v2` (direkter API-Host aus verticals-Response)
-- Marktplatz-Vertical 5 (13,6 Mio Inserate — alles andere: Electronics etc.)
-- mobile.at (200 aber Alt-Layout, unklar ob Fahrzeug-Suche), 1000ps-Markt (404 auf /marketplace — Pfad unbekannt)
+- ✅ AS24 `vehicleDetails` gemappt: `mileage_odometer`→km (Tausender-Leerzeichen!),
+  `calendar`→Erstzulassung MM/YYYY→Baujahr, `gearbox`/`gas_pump`/`speedometer`.
+- ✅ **Marktplatz (Vertical 5) lesbar:** `atz/5/301/atverz?keyword=<q>&rows=N&sort=1`
+  — Volltextsuche anonym funktioniert („iphone" → iPhone-Inserate mit Preis/Ort).
+  Kategorie-Filter `b_ATTRIBUTE_TREE=<id>` wird anonym **ignoriert** (identische
+  Ergebnisse für alle IDs — drittes Blindgatter-Muster); Kategorienutzung nur
+  über Browser-Route (SEO-URLs tragen die IDs: `smartphones-handys-2722`,
+  `games-konsolen-2785`, `mode-accessoires-3275`, …).
+- ❌ `ad-search.willhaben.at/restapi/v2` direkt: 400 (auch mit CSRF-Headern) —
+  unklar was fehlt; webapi-Proxy reicht.
+
+## Weiter offen
+
+- mobile.at (200 aber Alt-Layout, unklar ob Fahrzeug-Suche), 1000ps-Markt
+  (404 auf /marketplace — Pfad unbekannt)

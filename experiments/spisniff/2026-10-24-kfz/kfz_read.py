@@ -106,6 +106,12 @@ def as24_parse(html: str) -> list[dict]:
         v = l.get("vehicle", {}) or {}
         loc = (l.get("location", {}) or {}).get("location", {}) or {}
         p = (l.get("price", {}) or {})
+        # vehicleDetails: [{data, iconName, ariaLabel}] -> km/baujahr/getriebe/kraftstoff
+        vd = {x.get("iconName"): x.get("data") for x in (l.get("vehicleDetails") or [])}
+        km_raw = vd.get("mileage_odometer", "")
+        ez = vd.get("calendar", "")  # Erstzulassung MM/YYYY
+        km = _to_float(km_raw.replace("km", "").strip().replace(" ", "")) if km_raw else None
+        baujahr = int(ez.split("/")[-1]) if "/" in ez else None
         out.append({
             "id": l.get("id"),
             "marke": v.get("make"),
@@ -115,6 +121,11 @@ def as24_parse(html: str) -> list[dict]:
             "motor": v.get("motorTypeName"),
             "preis": p.get("priceRaw"),
             "preis_fmt": p.get("priceFormatted"),
+            "km": km,
+            "baujahr": baujahr,
+            "getriebe": vd.get("gearbox"),
+            "kraftstoff": vd.get("gas_pump"),
+            "leistung": vd.get("speedometer"),
             "ort": loc.get("city"),
             "verkaeufer": (l.get("seller", {}) or {}).get("type"),
             "url": ("https://www.autoscout24.at" + l["url"]) if l.get("url") else None,
