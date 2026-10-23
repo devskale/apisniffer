@@ -73,5 +73,10 @@ wie `2026-10-23-immo/immo_watch.py` (reuse willhaben_kfz/as24_search).
 
 ## Weiter offen
 
+- ✅✅ **`ad-search.willhaben.at/restapi/v2` GEKNACKT (Folge-Lauf 2026-10-24):**
+  Mobile-App-API mit lokal berechenbarem Application-Token (HMAC, prior art
+  Vernoxvernax/willhaben-api) —Including SERVERSEITIGER Filter (PRICE_FROM/TO,
+  MILEAGE_TO, YEAR_MODEL_TO), rowsFound-Metadaten, alle Verticals.
+  → [2026-10-24-willhaben-restapi/](../2026-10-24-willhaben-restapi/README.md)
 - mobile.at (200 aber Alt-Layout, unklar ob Fahrzeug-Suche), 1000ps-Markt
   (404 auf /marketplace — Pfad unbekannt)

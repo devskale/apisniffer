@@ -28,7 +28,7 @@ A living index of all HTTP APIs reverse-engineered through this project.
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
 | **BEV Kataster** | `kataster.bev.gv.at` | Open (Re-Check 2026-10-23: 200 + JSON — aber Server-Zertifikatskette unvollständig, Client muss tolerant sein) | `APIs/kataster-bev/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
-| **Willhaben** | `willhaben.at` | Stufe 2: Homepage-Bootstrap + CSRF-Header (anonym, kein Login!) — alte Cookie-Klassifizierung veraltet | [experiments/spisniff/2026-10-23-immo/](experiments/spisniff/2026-10-23-immo/README.md) | ✅ Re-documented 2026-10-23 |
+| **Willhaben** | `willhaben.at` | Zweigleisig: webapi-Proxy (Bootstrap+CSRF-Header, anonym) UND Mobile-API restapi-v2 mit Application-Token (HMAC lokal, kein Login) + serverseitigen Filtern | [restapi](experiments/spisniff/2026-10-24-willhaben-restapi/README.md) · [immo](experiments/spisniff/2026-10-23-immo/README.md) | ✅ Re-documented 2026-10-24 |
 | **DerStandard Immo** | `immobilien.derstandard.at` | Stufe 1: SSR-Flight-Parser anonym; GraphQL-Gateway mit Frontend-x-api-key (Introspection 403) | [experiments/spisniff/2026-10-23-immo/](experiments/spisniff/2026-10-23-immo/README.md) | ✅ Re-documented 2026-10-23 |
 | **Firmenbuch** | `firmenbuch.at` | TBD | `APIs/firmenbuch/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
 | **WKO Firmen** | `wko.at` | TBD | `APIs/wko-firmen/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
