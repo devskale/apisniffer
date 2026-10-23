@@ -27,7 +27,7 @@ A living index of all HTTP APIs reverse-engineered through this project.
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **BEV Kataster** | `kataster.bev.gv.at` | Open | `APIs/kataster-bev/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
+| **BEV Kataster** | `kataster.bev.gv.at` | Open (Re-Check 2026-10-23: 200 + JSON — aber Server-Zertifikatskette unvollständig, Client muss tolerant sein) | `APIs/kataster-bev/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
 | **Willhaben** | `willhaben.at` | Cookie | `APIs/willhaben/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
 | **DerStandard Immo** | `derstandard.at/immo` | TBD | `APIs/derstandard-immo/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
 | **Firmenbuch** | `firmenbuch.at` | TBD | `APIs/firmenbuch/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
@@ -56,7 +56,7 @@ A living index of all HTTP APIs reverse-engineered through this project.
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **Geizhals** | `geizhals.at` | TBD | `APIs/geizhals/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
+| **Geizhals** | `geizhals.at` | ⚠️ Re-Check 2026-10-23: **WAF-gated** — 403 Cloudflare schon für chrome-impersonierten Anonymous-Curl (alt: „partial open") | `APIs/geizhals/` *(verloren — Ziel-Ordner weg)* | ⚠️ Veraltet — Re-Sniff (Transportstufe 3) bei Bedarf |
 | **Energie APIs** | Various | TBD | `APIs/EnergieApis/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
 
 ---
@@ -65,7 +65,7 @@ A living index of all HTTP APIs reverse-engineered through this project.
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **X/Twitter** | `twitter.com` / `x.com` | Anti-bot | `APIs/x-twitter/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
+| **X/Twitter** | `twitter.com` / `x.com` | Anti-bot (Klassifizigkeit vermutlich weiter richtig) | `APIs/x-twitter/` *(verloren — Ziel-Ordner weg)* | ⚠️ Re-Check 2026-10-23: Endpoints der Altdiku tot (`guest/activate.json` → 404) — Re-Sniff bei Bedarf |
 | **Reddit** | `reddit.com` | RSS-Feed anonym (curl_cffi, kleines IP-Budget) · `.json` tot seit 2026-05-30 (403 auf allen Stufen) | [experiments/spisniff/2026-10-21-reddit/](experiments/spisniff/2026-10-21-reddit/README.md) | ✅ Re-documented 2026-10-21 |
 
 **Key Endpoints:**
