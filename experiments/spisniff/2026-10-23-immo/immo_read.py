@@ -18,11 +18,18 @@ DerStandard (Stufe 1, SSR):
 
 Nutzung:
   ./immo_read.py willhaben --area 900 --rows 10            # Wien, Mietwohnungen
+  ./immo_read.py willhaben --area 900 --rows 100 --price-max 1500 --rooms-min 2
   ./immo_read.py willhaben --area 900 --page 2 --json
   ./immo_read.py derstandard --region wien --deal mieten --typ wohnung
   ./immo_read.py derstandard --from-sample raw/dst-suche-wien.html
 
+  ./immo_watch.py --portal willhaben --area 900 --price-max 1500   # neue Inserate
+
 Exit: 0 OK · 2 = 403/401 (Gate/Budget) · 3 sonst
+
+Filter-Hinweis: Die API ignoriert die meisten b_*-Filter anonym (nur b_areaId
+wirkt, getestet 2026-10-23) — Preis/Zimmer/m² werden daher CLIENT-SEITIG
+gefiltert (Attribute liegen ja im Ergebnis). rows=100 pro Seite ist erlaubt.
 """
 
 from __future__ import annotations
@@ -38,7 +45,9 @@ WH_REF = "https://www.willhaben.at/iad/immobilien/mietwohnungen/mietwohnung-ange
 WH_CLIENT = "api@willhaben.at;responsive_web;server;1.0.0;desktop"
 
 
-def willhaben_search(area: int | None = 900, rows: int = 10, page: int = 1, sort: int = 11) -> list[dict]:
+def willhaben_search(area: int | None = 900, rows: int = 10, page: int = 1, sort: int = 1) -> list[dict]:
+    """sort=1 = neueste zuerst UND stabil; sort=11 (Site-Default) ist RANDOMISIERT
+    (2 identische Calls: Overlap 3/100, gemessen 2026-10-24) — nie fuer Watch nutzen."""
     s = requests.Session(impersonate="chrome", timeout=20)
     h = s.get(WH_REF, headers={"accept-language": "de-AT,de;q=0.9"})
     if h.status_code != 200:
@@ -66,6 +75,7 @@ def willhaben_search(area: int | None = 900, rows: int = 10, page: int = 1, sort
             "preis": attrs.get("PRICE", attrs.get("RENT")),
             "m2": attrs.get("ESTATE_SIZE/LIVING_AREA"),
             "zimmer": attrs.get("ROOM_COUNT", attrs.get("NUMBER_OF_ROOMS")),
+            "veroeffentlicht": attrs.get("PUBLISHED_String"),
             "url": f"https://www.willhaben.at/iad/immobilien/d/{ad.get('id')}",
         })
     return out
@@ -117,6 +127,33 @@ def derstandard_search(region: str = "wien", deal: str = "mieten", typ: str = "w
     return derstandard_parse(r.text)
 
 
+def _to_float(v):
+    try:
+        return float(str(v).replace(".", "").replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def apply_filters(data: list[dict], price_min=None, price_max=None,
+                  rooms_min=None, m2_min=None) -> list[dict]:
+    """Client-seitige Filter (Preis/Zimmer/m²) — API ignoriert b_*-Filter anonym."""
+    out = []
+    for d in data:
+        preis = _to_float(d.get("preis") or d.get("miete"))
+        m2 = _to_float(d.get("m2"))
+        zi = _to_float(d.get("zimmer"))
+        if price_min is not None and (preis is None or preis < price_min):
+            continue
+        if price_max is not None and (preis is None or preis > price_max):
+            continue
+        if rooms_min is not None and (zi is None or zi < rooms_min):
+            continue
+        if m2_min is not None and (m2 is None or m2 < m2_min):
+            continue
+        out.append(d)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Immo-Suche: willhaben (API) / derstandard (Flight)")
     ap.add_argument("portal", choices=["willhaben", "derstandard"])
@@ -128,6 +165,10 @@ def main() -> int:
     ap.add_argument("--typ", default="wohnung")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--from-sample", help="offline: HTML aus Datei (derstandard)")
+    ap.add_argument("--price-min", type=float)
+    ap.add_argument("--price-max", type=float)
+    ap.add_argument("--rooms-min", type=float)
+    ap.add_argument("--m2-min", type=float)
     args = ap.parse_args()
 
     try:
@@ -146,6 +187,7 @@ def main() -> int:
     if args.json:
         print(json.dumps(data, indent=1, ensure_ascii=False))
     else:
+        data = apply_filters(data, args.price_min, args.price_max, args.rooms_min, args.m2_min)
         for d in data:
             preis = d.get("preis") or d.get("miete")
             print(f"- {str(preis):>8} € | {str(d.get('m2') or '?'):>5} m² | {str(d.get('ort') or '?')[:22]:22s} | {str(d.get('title'))[:52]}")

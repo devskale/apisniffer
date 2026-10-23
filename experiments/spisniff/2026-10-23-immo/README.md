@@ -22,12 +22,16 @@ cookie-auth, DerStandard TBD) gegen 2026er Realität prüfen und Reader bauen.
 - URL-Grammatik: `/webapi/ad-search/search/atz/2/131/atverz` = vertical 2
   (Immobilien) / category 131 (Mietwohnungen) / `atverz` = ganz Österreich.
   Filter als Query: `b_areaId=900` (**Wien** — gefangen aus der Site-eigenen
-  Suche /mietwohnungen/wien), `rows=N`, `page=N`, `sort=11`,
-  `TOP_AD=topad_result` nur Top-Anzeigen.
-- Slugs im Pfad statt `atverz` (z.B. `/wien`, `/niederoesterreich`) → **0 Treffer**
-  (leere 200er — Sabotage-Muster!). Gebiet IMMER via `b_areaId`.
-- Pagination: `page=2` liefert andere Ergebnisse (geprüft); `start=` reagiert
-  nicht deterministisch — `page=` benutzen.
+  Suche /mietwohnungen/wien), `rows=N` (100 getestet), `page=N`.
+- **SORT-SEMANTIK (kritisch für Watches):** `sort=11` (Site-Default für die
+  Top-Ad-Query) ist **randomisiert** — zwei identische Calls: Overlap 3/100.
+  `sort=1` = neueste zuerst, stabil (30/30). `sort=0/2/7/10/12` ebenfalls stabil.
+  Der Reader nutzt daher `sort=1` + `PUBLISHED_String`-Attribut je Inserat.
+- `b_areaId` filtert grob (Wien + Umkreis — Rechnitz/Eggenburg tauchen auf);
+  strikter Wien-Filter client-seitig über `ort`.
+- Anonymous `b_priceFrom`/`b_roomsFrom`/`b_estate_sizeFrom` werden **ignoriert**
+  (leere 200er ohne Wirkung — Sabotage-Muster); nur `b_priceTo` wirkte in
+  einer Probe. Deshalb filtert der Reader Preis/Zimmer/m² client-seitig.
 
 ## DerStandard Immobilien — SSR-Flight statt API
 
@@ -47,24 +51,34 @@ cookie-auth, DerStandard TBD) gegen 2026er Realität prüfen und Reader bauen.
   `raw/dst-graphql-resp.network-response`), GET-Queries, `properties(input:{filter,sort})`
   liefert volle Objekte (Kosten/Fläche/Location/Advertiser). CORS auf die
   Immo-Domain begrenzt, per curl_cffi irrelevant. **Introspection: 403** —
-  Search-Filter-Felder der `properties()`-Query unerforscht (nur
-  `featuredAs`/`propertyTypes` aus dem Teaser-Query bekannt).
+  Search-Filter-Felder unerforscht: im Frontend-Chunk `0h1c…js` nur die
+  Query-Hülle `query Properties($input: PropertiesInput!)` auffindbar, die
+  Input-Konstruktion (Filter-Feldnamen) liegt serverseitig/woanders. SSR-Route
+  deckt den Bedarf; offen für eine Folgesession.
 
 ## Nutzungs-Beispiele
 
 ```
-./immo_read.py willhaben --area 900 --rows 10          # Wien Mietwohnungen
-./immo_read.py willhaben --area 0 --rows 5             # ganz Österreich
+./immo_read.py willhaben --area 900 --rows 100 --price-max 1500 --rooms-min 2
+./immo_read.py willhaben --area 0 --rows 5              # ganz Österreich
 ./immo_read.py willhaben --area 900 --page 2 --json
 ./immo_read.py derstandard --region wien --deal mieten --typ wohnung
 ./immo_read.py derstandard --from-sample raw/dst-suche-wien.html   # offline
+
+./immo_watch.py --portal both --area 900 --price-max 1500 --rooms-min 2
+./immo_watch.py --reset                               # Baseline neu aufbauen
 ```
+
+`immo_watch.py` merkt sich IDs in `raw/watch-state.json` (max. 2000), meldet
+nur NEUE mit URL, Exit 0 auch bei 0 neuen — Cron-tauglich. Verifiziert
+2026-10-24: Run2 nach Baseline = `neu: 0`.
 
 ## Dateien
 
 | Datei | Was |
 |---|---|
-| `immo_read.py` | Reader für beide Portale |
+| `immo_read.py` | Reader für beide Portale (+ Client-Filter Preis/Zimmer/m²) |
+| `immo_watch.py` | Neue-Inserate-Watch (State-Datei, Cron-tauglich) |
 | `raw/wh-adsearch-resp.network-response` | Willhaben-API-Antwort (Objekt-Schema advertSummary) |
 | `raw/dst-graphql-resp.network-response` | properties()-Antwort (volles Objekt-Schema) |
 | `raw/dst-suche-wien.html` | DerStandard-SSR-Sample (1,7 MB, Flight-Parser-Regression) |
