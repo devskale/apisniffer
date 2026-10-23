@@ -166,6 +166,14 @@ def apply_filters(data, price_min=None, price_max=None, km_max=None, jahr_min=No
     return out
 
 
+def _clean_marke(marke, titel):
+    """Manche Inserate kodieren MAKE/MODEL numerisch (1003/1031) — dann Titel-Token."""
+    if marke is None or str(marke).isdigit():
+        first = str(titel or "").split(" ")[0] if titel else "?"
+        return first if not first.isdigit() else (marke or "?")
+    return marke
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="KFZ/Motorrad: willhaben (API) / as24 (SSR)")
     ap.add_argument("portal", choices=["willhaben", "as24"])
@@ -196,6 +204,8 @@ def main() -> int:
         print(json.dumps(data, indent=1, ensure_ascii=False))
         return 0
     data = apply_filters(data, args.price_min, args.price_max, args.km_max, args.jahr_min)
+    for d in data:
+        d["marke"] = _clean_marke(d.get("marke"), d.get("titel"))
     for d in data:
         preis = d.get("preis_fmt") or (f"{d.get('preis')} €" if d.get("preis") is not None else "?")
         print(f"- {str(preis):>12} | {str(d.get('marke') or '?'):10s} {str(d.get('modell') or '')[:18]:18s}"
