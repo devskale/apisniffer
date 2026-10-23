@@ -60,9 +60,12 @@ Token-Cache: `~/.cache/willhaben-restapi-token.json` (bewusst außerhalb des Rep
 
 ## Offen
 
+- **Jobs (Vertical 1): `atz/1/*` → 500** auf allen Varianten (searchId 1 + 3, mit/ohne
+  keyword) — Jobs läuft offenbar über eine separate Plattform (jobs.willhaben.at),
+  eigenes Sniffing nötig.
 - `atdetail/v1/{id}` auf publicapi.willhaben.at: 400 trotz Token (braucht mehr?)
 - Detail-Attribute pro Kategorie via `/restapi/v2/search/attributes` (in der Spec)
-- OpenAPI-Spec liegt gespiegelt unter `/tmp` — bei Bedarf ins Repo vendorieren
+- OpenAPI-Spec liegt gespiegelt in raw/openapi.yaml
 
 ## Dateien
 

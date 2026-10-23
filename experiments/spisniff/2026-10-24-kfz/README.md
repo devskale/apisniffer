@@ -78,5 +78,8 @@ wie `2026-10-23-immo/immo_watch.py` (reuse willhaben_kfz/as24_search).
   Vernoxvernax/willhaben-api) —Including SERVERSEITIGER Filter (PRICE_FROM/TO,
   MILEAGE_TO, YEAR_MODEL_TO), rowsFound-Metadaten, alle Verticals.
   → [2026-10-24-willhaben-restapi/](../2026-10-24-willhaben-restapi/README.md)
-- mobile.at (200 aber Alt-Layout, unklar ob Fahrzeug-Suche), 1000ps-Markt
-  (404 auf /marketplace — Pfad unbekannt)
+- ✅ mobile.at geklärt: **Jarosch & Haas IT-Firma**, kein Marktplatz — vom Radar
+- ❌ AS24 Motorräder: `/lst-bike/`, `/lst-motorrad/` → 404 — kein Bike-Segment auf
+  autoscout24.at (nur .de-Märkte?), Fahrzeug-Motorrad läuft über Willhaben
+- 1000ps: Marktplatz existiert nur als App (App-Store-Link) — Mobile-API wäre
+  ein eigener Mitm-Auftrag, wenn Bedarf
