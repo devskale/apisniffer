@@ -75,12 +75,13 @@ sweet-cookie installed → reads from **regular Chrome** (not Beta). Both browse
 | Stufe | Wann | Beweis-Session |
 |---|---|---|
 | 1. `curl` / `curl_cffi` smoke (1 Request) | immer zuerst; nur zum Schicht-Befund | — |
-| 2. `curl_cffi` + Session-Bootstrap (Homepage-GET → Cookies klauen) | meist ausreichend; scriptbar, billig | Ryanair farfnd: Cookie-Gate [2026-10-15-flights] |
+| 2. `curl_cffi` + Session-Bootstrap (Homepage-GET → Cookies klauen) | meist ausreichend; scriptbar, billig | Ryanair farfnd: Cookie-Gate [2026-10-15-flights] · Reddit `.rss`: anonymes Feed-Reading [2026-10-21-reddit] |
 | 3. Browser-Kontext fetch (MCP evaluate_script / surf eval) | JS-Challenges, searchId-Harvest, wenn Stufe 2 403-anonym leidet | Kayak poll.js [2026-10-19-kayak] |
 
 **Kritische Muster:**
 - **HTTP 200 + leere Daten = Sabotage, kein Erfolg** (Ryanair farfnd ohne Cookies). Immer gegen eine known-good-Route canary-checken — Module in `experiments/spisniff/` machen das.
 - **403 CloudFront/WAF auf Endpoint = deterministisch.** Eine Variante testen, dann Transportstufe hoch — nicht Parameter/Header endlos variieren.
+- **Reddit `.json` ist tot (2026-05-30 abgeschaltet): 403 auf ALLEN Stufen**, sogar im eingeloggten Browser mit gelöster JS-Challenge — nicht mehr probieren. Lesen läuft über **Atom-Feed `.rss` via curl_cffi** (`experiments/spisniff/2026-10-21-reddit/reddit_read.py`). Achtung: anonymes IP-Budget klein — **429 mit LEEREM Body (0 b)** nach ~5–8 Requests, ~10 min Abkühlung, dann Browser-Kontext-Fetch [2026-10-21-reddit].
 - **`ANONYMOUS_ACCESS_DENIED` (Kayak) = IP/Reputations-Gate**: headless flüchtig, Browser-Kontext zuverlässig.
 - **searchIds/CSRF-Tokens server-geprägt → im Browser ernten** (`/book/flight?code=`, `window.R9.formToken`), headless replayen.
 - **Nach 3 erfolglosen Proben: prior art web-searchen** (`web-search "<api-endpunkt> reverse"`), bevor die 4. geraten wird — hat 2026-10-19 die Kayak-Jagd in einem Call gelöst.
