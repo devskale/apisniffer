@@ -1,0 +1,16 @@
+{"ts": "21:55:26", "probe": "plain-fresh-conn", "status": 200, "dt": 0.55}
+{"ts": "21:55:26", "probe": "plain-session-close-hdr", "status": 200, "dt": 0.52}
+{"ts": "21:55:27", "probe": "plain-session-close-hdr2", "status": 200, "dt": 0.55}
+{"status": 200, "dt": 0.61, "err": null, "probe": "burn-curl-1", "ts": "21:55:45"}
+{"status": 200, "dt": 0.51, "err": null, "probe": "burn-curl-2", "ts": "21:55:46"}
+{"status": 200, "dt": 0.72, "err": null, "probe": "burn-curl-3", "ts": "21:55:47"}
+{"status": 200, "dt": 0.55, "err": null, "probe": "burn-curl-4", "ts": "21:55:47"}
+{"status": 200, "dt": 0.7, "err": null, "probe": "burn-curl-5", "ts": "21:55:48"}
+{"status": 200, "dt": 0.55, "err": null, "probe": "burn-curl-6", "ts": "21:55:48"}
+{"status": 200, "dt": 0.73, "err": null, "probe": "burn-curl-7", "ts": "21:55:49"}
+{"status": 200, "dt": 0.53, "err": null, "probe": "burn-curl-8", "ts": "21:55:50"}
+{"status": 200, "dt": 0.74, "err": null, "probe": "postburn-curl-1", "ts": "21:55:50"}
+{"status": 0, "dt": 0.19, "err": "ConnectionError", "probe": "postburn-plain-fresh", "ts": "21:55:51"}
+{"status": 0, "dt": 0.19, "err": "ConnectionError", "probe": "postburn-cffi-fresh", "ts": "21:55:51"}
+{"status": 0, "dt": 0.19, "err": "curl: (7) Failed to connect to web.archive.org port 443 afte", "probe": "postburn-curl-2", "ts": "21:55:51"}
+{"status": 0, "dt": 0.17, "err": "ConnectionError", "probe": "postburn-plain-fresh-2", "ts": "21:55:51"}

@@ -1,0 +1,21 @@
+== wayback_probe phase=snap rounds=6 gap=2.0s clients=['plain', 'cffi', 'curl'] -> /Users/johannwaldherr/code/clones/apisniffer/experiments/spisniff/2026-10-23-wayback/raw/snap-215407.jsonl
+url=https://web.archive.org/web/20260906193726id_/https://www.reddit.com/r/linuxquestions/comm...
+[21:54:07] r01 plain -> 200   1.9s     8475b
+[21:54:09] r01 cffi  -> 200   1.5s     8475b
+[21:54:11] r01 curl  -> 200   4.7s     8475b
+[21:54:18] r02 plain -> 200   3.3s     8475b
+[21:54:21] r02 cffi  -> 200   0.6s     8475b
+[21:54:21] r02 curl  -> 200   0.5s     8475b
+[21:54:24] r03 plain -> 200   0.6s     8475b
+[21:54:24] r03 cffi  -> 200   0.5s     8475b
+[21:54:25] r03 curl  -> 200   0.5s     8475b
+[21:54:28] r04 plain -> 200   0.6s     8475b
+[21:54:28] r04 cffi  -> 200   0.5s     8475b
+[21:54:29] r04 curl  -> 200   0.7s     8475b
+[21:54:31] r05 plain -> 200   1.5s     8475b
+[21:54:33] r05 cffi  ->   0   0.2s        0b ERR=ConnectionError
+[21:54:33] r05 curl  ->   0   0.2s        0b
+[21:54:35] r06 plain -> 200   0.5s     8475b
+[21:54:36] r06 cffi  ->   0   0.2s        0b ERR=ConnectionError
+[21:54:36] r06 curl  ->   0   0.2s        0b
+== fertig: /Users/johannwaldherr/code/clones/apisniffer/experiments/spisniff/2026-10-23-wayback/raw/snap-215407.jsonl

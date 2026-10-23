@@ -1,0 +1,33 @@
+== wayback_probe phase=cdx rounds=10 gap=2.0s clients=['plain', 'cffi', 'curl'] -> /Users/johannwaldherr/code/clones/apisniffer/experiments/spisniff/2026-10-23-wayback/raw/cdx-215309.jsonl
+url=https://web.archive.org/cdx/search/cdx?url=example.com/&output=json&filter=statuscode:200&...
+[21:53:09] r01 plain -> 200   1.2s      323b
+[21:53:10] r01 cffi  -> 200   0.8s      323b
+[21:53:11] r01 curl  -> 200   1.3s      323b
+[21:53:14] r02 plain -> 200   0.5s      323b
+[21:53:15] r02 cffi  -> 200   1.6s      323b
+[21:53:16] r02 curl  -> 200   0.7s      323b
+[21:53:19] r03 plain -> 200   0.3s      323b
+[21:53:19] r03 cffi  -> 200   1.5s      323b
+[21:53:21] r03 curl  -> 200   0.7s      323b
+[21:53:24] r04 plain -> 200   0.6s      323b
+[21:53:24] r04 cffi  -> 200   0.6s      323b
+[21:53:25] r04 curl  -> 200   0.7s      323b
+[21:53:28] r05 plain -> 200   0.3s      323b
+[21:53:28] r05 cffi  -> 200   1.5s      323b
+[21:53:29] r05 curl  -> 200   0.7s      323b
+[21:53:32] r06 plain -> 200   0.4s      323b
+[21:53:32] r06 cffi  -> 200   0.5s      323b
+[21:53:33] r06 curl  -> 200   0.7s      323b
+[21:53:36] r07 plain -> 200   0.3s      323b
+[21:53:36] r07 cffi  -> 200   0.4s      323b
+[21:53:36] r07 curl  -> 200   1.0s      323b
+[21:53:39] r08 plain -> 200   0.8s      323b
+[21:53:40] r08 cffi  -> 200   5.9s      323b
+[21:53:46] r08 curl  -> 200   0.7s      323b
+[21:53:49] r09 plain -> 200   1.0s      323b
+[21:53:50] r09 cffi  -> 200   3.0s      323b
+[21:53:53] r09 curl  -> 200   0.6s      323b
+[21:53:56] r10 plain -> 200   0.4s      323b
+[21:53:56] r10 cffi  -> 200   0.5s      323b
+[21:53:57] r10 curl  -> 200   0.7s      323b
+== fertig: /Users/johannwaldherr/code/clones/apisniffer/experiments/spisniff/2026-10-23-wayback/raw/cdx-215309.jsonl

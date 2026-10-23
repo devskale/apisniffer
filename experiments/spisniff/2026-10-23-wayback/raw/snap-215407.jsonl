@@ -1,0 +1,18 @@
+{"ts": "21:54:07", "round": 1, "client": "plain", "status": 200, "dt": 1.94, "size": 8475, "retry_after": null}
+{"ts": "21:54:09", "round": 1, "client": "cffi", "status": 200, "dt": 1.54, "size": 8475, "retry_after": null}
+{"ts": "21:54:11", "round": 1, "client": "curl", "status": 200, "dt": 4.675961, "size": 8475, "retry_after": null}
+{"ts": "21:54:18", "round": 2, "client": "plain", "status": 200, "dt": 3.26, "size": 8475, "retry_after": null}
+{"ts": "21:54:21", "round": 2, "client": "cffi", "status": 200, "dt": 0.55, "size": 8475, "retry_after": null}
+{"ts": "21:54:21", "round": 2, "client": "curl", "status": 200, "dt": 0.525983, "size": 8475, "retry_after": null}
+{"ts": "21:54:24", "round": 3, "client": "plain", "status": 200, "dt": 0.55, "size": 8475, "retry_after": null}
+{"ts": "21:54:24", "round": 3, "client": "cffi", "status": 200, "dt": 0.51, "size": 8475, "retry_after": null}
+{"ts": "21:54:25", "round": 3, "client": "curl", "status": 200, "dt": 0.544774, "size": 8475, "retry_after": null}
+{"ts": "21:54:28", "round": 4, "client": "plain", "status": 200, "dt": 0.55, "size": 8475, "retry_after": null}
+{"ts": "21:54:28", "round": 4, "client": "cffi", "status": 200, "dt": 0.54, "size": 8475, "retry_after": null}
+{"ts": "21:54:29", "round": 4, "client": "curl", "status": 200, "dt": 0.687207, "size": 8475, "retry_after": null}
+{"ts": "21:54:31", "round": 5, "client": "plain", "status": 200, "dt": 1.52, "size": 8475, "retry_after": null}
+{"ts": "21:54:33", "round": 5, "client": "cffi", "status": 0, "dt": 0.18, "size": 0, "retry_after": null, "err": "ConnectionError"}
+{"ts": "21:54:33", "round": 5, "client": "curl", "status": 0, "dt": 0.173257, "size": 0, "retry_after": null}
+{"ts": "21:54:35", "round": 6, "client": "plain", "status": 200, "dt": 0.52, "size": 8475, "retry_after": null}
+{"ts": "21:54:36", "round": 6, "client": "cffi", "status": 0, "dt": 0.18, "size": 0, "retry_after": null, "err": "ConnectionError"}
+{"ts": "21:54:36", "round": 6, "client": "curl", "status": 0, "dt": 0.180535, "size": 0, "retry_after": null}

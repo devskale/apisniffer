@@ -1,0 +1,3 @@
+{"ts": "21:58:44", "step": "warm-session-cdx-cheap", "status": 200, "dt": 1.54, "size": 323}
+{"ts": "21:58:45", "step": "warm-session-snap", "status": 200, "dt": 0.19, "size": 8475}
+{"ts": "21:58:45", "step": "control-fresh-conn", "status": 200, "dt": 0.54, "size": 8475}
