@@ -75,6 +75,17 @@ sterben um sie herum.
 
 ## Dateien
 
+## Nachtrag: CDX-Formen-Bench (2026-10-23, Issue Nachtrag 2/3)
+
+**Structural split: exact ist die schnelle Klasse (12/12 × 200, 0,3–4,6 s), die gesamte
+prefix-Familie (matchType=prefix UND Glob, full UND kanonisch) ist langsam und flappy
+(23–57 s, nur 5/12 × 200, sonst 503-Fast-Fail).** Glob ≠ Rettung — die skale-skills-
+n=2-Beobachtung war Timing-Glück. `fastLatest=true`: korrekt (echtes latest-N), kein
+Latenzgewinn auf Pfad-URLs. Login-Befund: IA-Anti-Bot (Blog 2026-09-15) exoniert laut
+Kommentator Logged-in-Sessions von 429ern — hilft gegen Bot-Gate, nicht gegen CDX-Last.
+
+Dateien: `cdx_forms.py`, `raw/cdx-forms-*.jsonl`, `bench-forms.log`.
+
 | Datei | Was |
 |---|---|
 | `wayback_probe.py` | Interleave-Bench (cdx/snap/burst Phasen, JSONL-Output) |
