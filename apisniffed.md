@@ -66,7 +66,7 @@ A living index of all HTTP APIs reverse-engineered through this project.
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
 | **X/Twitter** | `twitter.com` / `x.com` | Anti-bot | `APIs/x-twitter/` *(verloren — Ziel-Ordner weg)* | ✅ Complete |
-| **Reddit** | `reddit.com` | TBD | `APIs/reddit/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
+| **Reddit** | `reddit.com` | RSS-Feed anonym (curl_cffi, kleines IP-Budget) · `.json` tot seit 2026-05-30 (403 auf allen Stufen) | [experiments/spisniff/2026-10-21-reddit/](experiments/spisniff/2026-10-21-reddit/README.md) | ✅ Re-documented 2026-10-21 |
 
 **Key Endpoints:**
 - Twitter: Auth, timeline read, tweet write, media upload

@@ -1,0 +1,11 @@
+{
+  "operation": "ExposeVariant",
+  "variables": {
+    "input": {
+      "experimentName": "shreddit_search_expanded_composer",
+      "variant": "ephemeral",
+      "experimentVersion": "8"
+    }
+  },
+  "csrf_token": "REDACTED"
+}
