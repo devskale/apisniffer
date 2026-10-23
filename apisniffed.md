@@ -56,7 +56,7 @@ A living index of all HTTP APIs reverse-engineered through this project.
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **Geizhals** | `geizhals.at` | ⚠️ Re-Check 2026-10-23: **WAF-gated** — 403 Cloudflare schon für chrome-impersonierten Anonymous-Curl (alt: „partial open") | `APIs/geizhals/` *(verloren — Ziel-Ordner weg)* | ⚠️ Veraltet — Re-Sniff (Transportstufe 3) bei Bedarf |
+| **Geizhals** | `geizhals.at` | Weiches Anonymous-Budget hinter Cloudflare (frische Session: 200; Burst → IP-Flag 403, Minuten Abkühlung) — **keine Produkt-JSON-APIs mehr**, Suche = SSR-HTML | [experiments/spisniff/2026-10-23-geizhals/](experiments/spisniff/2026-10-23-geizhals/README.md) | ✅ Re-documented 2026-10-23 — Reader läuft |
 | **Energie APIs** | Various | TBD | `APIs/EnergieApis/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
 
 ---
