@@ -60,6 +60,16 @@ Transport wie im [2026-10-19-kayak](../2026-10-19-kayak/)-Modul (Browser-Kontext
     field …` (iterativ erkundbar)
 - Sample: `raw/kayak-cars-poll.json` (384 KB, voller Poll-Response)
 
+## Schutzleistungen/Vollkasko (Funnel-Befund 2026-10-24)
+
+SERP-Preise = **Basispreise**; der Schutzumfang ist je Angebot fix (kein Paket-Umschalter).
+Angebote mit Badge **„Rundum-sorglos-Sieger“** enthalten Vollkasko komplett
+(Vollkasko+Diebstahl, Erstattung der Selbstbeteiligung, Glas-/Reifenschutz,
+Unterbodenschutz, Haftung ~5,4 Mio €) — produktseiten-spezifiziert inkl.
+Kaution (z. B. 200 €) und Tankregelung. Zürich-Referenz: Rundum-Sieger
+Economy (Citroen C3) 84 €/42 € pro Tag vs. billigstem Basis-Kleinwagen 72 €
+→ Vollkasko-Komplett effektiv +12 €.
+
 ## Dateien
 
 | Datei | Was |
