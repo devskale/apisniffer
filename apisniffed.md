@@ -65,7 +65,7 @@ A living index of all HTTP APIs reverse-engineered through this project.
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **X/Twitter** | `twitter.com` / `x.com` | Anti-bot (Klassifizigkeit vermutlich weiter richtig) | `APIs/x-twitter/` *(verloren — Ziel-Ordner weg)* | ⚠️ Re-Check 2026-10-23: Endpoints der Altdiku tot (`guest/activate.json` → 404) — Re-Sniff bei Bedarf |
+| **X/Twitter** | `x.com` | Read = **anonym via Syndication** (`tweet-result?id&token=a`, blind validiert!) — alte Cookie-Klassifizierung für Reads veraltet · Write = Anti-bot (unverändert) · GraphQL Guest dicht (Hashes dynamisch) | [experiments/spisniff/2026-10-24-x-twitter/](experiments/spisniff/2026-10-24-x-twitter/README.md) | ✅ Re-documented 2026-10-24 |
 | **Reddit** | `reddit.com` | RSS-Feed anonym (curl_cffi, kleines IP-Budget) · `.json` tot seit 2026-05-30 (403 auf allen Stufen) | [experiments/spisniff/2026-10-21-reddit/](experiments/spisniff/2026-10-21-reddit/README.md) | ✅ Re-documented 2026-10-21 |
 
 **Key Endpoints:**
