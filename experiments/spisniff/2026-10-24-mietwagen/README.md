@@ -45,8 +45,20 @@ kein Browser. **Nur die Offers selbst kommen im Browser nicht per XHR daher**
 | checkfelix.at | Timeout auf Stufe 1 — Kayak-Familie, siehe kayak-Modul |
 | ShareNow | 0-KB-Response (JS-Shell) |
 
-**Kayak-Mietwagen**: siehe bestehendes [2026-10-19-kayak](../2026-10-19-kayak/) —
-Transport (zweischichtig) ist dort gelöst, `/cars` analog anzuwenden.
+**Kayak-Mietwagen (2026-10-24, gleiche Session — GEKNACKT):**
+Transport wie im [2026-10-19-kayak](../2026-10-19-kayak/)-Modul (Browser-Kontext + formToken):
+- Such-URL: `https://www.kayak.de/cars/<Ort>/<von>/<bis>` (kayak.at = Squatter!) →
+  leitet auf `?sort=distance_a&searchId=<id>`
+- **Poll**: `POST /i/api/search/v1/cars/poll` mit **nur** `{searchId}` +
+  `x-csrf: window.R9.formToken` → 200, ~385 KB:
+  - `combinedResults[]` je Offer: `price{price,localizedPrice}`, `carType`,
+    `providers`, `rankingScore`, `isCheapestRecommended` …
+  - `agencyMap` (Anbieter-Lookup: greenmotion/alamo/autounion…),
+    `providerMap`, `carLocationMap`, `cheapestPrice`, `totalCount` (1034 für
+    Wien 14.–21.11.2026, billigster 26 €)
+  - Body-Validierung ist mitteilsam: unbekannte Felder → 400 `Unrecognized
+    field …` (iterativ erkundbar)
+- Sample: `raw/kayak-cars-poll.json` (384 KB, voller Poll-Response)
 
 ## Dateien
 
@@ -57,3 +69,4 @@ Transport (zweischichtig) ist dort gelöst, `/cars` analog anzuwenden.
 | `raw/bmw-autosuggest-resp.network-response` | Floyt-Autosuggest (Body verfallen, URL dokumentiert) |
 | `raw/bmw-offers-dom.json` | DOM-extrahierte Offers (Route-B-Beweis) |
 | `raw/bmw-serp-session.html` | Quotes-Seite mit Session (10-KB-Shell — beweist: kein SSR) |
+| `raw/kayak-cars-poll.json` | Kayak-Cars-Poll-Response (384 KB, combinedResults + agencyMap) |
