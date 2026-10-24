@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>FLOYT - Your drive. Your choice.</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+      data-react-helmet="true"
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#00977d" />
+    <meta name="color-scheme" content="light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="FLOYT" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="application-name" content="FLOYT" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://js-agent.newrelic.com" crossorigin />
+    <link rel="preconnect" href="https://consumer-api.floyt.com" crossorigin />
+    <link rel="preconnect" href="https://api.usercentrics.eu" crossorigin />
+    <link rel="preconnect" href="https://app.usercentrics.eu" crossorigin />
+    <link
+      rel="preconnect"
+      href="https://aggregator.service.usercentrics.eu"
+      crossorigin
+    />
+    <link
+      rel="preconnect"
+      href="https://consent-api.service.consent.usercentrics.eu"
+      crossorigin
+    />
+    <link
+      rel="preconnect"
+      href="https://uct.service.usercentrics.eu"
+      crossorigin
+    />
+    <link
+      rel="preconnect"
+      href="https://api.billiger-mietwagen.de"
+      crossorigin
+    />
+    <link
+      rel="preconnect"
+      href="https://image.billiger-mietwagen.de"
+      crossorigin
+    />
+    <!-- Discovered here, in the static HTML, rather than left to the
+         `<script>` tag `features/google-tag-manager` renders: that one only
+         exists once React has mounted, by which point dozens of this app's
+         own JS chunks are already ahead of it in the queue (BOOK-257). The
+         path is the same for every whitelabel; see `baseURLImg` in
+         `configuration/domain/`. -->
+    <link
+      rel="preload"
+      as="script"
+      fetchpriority="high"
+      href="/static/default/de-de/js/cookie_layer.js"
+    />
+    <script>
+      window.bmIframeMessages = [];
+      window.bmIframeMessageCallback = function (ev) {
+        window.bmIframeMessages.push(ev);
+      };
+      window.addEventListener('message', window.bmIframeMessageCallback);
+    </script>
+    <script type="module" crossorigin src="/reservation/static/js/index-mad5isv1.js"></script>
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/rolldown-runtime.b9miacsj.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/uniqueId.kmpe7bv3.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/extends.knyxmo9h.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/es.gisikohd.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/react-intl.of78w412.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/constants.c7n8975x.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/paths.h1zpno9n.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/logger.ozz52b2i.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/typesafe-actions.umd.production.pbj1iofg.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/iframe-connector.do6k7cgx.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/inheritsLoose.cgto2z2d.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/polished.esm.dty2o0fj.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/buildMatchPatternFn.n4vdf6xj.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/de.nmgyukqi.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/date-formats.n5l6a7pz.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/feature-toggles.c9z4ushd.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/get-locale.duha7h2u.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/preload-helper.hwr64s89.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/prop-types.jz0sl0yo.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/svglogo.bo80d3om.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/floyt-spinner.duc96pc4.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/google.bwh1tntg.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/animations.k6pok42w.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/button-types.d7iytuxb.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/svgicon.cd005473.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/focus.s5ezeccr.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/button.g25vxsk7.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/severities.g3y0l9yv.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/live-region-roles.do5vc9wf.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/danger.nvo6tjge.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/close-button.n1iwtkem.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/info-circle.ojnvielh.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/_baseIsEqual.j7virrru.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/actions.iqtdfbxt.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/_setToString.dhkcl6wu.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/plain.lwi9hxas.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/formValueSelector.gresxbk8.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/isEmpty.mkw12axs.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/getFormValues.jodjc458.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/credit-card-vendors.bt3c0f8v.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/reselect.og4c836t.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/hydrate-template-string.jng965ex.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.o114smuz.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/date.m7h3ftrc.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.lkxruxjk.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/_flatRest.fycaw2hy.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/get.l0qxt16r.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.jq3hn9q5.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/utils.m7prsktd.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.jlpn1obc.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/_createCompounder.eacg646o.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/error-type.el3dzpc3.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/deposit-infos.m9ugjemk.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.obm1imit.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/constants.o17gjb1b.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/is-insurance-bundle.g59zj338.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.hfghewyi.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.rd6i3dwz.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/types.2pjq4y2p.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.bi8aglqh.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/constants.i6zhkkq7.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.hvi8emtx.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/selectors.bsyqwk0y.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/scroll.o1okdafs.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/types.mydxch4s.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/actions.j13wofac.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/constants.iuc4vypr.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/functions.my7z53gd.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/data-layer.lst1f7s2.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/account-data.fq5cqmtk.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/format.cscn7hnf.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/car-error.fz6s5wzw.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/headline-main.fi8ax63s.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/play-store.nnmrfp3r.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/constants.kyhaii1i.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/play-store-link.ofsqhk8q.chunk.js">
+    <link rel="modulepreload" crossorigin href="/reservation/static/js/errors.k0ync9m2.chunk.js">
+    <link rel="stylesheet" crossorigin href="/reservation/static/js/index-ek3opoz7.css">
+  <link rel="manifest" href="/reservation/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/reservation/registerSW.js"></script></head>
+
+  <body>
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <div id="root"></div>
+    <script>
+      if (
+        navigator &&
+        navigator.connection &&
+        !navigator.connection.effectiveType
+      ) {
+        navigator.connection.effectiveType = '';
+      }
+    </script>
+  </body>
+</html>
