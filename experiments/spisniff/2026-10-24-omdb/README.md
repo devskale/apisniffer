@@ -35,8 +35,27 @@ The Matrix (1999)
   Plot:   A computer hacker discovers ...
 ```
 
+## Wiederverwendung (Helper)
+
+```python
+from omdb_helper import get_by_id, get_by_title, rt_rating
+
+m = get_by_id("tt0133093")
+print(m["Title"], m["imdbRating"])
+
+r = rt_rating("Inception", year=2010)   # "86%" oder None
+```
+
+CLI des Helpers:
+
+```bash
+python omdb_helper.py --id tt0133093
+python omdb_helper.py --title "Inception" --year 2010 --rt-only
+```
+
 ## Dateien
 
 | Datei | Was |
 |---|---|
-| `omdb_read.py` | OMDb-Reader (Titel/ID → Film-Daten + RT) |
+| `omdb_read.py` | CLI-Reader (Titel/ID → Film-Daten + RT) |
+| `omdb_helper.py` | Importierbarer Helper (`get_by_id`, `get_by_title`, `rt_rating`) für Wiederverwendung |
