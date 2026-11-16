@@ -1,0 +1,2 @@
+# Gecrawlte Daten: reproduzierbar via tiss_cli.py crawl + details, nicht ins Repo
+data/*.db
