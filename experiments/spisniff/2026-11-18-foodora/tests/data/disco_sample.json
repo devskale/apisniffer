@@ -1,0 +1,1224 @@
+{
+ "data": {
+  "available_count": 966,
+  "returned_count": 3,
+  "items": [
+   {
+    "id": 4530,
+    "code": "w44w",
+    "accepts_instructions": true,
+    "address": "Jägerstraße 40",
+    "address_line2": "",
+    "budget": 3,
+    "chain": {
+     "code": "cy2li",
+     "name": "Burger Brothers",
+     "main_vendor_code": "w44w",
+     "url_key": "REDACTED_TOKEN"
+    },
+    "city": {
+     "name": "Wien"
+    },
+    "cuisines": [
+     {
+      "id": 66,
+      "name": "Amerikanisch",
+      "url_key": "amerikanisch",
+      "main": false
+     },
+     {
+      "id": 64,
+      "name": "Burgers",
+      "url_key": "burgers",
+      "main": true
+     }
+    ],
+    "custom_location_url": "",
+    "customer_type": "all",
+    "delivery_box": "",
+    "delivery_fee_type": "amount",
+    "description": "",
+    "distance": 2.517,
+    "food_characteristics": [],
+    "has_delivery_provider": true,
+    "hero_image": "https://images.deliveryhero.io/image/fd-mj/LH/w44w-listing.jpeg",
+    "hero_listing_image": "https://images.deliveryhero.io/image/fd-mj/LH/w44w-listing.jpeg",
+    "is_new_until": "2016-06-18T00:00:00Z",
+    "premium_position": 0,
+    "latitude": 48.2307594,
+    "logo": "https://images.deliveryhero.io/image/fd-mj/at-logos/w44w-logo.jpeg",
+    "longitude": 16.3710229,
+    "loyalty_percentage_amount": 0.0,
+    "loyalty_program_enabled": false,
+    "maximum_express_order_amount": 0,
+    "metadata": {
+     "has_discount": true,
+     "timezone": "Europe/Vienna",
+     "close_reasons": [],
+     "available_in": null,
+     "events": [],
+     "is_delivery_available": true,
+     "is_pickup_available": true,
+     "is_dine_in_available": false,
+     "is_express_delivery_available": false,
+     "is_temporary_closed": false,
+     "is_flood_feature_closed": false
+    },
+    "minimum_delivery_fee": 0.0,
+    "minimum_delivery_time": 0.0,
+    "minimum_order_amount": 0.0,
+    "minimum_pickup_time": 15.0,
+    "name": "Burger Brothers",
+    "payment_types": [],
+    "post_code": "1200",
+    "primary_cuisine_id": 64,
+    "rating": 4.5,
+    "redirection_url": "https://foodora.at/restaurant/w44w/burger-brothers",
+    "review_number": 6222,
+    "review_with_comment_number": 0,
+    "score": 0.0,
+    "service_fee_percentage_amount": 0,
+    "service_tax_percentage_amount": 0,
+    "tag": "NEXTGEN_FEATURED_TAG",
+    "tags": [
+     {
+      "code": "FEAT",
+      "text": "NEXTGEN_FEATURED_TAG"
+     },
+     {
+      "code": "DEAL",
+      "text": "Bis zu -25%",
+      "label_metadata": {
+       "deal": {
+        "id": "372214"
+       }
+      }
+     },
+     {
+      "code": "DEAL",
+      "text": "NEXTGEN_FREE_DELIVERY_TAG"
+     }
+    ],
+    "url_key": "burger-brothers",
+    "vat_percentage_amount": 0,
+    "characteristics": {
+     "cuisines": [
+      {
+       "id": 66,
+       "name": "Amerikanisch",
+       "url_key": "amerikanisch",
+       "main": false
+      },
+      {
+       "id": 64,
+       "name": "Burgers",
+       "url_key": "burgers",
+       "main": true
+      }
+     ],
+     "food_characteristics": [],
+     "primary_cuisine": {
+      "id": 64,
+      "name": "Burgers",
+      "url_key": "burgers",
+      "main": true
+     }
+    },
+    "vendor_points": 12596,
+    "vertical": "restaurants",
+    "vertical_segment": "restaurants",
+    "vertical_parent": "Restaurant",
+    "web_path": "https://foodora.at/restaurant/w44w/burger-brothers",
+    "website": "",
+    "has_online_payment": true,
+    "discounts_info": [],
+    "discounts": [],
+    "vendor_legal_information": {
+     "legal_name": "Ala Eltakaly",
+     "trade_register_number": ""
+    },
+    "disclaimers": [],
+    "customer_phone": "+4319686415",
+    "vertical_type_ids": [
+     "restaurants"
+    ],
+    "loyalty_programs": [],
+    "delivery_provider": "platform_delivery",
+    "is_active": true,
+    "is_best_in_city": false,
+    "is_checkout_comment_enabled": false,
+    "is_delivery_enabled": true,
+    "is_new": false,
+    "is_pickup_enabled": true,
+    "is_premium": true,
+    "is_preorder_enabled": true,
+    "is_replacement_dish_enabled": false,
+    "is_service_fee_enabled": false,
+    "is_service_tax_enabled": false,
+    "is_service_tax_visible": false,
+    "is_test": false,
+    "is_vat_disabled": false,
+    "is_vat_included_in_product_price": true,
+    "is_vat_visible": false,
+    "is_voucher_enabled": true,
+    "is_promoted": false,
+    "ncr_pricing_model": "cpc",
+    "ncr_token": "REDACTED_TOKEN",
+    "tag_ids": [],
+    "is_meal_for_one_vendor": false,
+    "is_preferred_partner": false
+   },
+   {
+    "id": 26078,
+    "code": "sfxb",
+    "accepts_instructions": true,
+    "address": "Jägerstraße 10",
+    "address_line2": "",
+    "budget": 2,
+    "chain": {
+     "code": "ca6ix",
+     "name": "Voodoo Burger",
+     "main_vendor_code": "ohcu",
+     "url_key": "voodoo-burger"
+    },
+    "city": {
+     "name": "Wien"
+    },
+    "cuisines": [
+     {
+      "id": 64,
+      "name": "Burgers",
+      "url_key": "burgers",
+      "main": true
+     }
+    ],
+    "custom_location_url": "",
+    "customer_type": "all",
+    "delivery_box": "",
+    "delivery_fee_type": "amount",
+    "description": "",
+    "distance": 2.134,
+    "food_characteristics": [
+     {
+      "id": 203,
+      "name": "Halal ",
+      "is_halal": false,
+      "is_vegetarian": false
+     }
+    ],
+    "has_delivery_provider": true,
+    "hero_image": "https://images.deliveryhero.io/image/fd-mj/LH/sfxb-listing.jpg",
+    "hero_listing_image": "https://images.deliveryhero.io/image/fd-mj/LH/sfxb-listing.jpg",
+    "is_new_until": "2023-07-15T22:00:00Z",
+    "premium_position": 1,
+    "latitude": 48.2272816,
+    "logo": "https://images.deliveryhero.io/image/fd-mj/at-logos/ca6ix-logo.jpg",
+    "longitude": 16.3706734,
+    "loyalty_percentage_amount": 0.0,
+    "loyalty_program_enabled": false,
+    "maximum_express_order_amount": 0,
+    "metadata": {
+     "has_discount": true,
+     "timezone": "Europe/Vienna",
+     "close_reasons": [],
+     "available_in": null,
+     "events": [],
+     "is_delivery_available": true,
+     "is_pickup_available": true,
+     "is_dine_in_available": false,
+     "is_express_delivery_available": false,
+     "is_temporary_closed": false,
+     "is_flood_feature_closed": false
+    },
+    "minimum_delivery_fee": 0.0,
+    "minimum_delivery_time": 0.0,
+    "minimum_order_amount": 0.0,
+    "minimum_pickup_time": 15.0,
+    "name": "Voodoo Burger",
+    "payment_types": [],
+    "post_code": "1200",
+    "primary_cuisine_id": 64,
+    "rating": 4.3,
+    "redirection_url": "https://foodora.at/restaurant/sfxb/voodoo-burger-sfxb",
+    "review_number": 2559,
+    "review_with_comment_number": 0,
+    "score": 0.0,
+    "service_fee_percentage_amount": 0,
+    "service_tax_percentage_amount": 0,
+    "tag": "NEXTGEN_FEATURED_TAG",
+    "tags": [
+     {
+      "code": "FEAT",
+      "text": "NEXTGEN_FEATURED_TAG"
+     },
+     {
+      "code": "DEAL",
+      "text": "Bis zu -25%",
+      "label_metadata": {
+       "deal": {
+        "id": "375442"
+       }
+      }
+     },
+     {
+      "code": "DEAL",
+      "text": "NEXTGEN_FREE_DELIVERY_TAG"
+     }
+    ],
+    "url_key": "voodoo-burger-sfxb",
+    "vat_percentage_amount": 0,
+    "characteristics": {
+     "cuisines": [
+      {
+       "id": 64,
+       "name": "Burgers",
+       "url_key": "burgers",
+       "main": true
+      }
+     ],
+     "food_characteristics": [
+      {
+       "id": 203,
+       "name": "Halal ",
+       "is_halal": false,
+       "is_vegetarian": false
+      }
+     ],
+     "primary_cuisine": {
+      "id": 64,
+      "name": "Burgers",
+      "url_key": "burgers",
+      "main": true
+     }
+    },
+    "vendor_points": 6729,
+    "vertical": "restaurants",
+    "vertical_segment": "restaurants",
+    "vertical_parent": "Restaurant",
+    "web_path": "https://foodora.at/restaurant/sfxb/voodoo-burger-sfxb",
+    "website": "",
+    "has_online_payment": true,
+    "discounts_info": [],
+    "discounts": [],
+    "vendor_legal_information": {
+     "legal_name": "VOODOO BURGER E.U.",
+     "trade_register_number": "34226698"
+    },
+    "disclaimers": [],
+    "customer_phone": "+4312389945",
+    "vertical_type_ids": [
+     "restaurants"
+    ],
+    "loyalty_programs": [],
+    "delivery_provider": "vendor_delivery",
+    "is_active": true,
+    "is_best_in_city": false,
+    "is_checkout_comment_enabled": false,
+    "is_delivery_enabled": true,
+    "is_new": false,
+    "is_pickup_enabled": true,
+    "is_premium": true,
+    "is_preorder_enabled": true,
+    "is_replacement_dish_enabled": false,
+    "is_service_fee_enabled": false,
+    "is_service_tax_enabled": false,
+    "is_service_tax_visible": false,
+    "is_test": false,
+    "is_vat_disabled": false,
+    "is_vat_included_in_product_price": true,
+    "is_vat_visible": false,
+    "is_voucher_enabled": true,
+    "is_promoted": false,
+    "ncr_pricing_model": "cpc",
+    "ncr_token": "REDACTED_TOKEN",
+    "tag_ids": [],
+    "is_meal_for_one_vendor": false,
+    "is_preferred_partner": false
+   },
+   {
+    "id": 32253,
+    "code": "tet4",
+    "accepts_instructions": true,
+    "address": "Große Neugasse 5",
+    "address_line2": "",
+    "budget": 2,
+    "chain": {
+     "code": "",
+     "name": "",
+     "main_vendor_code": "",
+     "url_key": ""
+    },
+    "city": {
+     "name": "Wien"
+    },
+    "cuisines": [
+     {
+      "id": 48,
+      "name": "Italienisch",
+      "url_key": "italienisch",
+      "main": true
+     },
+     {
+      "id": 1055,
+      "name": "Europäisch",
+      "url_key": "europaisch",
+      "main": false
+     },
+     {
+      "id": 1073,
+      "name": "Pasta",
+      "url_key": "pasta",
+      "main": false
+     },
+     {
+      "id": 52,
+      "name": "Pizza",
+      "url_key": "pizza",
+      "main": false
+     },
+     {
+      "id": 1070,
+      "name": "Österreichisch",
+      "url_key": "osterreichisch",
+      "main": false
+     }
+    ],
+    "custom_location_url": "",
+    "customer_type": "all",
+    "delivery_box": "",
+    "delivery_fee_type": "amount",
+    "description": "",
+    "distance": 1.93,
+    "food_characteristics": [],
+    "has_delivery_provider": true,
+    "hero_image": "https://images.deliveryhero.io/image/fd-mj/LH/tet4-listing.jpeg",
+    "hero_listing_image": "https://images.deliveryhero.io/image/fd-mj/LH/tet4-listing.jpeg",
+    "is_new_until": "2026-05-15T00:00:00Z",
+    "premium_position": 2,
+    "latitude": 48.1916695,
+    "logo": "https://images.deliveryhero.io/image/fd-mj/at-logos/tet4-logo.jpeg",
+    "longitude": 16.3658637,
+    "loyalty_percentage_amount": 0.0,
+    "loyalty_program_enabled": false,
+    "maximum_express_order_amount": 0,
+    "metadata": {
+     "has_discount": true,
+     "timezone": "Europe/Vienna",
+     "close_reasons": [],
+     "available_in": null,
+     "events": [],
+     "is_delivery_available": true,
+     "is_pickup_available": true,
+     "is_dine_in_available": false,
+     "is_express_delivery_available": false,
+     "is_temporary_closed": false,
+     "is_flood_feature_closed": false
+    },
+    "minimum_delivery_fee": 0.0,
+    "minimum_delivery_time": 0.0,
+    "minimum_order_amount": 0.0,
+    "minimum_pickup_time": 15.0,
+    "name": "Tancredi San Stefano Steinofen",
+    "payment_types": [],
+    "post_code": "1040",
+    "primary_cuisine_id": 48,
+    "rating": 4.5,
+    "redirection_url": "https://foodora.at/restaurant/tet4/tancredi-san-stefano-steinofen",
+    "review_number": 250,
+    "review_with_comment_number": 0,
+    "score": 0.0,
+    "service_fee_percentage_amount": 0,
+    "service_tax_percentage_amount": 0,
+    "tag": "NEXTGEN_FEATURED_TAG",
+    "tags": [
+     {
+      "code": "FEAT",
+      "text": "NEXTGEN_FEATURED_TAG"
+     },
+     {
+      "code": "DEAL",
+      "text": "Bis zu -25%",
+      "label_metadata": {
+       "deal": {
+        "id": "375435"
+       }
+      }
+     },
+     {
+      "code": "DEAL",
+      "text": "NEXTGEN_FREE_DELIVERY_TAG"
+     }
+    ],
+    "url_key": "tancredi-san-stefano-steinofen",
+    "vat_percentage_amount": 0,
+    "characteristics": {
+     "cuisines": [
+      {
+       "id": 48,
+       "name": "Italienisch",
+       "url_key": "italienisch",
+       "main": true
+      },
+      {
+       "id": 1055,
+       "name": "Europäisch",
+       "url_key": "europaisch",
+       "main": false
+      },
+      {
+       "id": 1073,
+       "name": "Pasta",
+       "url_key": "pasta",
+       "main": false
+      },
+      {
+       "id": 52,
+       "name": "Pizza",
+       "url_key": "pizza",
+       "main": false
+      },
+      {
+       "id": 1070,
+       "name": "Österreichisch",
+       "url_key": "osterreichisch",
+       "main": false
+      }
+     ],
+     "food_characteristics": [],
+     "primary_cuisine": {
+      "id": 48,
+      "name": "Italienisch",
+      "url_key": "italienisch",
+      "main": true
+     }
+    },
+    "vendor_points": 5820,
+    "vertical": "restaurants",
+    "vertical_segment": "restaurants",
+    "vertical_parent": "Restaurant",
+    "web_path": "https://foodora.at/restaurant/tet4/tancredi-san-stefano-steinofen",
+    "website": "",
+    "has_online_payment": true,
+    "discounts_info": [],
+    "discounts": [],
+    "vendor_legal_information": {
+     "legal_name": "DONOR GASTRO GMBH",
+     "trade_register_number": "32644203"
+    },
+    "disclaimers": [],
+    "customer_phone": "+4369910113712",
+    "vertical_type_ids": [
+     "restaurants"
+    ],
+    "loyalty_programs": [],
+    "delivery_provider": "vendor_delivery",
+    "is_active": true,
+    "is_best_in_city": false,
+    "is_checkout_comment_enabled": false,
+    "is_delivery_enabled": true,
+    "is_new": false,
+    "is_pickup_enabled": true,
+    "is_premium": true,
+    "is_preorder_enabled": false,
+    "is_replacement_dish_enabled": false,
+    "is_service_fee_enabled": false,
+    "is_service_tax_enabled": false,
+    "is_service_tax_visible": false,
+    "is_test": false,
+    "is_vat_disabled": false,
+    "is_vat_included_in_product_price": true,
+    "is_vat_visible": false,
+    "is_voucher_enabled": false,
+    "is_promoted": false,
+    "ncr_pricing_model": "cpc",
+    "ncr_token": "REDACTED_TOKEN",
+    "tag_ids": [],
+    "is_meal_for_one_vendor": false,
+    "is_preferred_partner": false
+   }
+  ],
+  "aggregations": {
+   "cuisines": [
+    {
+     "id": 1122,
+     "title": "Alkohol",
+     "count": 5,
+     "slug": "alkohol"
+    },
+    {
+     "id": 66,
+     "title": "Amerikanisch",
+     "count": 75,
+     "slug": "amerikanisch"
+    },
+    {
+     "id": 54,
+     "title": "Asiatisch",
+     "count": 289,
+     "slug": "asiatisch"
+    },
+    {
+     "id": 1064,
+     "title": "Balkan",
+     "count": 26,
+     "slug": "balkan"
+    },
+    {
+     "id": 1107,
+     "title": "Bao",
+     "count": 5,
+     "slug": "bao"
+    },
+    {
+     "id": 1090,
+     "title": "Bier",
+     "count": 3,
+     "slug": "bier"
+    },
+    {
+     "id": 1117,
+     "title": "Bowls",
+     "count": 77,
+     "slug": "bowls"
+    },
+    {
+     "id": 1088,
+     "title": "Bubble Tea",
+     "count": 2,
+     "slug": "bubble-tea"
+    },
+    {
+     "id": 64,
+     "title": "Burgers",
+     "count": 130,
+     "slug": "burgers"
+    },
+    {
+     "id": 1113,
+     "title": "Burrito",
+     "count": 13,
+     "slug": "burrito"
+    },
+    {
+     "id": 1116,
+     "title": "Bäckerei",
+     "count": 5,
+     "slug": "backerei"
+    },
+    {
+     "id": 1110,
+     "title": "Cevapcici",
+     "count": 3,
+     "slug": "cevapcici"
+    },
+    {
+     "id": 53,
+     "title": "Chinesisch",
+     "count": 31,
+     "slug": "chinesisch"
+    },
+    {
+     "id": 1105,
+     "title": "Curry",
+     "count": 16,
+     "slug": "curry"
+    },
+    {
+     "id": 1093,
+     "title": "Donut",
+     "count": 1,
+     "slug": "donut"
+    },
+    {
+     "id": 1103,
+     "title": "Döner",
+     "count": 17,
+     "slug": "doner"
+    },
+    {
+     "id": 1092,
+     "title": "Eis",
+     "count": 20,
+     "slug": "eis"
+    },
+    {
+     "id": 1055,
+     "title": "Europäisch",
+     "count": 225,
+     "slug": "europaisch"
+    },
+    {
+     "id": 1101,
+     "title": "Falafel",
+     "count": 13,
+     "slug": "falafel"
+    },
+    {
+     "id": 1127,
+     "title": "Französisch",
+     "count": 4,
+     "slug": "franzosisch-1127"
+    },
+    {
+     "id": 1098,
+     "title": "Gebratenes Huhn",
+     "count": 6,
+     "slug": "gebratenes-huhn"
+    },
+    {
+     "id": 1077,
+     "title": "Getränke",
+     "count": 38,
+     "slug": "getranke"
+    },
+    {
+     "id": 94,
+     "title": "Griechisch",
+     "count": 12,
+     "slug": "griechisch"
+    },
+    {
+     "id": 1111,
+     "title": "Gyros",
+     "count": 2,
+     "slug": "gyros"
+    },
+    {
+     "id": 1099,
+     "title": "Hühnerflügel",
+     "count": 8,
+     "slug": "huhnerflugel"
+    },
+    {
+     "id": 59,
+     "title": "Indisch",
+     "count": 42,
+     "slug": "indisch"
+    },
+    {
+     "id": 1124,
+     "title": "International",
+     "count": 184,
+     "slug": "international-1124"
+    },
+    {
+     "id": 48,
+     "title": "Italienisch",
+     "count": 90,
+     "slug": "italienisch"
+    },
+    {
+     "id": 51,
+     "title": "Japanisch",
+     "count": 43,
+     "slug": "japanisch"
+    },
+    {
+     "id": 1089,
+     "title": "Kaffee",
+     "count": 15,
+     "slug": "kaffee"
+    },
+    {
+     "id": 1102,
+     "title": "Kebab",
+     "count": 46,
+     "slug": "kebab"
+    },
+    {
+     "id": 1119,
+     "title": "Knödel",
+     "count": 1,
+     "slug": "knodel"
+    },
+    {
+     "id": 75,
+     "title": "Koreanisch",
+     "count": 13,
+     "slug": "koreanisch"
+    },
+    {
+     "id": 1094,
+     "title": "Kuchen",
+     "count": 6,
+     "slug": "kuchen"
+    },
+    {
+     "id": 1112,
+     "title": "Lasagne",
+     "count": 2,
+     "slug": "lasagne"
+    },
+    {
+     "id": 1125,
+     "title": "Meeresfrüchte",
+     "count": 2,
+     "slug": "meeresfruchte-1125"
+    },
+    {
+     "id": 49,
+     "title": "Mexikanisch",
+     "count": 22,
+     "slug": "mexikanisch"
+    },
+    {
+     "id": 63,
+     "title": "Nachtisch",
+     "count": 140,
+     "slug": "nachtisch"
+    },
+    {
+     "id": 1079,
+     "title": "Naher Osten",
+     "count": 108,
+     "slug": "REDACTED_TOKEN"
+    },
+    {
+     "id": 1120,
+     "title": "Nudeln",
+     "count": 33,
+     "slug": "nudeln"
+    },
+    {
+     "id": 1108,
+     "title": "Pad Thai",
+     "count": 2,
+     "slug": "pad-thai"
+    },
+    {
+     "id": 1073,
+     "title": "Pasta",
+     "count": 60,
+     "slug": "pasta"
+    },
+    {
+     "id": 1123,
+     "title": "Persisch",
+     "count": 1,
+     "slug": "persisch"
+    },
+    {
+     "id": 1109,
+     "title": "Pho",
+     "count": 8,
+     "slug": "pho"
+    },
+    {
+     "id": 52,
+     "title": "Pizza",
+     "count": 215,
+     "slug": "pizza"
+    },
+    {
+     "id": 1087,
+     "title": "Poke Bowl",
+     "count": 10,
+     "slug": "poke-bowl"
+    },
+    {
+     "id": 1106,
+     "title": "Ramen",
+     "count": 16,
+     "slug": "ramen"
+    },
+    {
+     "id": 1097,
+     "title": "Ribs",
+     "count": 2,
+     "slug": "ribs"
+    },
+    {
+     "id": 1115,
+     "title": "Salate",
+     "count": 90,
+     "slug": "salate"
+    },
+    {
+     "id": 1126,
+     "title": "Schnitzel",
+     "count": 35,
+     "slug": "schnitzel"
+    },
+    {
+     "id": 1100,
+     "title": "Shawarma",
+     "count": 12,
+     "slug": "shawarma"
+    },
+    {
+     "id": 1096,
+     "title": "Steak",
+     "count": 4,
+     "slug": "steak"
+    },
+    {
+     "id": 1118,
+     "title": "Suppen",
+     "count": 61,
+     "slug": "suppen"
+    },
+    {
+     "id": 67,
+     "title": "Sushi",
+     "count": 82,
+     "slug": "sushi"
+    },
+    {
+     "id": 1114,
+     "title": "Taco",
+     "count": 6,
+     "slug": "taco"
+    },
+    {
+     "id": 55,
+     "title": "Thailändisch",
+     "count": 19,
+     "slug": "thailandisch"
+    },
+    {
+     "id": 78,
+     "title": "Türkisch",
+     "count": 84,
+     "slug": "turkisch"
+    },
+    {
+     "id": 1069,
+     "title": "Vegan",
+     "count": 38,
+     "slug": "vegan"
+    },
+    {
+     "id": 73,
+     "title": "Vegetarisch",
+     "count": 76,
+     "slug": "vegetarisch"
+    },
+    {
+     "id": 80,
+     "title": "Vietnamesisch",
+     "count": 26,
+     "slug": "vietnamesisch"
+    },
+    {
+     "id": 1095,
+     "title": "Waffeln",
+     "count": 9,
+     "slug": "waffeln"
+    },
+    {
+     "id": 1091,
+     "title": "Wein",
+     "count": 1,
+     "slug": "wein"
+    },
+    {
+     "id": 1121,
+     "title": "Wraps",
+     "count": 32,
+     "slug": "wraps"
+    },
+    {
+     "id": 1070,
+     "title": "Österreichisch",
+     "count": 85,
+     "slug": "osterreichisch"
+    }
+   ],
+   "events": [],
+   "discount_labels": [],
+   "discounts": [],
+   "close_reasons": [],
+   "banner": "",
+   "location_event": null,
+   "partners": [],
+   "payment_types": [
+    {
+     "id": "credit_card",
+     "title": "NEXTGEN_PAYMENT_SELECTION_CREDIT_CARD",
+     "highlighted": true,
+     "count": 966
+    },
+    {
+     "id": "adyen_hpp_sofort",
+     "title": "NEXTGEN_PAYMENT_SELECTION_ADYEN_HPP_SOFORT",
+     "highlighted": false,
+     "count": 966
+    },
+    {
+     "id": "applepay",
+     "title": "NEXTGEN_PAYMENT_SELECTION_APPLEPAY",
+     "highlighted": false,
+     "count": 965
+    },
+    {
+     "id": "balance",
+     "title": "NEXTGEN_PAYMENT_SELECTION_BALANCE",
+     "highlighted": false,
+     "count": 960
+    },
+    {
+     "id": "generic_creditcard",
+     "title": "NEXTGEN_PAYMENT_SELECTION_GENERIC_CREDITCARD",
+     "highlighted": false,
+     "count": 951
+    },
+    {
+     "id": "googlepay",
+     "title": "NEXTGEN_PAYMENT_SELECTION_GOOGLEPAY",
+     "highlighted": false,
+     "count": 965
+    },
+    {
+     "id": "invoice",
+     "title": "NEXTGEN_PAYMENT_SELECTION_INVOICE",
+     "highlighted": false,
+     "count": 964
+    },
+    {
+     "id": "klarna",
+     "title": "NEXTGEN_PAYMENT_SELECTION_KLARNA",
+     "highlighted": false,
+     "count": 632
+    },
+    {
+     "id": "payment_on_delivery",
+     "title": "NEXTGEN_PAYMENT_SELECTION_PAYMENT_ON_DELIVERY",
+     "highlighted": false,
+     "count": 204
+    },
+    {
+     "id": "paypal",
+     "title": "NEXTGEN_PAYMENT_SELECTION_PAYPAL",
+     "highlighted": false,
+     "count": 965
+    },
+    {
+     "id": "revolutpay",
+     "title": "NEXTGEN_PAYMENT_SELECTION_REVOLUTPAY",
+     "highlighted": false,
+     "count": 1
+    },
+    {
+     "id": "trustly_online_banking",
+     "title": "NEXTGEN_PAYMENT_SELECTION_TRUSTLY_ONLINE_BANKING",
+     "highlighted": false,
+     "count": 15
+    },
+    {
+     "id": "voucher_cardpaymenttorider",
+     "title": "NEXTGEN_PAYMENT_SELECTION_VOUCHER_CARDPAYMENTTORIDER",
+     "highlighted": false,
+     "count": 23
+    },
+    {
+     "id": "voucher_edenredticketrestaurant",
+     "title": "NEXTGEN_PAYMENT_SELECTION_VOUCHER_EDENREDTICKETRESTAURANT",
+     "highlighted": false,
+     "count": 16
+    },
+    {
+     "id": "voucher_magistrat",
+     "title": "NEXTGEN_PAYMENT_SELECTION_VOUCHER_MAGISTRAT",
+     "highlighted": false,
+     "count": 16
+    },
+    {
+     "id": "voucher_oamtcgutscheine",
+     "title": "NEXTGEN_PAYMENT_SELECTION_VOUCHER_OAMTCGUTSCHEINE",
+     "highlighted": false,
+     "count": 7
+    },
+    {
+     "id": "voucher_sodexoschecks",
+     "title": "NEXTGEN_PAYMENT_SELECTION_VOUCHER_SODEXOSCHECKS",
+     "highlighted": false,
+     "count": 18
+    }
+   ],
+   "delivery_provider": [
+    {
+     "id": "platform_delivery",
+     "count": 848
+    },
+    {
+     "id": "vendor_delivery",
+     "count": 118
+    }
+   ],
+   "loyalty_programs": [
+    {
+     "id": "vcb",
+     "count": 23
+    }
+   ],
+   "foodCharacteristics": [
+    {
+     "id": 201,
+     "title": "Dinner",
+     "count": 4,
+     "slug": "dinner"
+    },
+    {
+     "id": 199,
+     "title": "Frühstück",
+     "count": 25,
+     "slug": "fruhstuck-199"
+    },
+    {
+     "id": 194,
+     "title": "Glutenfrei",
+     "count": 5,
+     "slug": "glutenfrei-194"
+    },
+    {
+     "id": 203,
+     "title": "Halal ",
+     "count": 8,
+     "slug": "halal"
+    },
+    {
+     "id": 197,
+     "title": "Lactose free",
+     "count": 1,
+     "slug": "lactose-free"
+    },
+    {
+     "id": 200,
+     "title": "Lunch",
+     "count": 8,
+     "slug": "lunch"
+    },
+    {
+     "id": 204,
+     "title": "Mehrwegverpackung/ Vytal",
+     "count": 12,
+     "slug": "mehrwegverpackung-vytal-114"
+    },
+    {
+     "id": 202,
+     "title": "Menu of the Day",
+     "count": 1,
+     "slug": "menu-of-the-day"
+    },
+    {
+     "id": 195,
+     "title": "Vegan ",
+     "count": 27,
+     "slug": "vegan-195"
+    },
+    {
+     "id": 198,
+     "title": "Vegetarisch",
+     "count": 131,
+     "slug": "vegetarisch"
+    }
+   ],
+   "quickFilters": [
+    {
+     "id": 0,
+     "title": "has_online_payment",
+     "count": 966,
+     "slug": null
+    },
+    {
+     "id": 0,
+     "title": "is_voucher_enabled",
+     "count": 944,
+     "slug": null
+    },
+    {
+     "id": 0,
+     "title": "has_discount",
+     "count": 389,
+     "slug": null
+    },
+    {
+     "id": 0,
+     "title": "is_super_vendor",
+     "count": 164,
+     "slug": null
+    },
+    {
+     "id": 0,
+     "title": "has_free_delivery",
+     "count": 113,
+     "slug": null
+    },
+    {
+     "id": 0,
+     "title": "is_new",
+     "count": 44,
+     "slug": null
+    }
+   ],
+   "foodCharacteristicsTypes": {
+    "dietary": [
+     {
+      "id": 194,
+      "title": "Glutenfrei",
+      "count": 5,
+      "type": "dietary"
+     },
+     {
+      "id": 203,
+      "title": "Halal ",
+      "count": 8,
+      "type": "dietary"
+     },
+     {
+      "id": 197,
+      "title": "Lactose free",
+      "count": 1,
+      "type": "dietary"
+     },
+     {
+      "id": 195,
+      "title": "Vegan ",
+      "count": 27,
+      "type": "dietary"
+     },
+     {
+      "id": 198,
+      "title": "Vegetarisch",
+      "count": 131,
+      "type": "dietary"
+     }
+    ],
+    "time_of_day": [
+     {
+      "id": 201,
+      "title": "Dinner",
+      "count": 4,
+      "type": "time_of_day"
+     },
+     {
+      "id": 199,
+      "title": "Frühstück",
+      "count": 25,
+      "type": "time_of_day"
+     },
+     {
+      "id": 200,
+      "title": "Lunch",
+      "count": 8,
+      "type": "time_of_day"
+     },
+     {
+      "id": 202,
+      "title": "Menu of the Day",
+      "count": 1,
+      "type": "time_of_day"
+     }
+    ],
+    "restaurant_type": [
+     {
+      "id": 204,
+      "title": "Mehrwegverpackung/ Vytal",
+      "count": 12,
+      "type": "restaurant_type"
+     }
+    ]
+   }
+  }
+ }
+}
