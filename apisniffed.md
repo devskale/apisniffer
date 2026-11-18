@@ -228,10 +228,27 @@ Potential APIs to discover:
 |-----|----------|------|------|--------|
 | **FirmenABC** | `firmenabc.at` | Anti-Bot (JS-Challenge) — headless gelöst: curl_cffi + node-Solver | [experiments/spisniff/2026-10-11-firmenabc/](experiments/spisniff/2026-10-11-firmenabc/) | ✅ Complete — Gesellschafter + Anteil %, FN, UID, Bilanz; Client + Tests 7/7 grün |
 | **FALTER Events** | `falter.at/events/suche` | Open (GET-Query) | [experiments/spisniff/2026-10-12-falter-events/](experiments/spisniff/2026-10-12-falter-events/) | ✅ Complete — filterbare Eventliste (span, katid, region, is_free, …) + Detailseiten mit schema.org/Event-Microdata |
-
+| **RIS OGD v2.6** | `data.bka.gv.at/ris/api/v2.6/` | Open, kein Auth (Rate-Limit 0,5 req/s) | [experiments/spisniff/2026-10-27-ris-vergabe/](experiments/spisniff/2026-10-27-ris-vergabe/) | ✅ Complete — Bundesrecht/Vergaberecht per API suchen + §-Volltext (XML/HTML); Validierungsfehler kommen als HTTP 200 (`OgdSearchResult/Error`); alt `data.ris.bka.gv.at` ist tot |
+| **Lieferando AT** | `rest.api.eu-central-1.production.jet-external.com` + `globalmenucdn.eu-central-1.production.jet-external.com` | Website: Cloudflare-Challenge (curl_cffi löst); APIs: offen mit Browser-Headern | [experiments/spisniff/2026-11-18-lieferando/](experiments/spisniff/2026-11-18-lieferando/) | ✅ Complete — 1308 Wiener Restaurants per PLZ, volle Speisekarten (Preise in EUR!), Offers; Modul + CLI + 6/6 Tests |
+| **Foodora AT** | `disco.deliveryhero.io/listing` + SSR `www.foodora.at/restaurant/{code}/{slug}` | PX auf Homepage/API; Disco + SSR offen | [experiments/spisniff/2026-11-18-foodora/](experiments/spisniff/2026-11-18-foodora/) | ✅ Complete — 966 Wien-Restaurants + volle Speisekarten aus SSR; Modul + CLI + 10/10 Tests |
 **FALTER Events Kernpunkte:**
 - `GET /events/suche?region=Wien&is_free=true&katid[0]=22&span=2026-10-12:2026-10-12` — serverseitig gefiltert, 16/Seite, `page=N` (404 über letzter Seite)
 - `span=START:ENDE` (Doppelpunkt!), `katid[N]` Array-Notation, Bools als `true`
 - Alternativ: Livewire v3 POST an `/livewire-{hash}/update` (Endpoint in `window.livewireScriptConfig.uri`, CSRF nötig) — nur nötig, wenn GET nicht reicht
 - `termintypid` (Vernissage) wirkt **nicht** (Server-seitig ohne Funktion)
 - Tool: `fetch_events.py` (GET-Weg, Pagination, Detail-Extraktion inkl. Beschreibung)
+
+**Lieferando Kernpunkte (2026-11-18):**
+- Cloudflare-Challenge (`cf-mitigated: challenge`) nur auf `www.lieferando.at` — `curl_cffi impersonate="chrome"` reicht, die API-Hosts antworten direkt
+- Restaurant-Liste: `GET /discovery/at/restaurants/enriched/bypostcode/{plz}?serviceType=delivery` (oder `?latitude=&longitude=`) — 1308 Restaurants für PLZ 1010
+- Speisekarte: Menu-CDN `{slug}_at_manifest.json` → `ItemsUrl` (`{slug}_at_items.json`) — **AT-Suffix `_at_`, nicht `_de_`**; BasePrice in Euro (50.5 = 50,50 €)
+- Offers: `GET /consumeroffers/notifications/at?restaurantIds=...` (max 10/Request)
+- Alter v29-BFF (`cw-api.takeaway.com/api/v29/restaurant?slug=`) ist tot (404)
+- deliveryCost dynamisch: bypostcode 1,99 € vs. lat/lng 1,39 € für dasselbe Restaurant
+
+**Foodora Kernpunkte (2026-11-18):**
+- PerimeterX nur auf Homepage + mj.fd-api.com (403-JSON captcha.js, auch curl_cffi blockt) — offen: Disco-Listing + SSR-Restaurant-Seiten
+- Liste: `GET disco.deliveryhero.io/listing/api/v1/pandora/vendors?latitude=&longitude=&country=at&...` mit Pflicht-Header `x-disco-client-id: web` → 966 Wien-Restaurants (86-Felder-Items, `web_path` = fertige SSR-URL)
+- Speisekarte: SSR `/restaurant/{code}/{slug}` (~1.4MB): Menü im DOM (`menu-category-section-title` + `menu-product-name/-price`), Vendor in `__PRELOADED_STATE__` (JS-`undefined` → null vor dem Parse!)
+- Fallen: requests-ISO-8859-Mojibake (`r.encoding="utf-8"` setzen!), `ab 13.50 €`-Preispräfix, cuisine-IDs nur aus `aggregations` (nie raten), `q=` ist inert, `sort=bogus` reorder stillig
+- AT läuft eigenständig (MJM_AT); api.foodora.de 302t dagegen auf lieferando.de (DE-Merger)
