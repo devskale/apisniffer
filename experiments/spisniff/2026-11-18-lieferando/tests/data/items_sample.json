@@ -1,0 +1,214 @@
+{
+ "Items": [
+  {
+   "Id": "61ce9feb-7ca7-4a29-8569-e73a331b7efa",
+   "Name": "Nigiri-Uramaki-Sashimi Platte",
+   "Description": null,
+   "ImageSources": [
+    {
+     "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/60d9e778b62d28d35fbe7b588911066a",
+     "Source": "Cloudinaryv2"
+    }
+   ],
+   "Type": "menuitem",
+   "Labels": [],
+   "Variations": [
+    {
+     "Id": "61ce9feb-7ca7-4a29-8569-e73a331b7efa",
+     "Name": "",
+     "Type": "NoVariation",
+     "BasePrice": 50.5,
+     "DealOnly": false,
+     "MenuGroupIds": [
+      "27E156BC7E72E8DECB3068089A5463B2",
+      "3129E2BDB3C0E50D06DAB3DF94A712F9"
+     ],
+     "ModifierGroupsIds": [],
+     "DealGroupsIds": null,
+     "NutritionalInfo": null,
+     "NumberOfServings": null,
+     "Restrictions": null
+    }
+   ],
+   "Restrictions": null,
+   "EnergyContent": {
+    "EnergyDisplay": ""
+   },
+   "NumberOfServings": {
+    "ServingsDisplay": ""
+   },
+   "HasVariablePrice": false,
+   "HasVariableEnergyContent": false,
+   "EnergyUnits": "none",
+   "HasVariableServings": false
+  },
+  {
+   "Id": "e3563c61-9f42-4efe-bcb5-74020e909b0d",
+   "Name": "Gegrillte Lammkrone 6 Stück",
+   "Description": "Nach Art des Hauses",
+   "ImageSources": [
+    {
+     "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/89d05bbe922a7d32a0c8af73745b1eb6",
+     "Source": "Cloudinaryv2"
+    }
+   ],
+   "Type": "menuitem",
+   "Labels": [],
+   "Variations": [
+    {
+     "Id": "e3563c61-9f42-4efe-bcb5-74020e909b0d",
+     "Name": "",
+     "Type": "NoVariation",
+     "BasePrice": 45.2,
+     "DealOnly": false,
+     "MenuGroupIds": [
+      "27E156BC7E72E8DECB3068089A5463B2",
+      "3129E2BDB3C0E50D06DAB3DF94A712F9"
+     ],
+     "ModifierGroupsIds": [],
+     "DealGroupsIds": null,
+     "NutritionalInfo": null,
+     "NumberOfServings": null,
+     "Restrictions": null
+    }
+   ],
+   "Restrictions": null,
+   "EnergyContent": {
+    "EnergyDisplay": ""
+   },
+   "NumberOfServings": {
+    "ServingsDisplay": ""
+   },
+   "HasVariablePrice": false,
+   "HasVariableEnergyContent": false,
+   "EnergyUnits": "none",
+   "HasVariableServings": false
+  },
+  {
+   "Id": "4894ad58-0642-4e07-93ae-d6cf0061a2d6",
+   "Name": "Frittierter Tofu",
+   "Description": "in hausgemachter Teriyaki Sauce, vegan",
+   "ImageSources": [
+    {
+     "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/171ce16bd6d92fcbd29bf27532d0d3b3",
+     "Source": "Cloudinaryv2"
+    }
+   ],
+   "Type": "menuitem",
+   "Labels": [],
+   "Variations": [
+    {
+     "Id": "4894ad58-0642-4e07-93ae-d6cf0061a2d6",
+     "Name": "",
+     "Type": "NoVariation",
+     "BasePrice": 9.4,
+     "DealOnly": false,
+     "MenuGroupIds": [
+      "27E156BC7E72E8DECB3068089A5463B2",
+      "3129E2BDB3C0E50D06DAB3DF94A712F9"
+     ],
+     "ModifierGroupsIds": [],
+     "DealGroupsIds": null,
+     "NutritionalInfo": null,
+     "NumberOfServings": null,
+     "Restrictions": null
+    }
+   ],
+   "Restrictions": null,
+   "EnergyContent": {
+    "EnergyDisplay": ""
+   },
+   "NumberOfServings": {
+    "ServingsDisplay": ""
+   },
+   "HasVariablePrice": false,
+   "HasVariableEnergyContent": false,
+   "EnergyUnits": "none",
+   "HasVariableServings": false
+  },
+  {
+   "Id": "f1419eda-076d-4fa3-b5a2-241a13bf30e2",
+   "Name": "Tofu-Streifen",
+   "Description": "mit Koriander und Sesam-Öl, vegan",
+   "ImageSources": [
+    {
+     "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/6daddeec5ea9e2e5c3e9e8e7209d9df9",
+     "Source": "Cloudinaryv2"
+    }
+   ],
+   "Type": "menuitem",
+   "Labels": [],
+   "Variations": [
+    {
+     "Id": "f1419eda-076d-4fa3-b5a2-241a13bf30e2",
+     "Name": "",
+     "Type": "NoVariation",
+     "BasePrice": 10.1,
+     "DealOnly": false,
+     "MenuGroupIds": [
+      "27E156BC7E72E8DECB3068089A5463B2",
+      "3129E2BDB3C0E50D06DAB3DF94A712F9"
+     ],
+     "ModifierGroupsIds": [],
+     "DealGroupsIds": null,
+     "NutritionalInfo": null,
+     "NumberOfServings": null,
+     "Restrictions": null
+    }
+   ],
+   "Restrictions": null,
+   "EnergyContent": {
+    "EnergyDisplay": ""
+   },
+   "NumberOfServings": {
+    "ServingsDisplay": ""
+   },
+   "HasVariablePrice": false,
+   "HasVariableEnergyContent": false,
+   "EnergyUnits": "none",
+   "HasVariableServings": false
+  },
+  {
+   "Id": "83ebc672-11a5-4a7a-8318-ead6b904ce52",
+   "Name": "Dragon Roll 8 Stück",
+   "Description": "Mit King Prawn Tempura, Avocado und Lachs",
+   "ImageSources": [
+    {
+     "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/3e39bfaed0b7509a842311ab0746ccb8",
+     "Source": "Cloudinaryv2"
+    }
+   ],
+   "Type": "menuitem",
+   "Labels": [],
+   "Variations": [
+    {
+     "Id": "83ebc672-11a5-4a7a-8318-ead6b904ce52",
+     "Name": "",
+     "Type": "NoVariation",
+     "BasePrice": 25.3,
+     "DealOnly": false,
+     "MenuGroupIds": [
+      "27E156BC7E72E8DECB3068089A5463B2",
+      "3129E2BDB3C0E50D06DAB3DF94A712F9"
+     ],
+     "ModifierGroupsIds": [],
+     "DealGroupsIds": null,
+     "NutritionalInfo": null,
+     "NumberOfServings": null,
+     "Restrictions": null
+    }
+   ],
+   "Restrictions": null,
+   "EnergyContent": {
+    "EnergyDisplay": ""
+   },
+   "NumberOfServings": {
+    "ServingsDisplay": ""
+   },
+   "HasVariablePrice": false,
+   "HasVariableEnergyContent": false,
+   "EnergyUnits": "none",
+   "HasVariableServings": false
+  }
+ ]
+}

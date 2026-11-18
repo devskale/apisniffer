@@ -1,0 +1,273 @@
+{
+ "restaurants": [
+  {
+   "id": "21502508",
+   "name": "CHUAN Restaurant",
+   "uniqueName": "chuan-restaurant",
+   "address": {
+    "city": "Wien",
+    "firstLine": "Himmelpfortgasse 27",
+    "postalCode": "1010",
+    "location": {
+     "type": "Point",
+     "coordinates": [
+      16.37578,
+      48.20461
+     ]
+    }
+   },
+   "rating": {
+    "count": 25,
+    "starRating": 4.4,
+    "userRating": null
+   },
+   "isNew": false,
+   "driveDistanceMeters": 557,
+   "openingTimeLocal": "2026-11-19T11:00:00",
+   "deliveryOpeningTimeLocal": "2026-11-18T11:00:00",
+   "deliveryEtaMinutes": {
+    "approximate": 25,
+    "rangeLower": 10,
+    "rangeUpper": 30
+   },
+   "isCollection": true,
+   "isDelivery": true,
+   "isOpenNowForCollection": true,
+   "isOpenNowForDelivery": true,
+   "isOpenNowForPreorder": false,
+   "isTemporarilyOffline": false,
+   "deliveryCost": 1.99,
+   "minimumDeliveryValue": 0,
+   "defaultDisplayRank": 0,
+   "isTemporaryBoost": false,
+   "isPremier": false,
+   "logoUrl": "https://res.cloudinary.com/tkwy-prod-eu/image/upload/c_pad,h_100,w_100/f_auto/q_auto/v1/static-takeaway-com/images/restaurants/at/ON5705OP/logo_465x320.png",
+   "isTestRestaurant": false,
+   "deals": [
+    {
+     "description": "30 % Rabatt auf ausgewählte Produkte",
+     "offerType": "ItemLevelDiscount"
+    },
+    {
+     "description": "",
+     "offerType": "StampCard"
+    }
+   ],
+   "tags": [],
+   "cuisines": [
+    {
+     "name": "Chinesisch",
+     "uniqueName": "chinesisch"
+    },
+    {
+     "name": "Sushi",
+     "uniqueName": "sushi"
+    },
+    {
+     "name": "Angebote",
+     "uniqueName": "offers"
+    },
+    {
+     "name": "Chinesisch",
+     "uniqueName": "chinese-food"
+    }
+   ],
+   "availability": {
+    "delivery": {
+     "isOpen": true,
+     "canPreOrder": false,
+     "isTemporarilyOffline": false,
+     "nextAvailability": {
+      "from": "2026-11-19T11:00:00"
+     },
+     "etaMinutes": {
+      "approximate": 25,
+      "rangeLower": 10,
+      "rangeUpper": 30
+     }
+    },
+    "collection": {
+     "isOpen": true,
+     "canPreOrder": false,
+     "isTemporarilyOffline": false,
+     "nextAvailability": {
+      "from": "2026-11-19T11:00:00"
+     },
+     "etaMinutes": {
+      "approximate": 15
+     }
+    }
+   }
+  },
+  {
+   "id": "21502437",
+   "name": "Öfferl",
+   "uniqueName": "offerl-schottengasse",
+   "address": {
+    "city": "Wien",
+    "firstLine": "Schottengasse 3a",
+    "postalCode": "1010",
+    "location": {
+     "type": "Point",
+     "coordinates": [
+      16.363754,
+      48.21251
+     ]
+    }
+   },
+   "rating": {
+    "count": 269,
+    "starRating": 4.7,
+    "userRating": null
+   },
+   "isNew": false,
+   "driveDistanceMeters": 764,
+   "openingTimeLocal": "2026-11-19T07:30:00",
+   "deliveryOpeningTimeLocal": "2026-11-18T08:30:00",
+   "deliveryEtaMinutes": {
+    "approximate": 30,
+    "rangeLower": 15,
+    "rangeUpper": 35
+   },
+   "isCollection": false,
+   "isDelivery": true,
+   "isOpenNowForCollection": false,
+   "isOpenNowForDelivery": true,
+   "isOpenNowForPreorder": false,
+   "isTemporarilyOffline": false,
+   "deliveryCost": 1.39,
+   "minimumDeliveryValue": 10,
+   "defaultDisplayRank": 1,
+   "isTemporaryBoost": false,
+   "isPremier": false,
+   "logoUrl": "https://res.cloudinary.com/tkwy-prod-eu/image/upload/c_pad,h_100,w_100/f_auto/q_auto/v1/static-takeaway-com/images/restaurants/at/113705OP/logo_465x320.png",
+   "isTestRestaurant": false,
+   "deals": [],
+   "tags": [],
+   "cuisines": [
+    {
+     "name": "Frühstück",
+     "uniqueName": "fruehstueck"
+    },
+    {
+     "name": "Backwaren",
+     "uniqueName": "backwaren"
+    }
+   ],
+   "availability": {
+    "delivery": {
+     "isOpen": true,
+     "canPreOrder": false,
+     "isTemporarilyOffline": false,
+     "nextAvailability": {
+      "from": "2026-11-19T07:30:00"
+     },
+     "etaMinutes": {
+      "approximate": 30,
+      "rangeLower": 15,
+      "rangeUpper": 35
+     }
+    }
+   }
+  },
+  {
+   "id": "21503657",
+   "name": "Pizzeria Trattoria Salieri",
+   "uniqueName": "pizzeria-trattoria-salieri",
+   "address": {
+    "city": "Wien",
+    "firstLine": "Seilerstätte 17 17",
+    "postalCode": "1010",
+    "location": {
+     "type": "Point",
+     "coordinates": [
+      16.373957,
+      48.20395
+     ]
+    }
+   },
+   "rating": {
+    "count": 4,
+    "starRating": 3.4,
+    "userRating": null
+   },
+   "isNew": true,
+   "driveDistanceMeters": 591,
+   "openingTimeLocal": "2026-11-19T12:00:00",
+   "deliveryOpeningTimeLocal": "2026-11-18T12:00:00",
+   "deliveryEtaMinutes": {
+    "approximate": 25,
+    "rangeLower": 10,
+    "rangeUpper": 30
+   },
+   "isCollection": true,
+   "isDelivery": true,
+   "isOpenNowForCollection": true,
+   "isOpenNowForDelivery": true,
+   "isOpenNowForPreorder": false,
+   "isTemporarilyOffline": false,
+   "deliveryCost": 1.99,
+   "minimumDeliveryValue": 0,
+   "defaultDisplayRank": 2,
+   "isTemporaryBoost": false,
+   "isPremier": false,
+   "logoUrl": "https://res.cloudinary.com/tkwy-prod-eu/image/upload/c_pad,h_100,w_100/f_auto/q_auto/v1/static-takeaway-com/images/restaurants/at/17R015OP/logo_465x320.png",
+   "isTestRestaurant": false,
+   "deals": [
+    {
+     "description": "30 % Rabatt auf ausgewählte Produkte",
+     "offerType": "ItemLevelDiscount"
+    },
+    {
+     "description": "",
+     "offerType": "StampCard"
+    }
+   ],
+   "tags": [],
+   "cuisines": [
+    {
+     "name": "Italienische Pizza",
+     "uniqueName": "italienische-pizza"
+    },
+    {
+     "name": "Angebote",
+     "uniqueName": "offers"
+    },
+    {
+     "name": "Italienische Pizza",
+     "uniqueName": "italian-style-pizza"
+    }
+   ],
+   "availability": {
+    "delivery": {
+     "isOpen": true,
+     "canPreOrder": false,
+     "isTemporarilyOffline": false,
+     "nextAvailability": {
+      "from": "2026-11-19T12:00:00"
+     },
+     "etaMinutes": {
+      "approximate": 25,
+      "rangeLower": 10,
+      "rangeUpper": 30
+     }
+    },
+    "collection": {
+     "isOpen": true,
+     "canPreOrder": false,
+     "isTemporarilyOffline": false,
+     "nextAvailability": {
+      "from": "2026-11-19T12:00:00"
+     },
+     "etaMinutes": {
+      "approximate": 15
+     }
+    }
+   }
+  }
+ ],
+ "metaData": {
+  "postalCode": "1010",
+  "area": "Wien"
+ }
+}

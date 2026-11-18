@@ -1,0 +1,1088 @@
+{
+ "RestaurantId": "21502508",
+ "Menus": [
+  {
+   "MenuGroupId": "27E156BC7E72E8DECB3068089A5463B2",
+   "Description": "",
+   "ServiceTypes": [
+    "delivery"
+   ],
+   "Schedules": [
+    {
+     "DayOfWeek": "Sunday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 45,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 35,
+       "UpperBound": 50
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Monday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 45,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 35,
+       "UpperBound": 50
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Tuesday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 45,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 35,
+       "UpperBound": 50
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Wednesday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 45,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 35,
+       "UpperBound": 50
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Thursday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 45,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 35,
+       "UpperBound": 50
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Friday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 45,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 35,
+       "UpperBound": 50
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Saturday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 45,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 35,
+       "UpperBound": 50
+      }
+     ]
+    }
+   ],
+   "Categories": [
+    {
+     "Id": "3a30bafa-191f-4b0f-8110-f78c4f2daf3a",
+     "Name": "Super Deals",
+     "Description": "",
+     "Preview": "Gedämpfte Fen Guo 3 Stück, Gedämpfte Ha Gao 3 Stück, Gedämpfte Shanghai Suppen-Teigtaschen 3 Stück, Gedämpfte Germteigtaschen 3 Stück, Hausgemachte Teigtaschen Garnelen Und Maishuhn 4 Stück",
+     "ItemIds": [
+      "63317c88-2f6d-439e-b79a-67e7a8c802e3",
+      "f5f7f2e7-2259-486e-9bce-c2ba84f9c3b3",
+      "d1020e9d-1b36-4561-abe7-6e6d1fc763cc",
+      "798b696c-c704-4e44-9969-06260aa5ba6c",
+      "efcf11d3-dd80-4441-b786-ed27c313a0a6",
+      "695ce861-2fab-4186-a6cc-7d0f641136bf",
+      "111df731-fe9b-4831-a049-f3febd0ab968",
+      "36a38dda-4245-4ffd-9d25-f0b07dcf6efb",
+      "80630eab-282c-4d7b-8d08-bf254e23f294",
+      "c4a665fd-4653-4ef3-86c6-b4146b5535f5",
+      "e017629d-58f2-4f72-8192-ad911934b336",
+      "1977c092-e652-4792-8e9b-53006655da9f"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/e7b502bfac90dc932cd6d3410d7d32a2",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "bf039490-1de8-44c1-859c-1bde80b9225e",
+     "Name": "Suppen",
+     "Description": "",
+     "Preview": "Tom Yam Gung Suppe, Pikant-Säuerliche Suppe, Maishähnchen-Garnelen Wan Tan, Klare Gemüsesuppe",
+     "ItemIds": [
+      "df35d0f4-f6a1-4c15-8625-6de27d0a1504",
+      "87988548-0ae3-4507-b5ec-a9fc8141f772",
+      "64f9e613-51e5-4f47-b891-b7aa8749de2a",
+      "887a26b0-bfda-4352-80f1-3fbd3dbbcd6f"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark_generic/v1/uk/generic-products/Hot_and_Sour_Soup_CHINESE-0",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "7c293e11-9931-4bdd-ada2-639b9d1f6dc8",
+     "Name": "Warme Vorspeisen",
+     "Description": "",
+     "Preview": "Frittierter Tofu, Hausgemachte Frühlingsrollen Schwein 2 Stück, Wok Sautierte Tiger Pfefferoni, Hausgemachte Frühlingsrollen Gemüse 2 Stück, Garnelen-Maishuhn Chao Shou 3 Stück",
+     "ItemIds": [
+      "3feea23e-2207-4aeb-ac18-b33985a405ed",
+      "d7ea5308-7e01-446e-8f78-e5b1a72fcae0",
+      "2800b552-cb66-4dbd-a57e-575f02da915a",
+      "aac193a6-d042-47e1-8954-cbf84ee30d72",
+      "31b211fd-9e56-4c98-963a-9c141de56510",
+      "4894ad58-0642-4e07-93ae-d6cf0061a2d6"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/e661cb4299f1e263580d759096d97a96",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "493e9a68-3893-4600-aa7d-954a452ab742",
+     "Name": "Kalte Vorspeisen",
+     "Description": "",
+     "Preview": "Tofu-Streifen, FuQi Feipian, Lachs-Thunfisch-Avocado Tatar, Edamame, Haus-Fermentiertes Gemüse A La Sichuan",
+     "ItemIds": [
+      "0efc04fa-e8d2-4ce9-b71a-50faea74de68",
+      "49694d7f-53b0-45ac-9297-df280fe63c78",
+      "59150585-8021-40ff-a3b3-7bbe146f8a4c",
+      "f1419eda-076d-4fa3-b5a2-241a13bf30e2",
+      "7e0b9d1b-17df-4127-a07e-32fbddd50dc7",
+      "083b3418-526f-49cf-b706-7b07e73763a6",
+      "d5b898b6-d7a4-469b-8876-6dd533b36444",
+      "e77308ec-0bc1-4340-bea2-446d831566fb",
+      "64cd2f15-4535-4250-8df8-fa158064df62",
+      "212f1173-8270-4b7f-847e-4aa006a90cc1",
+      "75ea32b3-a6a1-4f34-9ec3-7ca4a4b539dc"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/41204673bfb74741b37e0a32620a27e7",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "35109654-c1fc-4c48-8d22-1c6c650c8f4b",
+     "Name": "Dim Sum",
+     "Description": "",
+     "Preview": "Gedämpfte Fen Guo 3 Stück, Gedämpfte Ha Gao 3 Stück, Gedämpfte Shanghai Suppen-Teigtaschen 3 Stück, Gedämpfte Germteigtaschen 3 Stück, Gedämpfte Jiu Cai Jiao 3 Stück",
+     "ItemIds": [
+      "63317c88-2f6d-439e-b79a-67e7a8c802e3",
+      "f5f7f2e7-2259-486e-9bce-c2ba84f9c3b3",
+      "d1020e9d-1b36-4561-abe7-6e6d1fc763cc",
+      "798b696c-c704-4e44-9969-06260aa5ba6c",
+      "efcf11d3-dd80-4441-b786-ed27c313a0a6"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/e7b502bfac90dc932cd6d3410d7d32a2",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "3e97f983-a194-4858-8852-2a6d50683618",
+     "Name": "Huhn & Ente",
+     "Description": "wird serviert mit einer Reis Portion",
+     "Preview": "Ente Nach Si Chuan Art, Kokos-Curry Maishuhn, Gong Bao Maishuhn, Gan-Bian Maishuhn, Ente Peking",
+     "ItemIds": [
+      "ec5319af-7851-4694-9efd-3f6f72bea055",
+      "4685c2b7-6b00-4003-a366-4e046b8cf9c6",
+      "4c648191-97d3-49fd-bbc4-66c25268ce89",
+      "afadbed5-3b83-42cd-a980-38064badb541",
+      "a9567d3f-c95a-4438-99ce-37b100783e47",
+      "49102523-0383-4b55-a90d-6b7985bec34d"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/cc692555ad65269d59d34047819e2bd4",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "664afa26-2705-4c88-8c75-653259498bcc",
+     "Name": "Rind & Lamm",
+     "Description": "wird serviert mit einer Reis Portion",
+     "Preview": "Gegrillte Lammkrone 6 Stück, Sichuan Rindsfilet, Rinderbeiried Wok, Rindsfilet Schwarzpfeffersauce, Pochiertes Rinderbeiried",
+     "ItemIds": [
+      "ea3ba2e0-e755-47e7-91e8-550c34e46ea2",
+      "43737b9d-8e1f-47ff-84f2-712b439b96b4",
+      "b35cd339-d47a-4c61-9764-113cf187b199",
+      "4a30ea30-1645-497f-afb4-1a4e6972b75d",
+      "e3563c61-9f42-4efe-bcb5-74020e909b0d"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/32600b48630855152412a644bef343a3",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "f6045a4b-e488-4238-8785-6d03bbeb1292",
+     "Name": "Schwein",
+     "Description": "wird serviert mit einer Reis Portion",
+     "Preview": "Schweinedarm Gan Guo, Schwein Ripperl, Knuspriges Schweinsfilet, Schweinebauch",
+     "ItemIds": [
+      "6b097e55-8fd3-4aba-b60a-a079dab0a292",
+      "67a7b67c-f84b-464e-8288-1e7aa0d1cecf",
+      "c82acff1-4267-48a4-9008-3d68d2b3f862",
+      "f4577081-9257-40bd-aa32-d2f1ee28509d"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/9b0a88bd4a48a1557fc9ebefe30a5eb0",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "a562a425-4e1f-4b13-bdb0-26d04e0fa7a3",
+     "Name": "Teigtaschen",
+     "Description": "",
+     "Preview": "Hausgemachte Teigtaschen Garnelen Und Maishuhn 4 Stück, Hausgemachte Teigtaschen Reisvermicelli Und Gemüse 4 Stück, Hausgemachte Teigtaschen Schwein 4 Stück, Hausgemachte Teigtaschen Schwein Und Garnelen 6 Stück, Hausgemachte Teigtaschen Beiried 4 Stück",
+     "ItemIds": [
+      "e017629d-58f2-4f72-8192-ad911934b336",
+      "36a38dda-4245-4ffd-9d25-f0b07dcf6efb",
+      "111df731-fe9b-4831-a049-f3febd0ab968",
+      "c4a665fd-4653-4ef3-86c6-b4146b5535f5",
+      "80630eab-282c-4d7b-8d08-bf254e23f294",
+      "c2b68b95-48ef-4a00-b7d9-3460bde39b40",
+      "1977c092-e652-4792-8e9b-53006655da9f"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/3b1150961bd0eadd3947eb63fc1781a4",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "3b255c60-5989-4fb7-a326-3055a99a6901",
+     "Name": "Vegan",
+     "Description": "",
+     "Preview": "PACK choi, Mapo Tofu, Wok Sautierte Fisolen, kong xin cai",
+     "ItemIds": [
+      "7fb5f0e0-b4de-4e8a-a8d2-d971724f2d38",
+      "a8cbe729-5333-4ed4-bd35-19c931ad1d57",
+      "f7c57a90-900a-4ce8-bb10-392986b07595",
+      "bbdbfb0f-66a1-498f-85f2-0fbcac42ecdf"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/2af63761c860986bce686e37a3492619",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "a479f546-1a8b-41e4-96d6-123982082d78",
+     "Name": "Hauptspeisen",
+     "Description": "wird serviert mit einer Reis Portion",
+     "Preview": "Tiger-Riesengarnelen Schwarzpfeffersauce 5 Stück, Mapo Tofu, Yu Xiang Melanzani, Ausgelöstes Wolfsbarschfilet, Wok Sautierte Fisolen",
+     "ItemIds": [
+      "e4969a98-7f39-4f30-9e1a-99e560e65568",
+      "ab850f65-7a96-465e-b1c0-6f2d4dbb2a1c",
+      "12d9c8a6-3fa7-4c09-beb7-8b5492ddfdb2",
+      "708efbdf-3cca-4a52-999f-207f8c97c393",
+      "681ccc90-eb56-4dfe-a086-ca741256af66",
+      "b800cad6-cd70-4674-8d88-e7b5c6d2cc51",
+      "bbdbfb0f-66a1-498f-85f2-0fbcac42ecdf",
+      "b02f59a5-4514-4d59-92f8-b7230334a202",
+      "f7c57a90-900a-4ce8-bb10-392986b07595"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/0edff63216a3f6ec4dcaf39d09c63f89",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "62fef06d-2ff9-415a-b7e3-fb2672c97f1a",
+     "Name": "Nudel &  Reisgerichte",
+     "Description": "",
+     "Preview": "Handgezogene Nudelsuppe, Wok Hausnudeln",
+     "ItemIds": [
+      "7f010ed1-ea78-4e97-9532-8d5f1b4ba484",
+      "14dde8a0-1986-4123-99b5-920bb771176b"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/dd6daced87d3f6ffaaedd78148efff95",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "243f9609-08a7-40ed-aef7-b3524332f615",
+     "Name": "A La Carte",
+     "Description": "",
+     "Preview": "Nigiri Wolfsbarsch, Nigiri Lachs, Nigiri Aal, Nigiri Thunfisch, Nigiri Riesengarnele",
+     "ItemIds": [
+      "ff67afb7-269b-4862-8f3e-4939b18d5a6f",
+      "07592a93-3502-45f1-aade-522d86518930",
+      "e559deca-9e2a-440b-981f-423556b71b5b",
+      "dd2d59ce-30ab-4647-8939-fb036aaa5779",
+      "caac20e6-0726-4ecc-bf74-dcde902f2c8d"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/2b69cb7e28d473114fedf07b3ba5779b",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "e36599ad-35ca-4de8-9290-e467ce285544",
+     "Name": "Sushi & Maki",
+     "Description": "",
+     "Preview": "Nigiri-Uramaki-Sashimi Platte, Dragon Roll 8 Stück, Wolfsbarsch-Riesengarnelen-Gurken Maki 8 Stück, Sushi Omakase Set, Tofu-Avocado Roll 8 Stück",
+     "ItemIds": [
+      "83ebc672-11a5-4a7a-8318-ead6b904ce52",
+      "ff2ead3a-7cb6-4975-9bfd-f883bca410a4",
+      "c440e860-9baf-4940-8d3d-b629d84275d3",
+      "74dffafd-1626-4eb2-8797-d9df2e28affd",
+      "06971894-e858-4ab7-ad4f-f18c927d42b1",
+      "850bd6a6-dd57-4a00-8ac5-30bb034f39d8",
+      "bfc9c6d7-e7ae-4ec1-91c3-9b0c266efe92",
+      "1a8f47c7-ba66-42cb-b3a4-cef98064d66e",
+      "f096f912-61f2-4172-8187-56d8003e17a0",
+      "a7eba00c-c2ae-4d45-934b-d66fd5bc9fb7",
+      "5e0bc44d-f018-4eb4-9007-378bad8a5ed8",
+      "61ce9feb-7ca7-4a29-8569-e73a331b7efa"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/3e39bfaed0b7509a842311ab0746ccb8",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "a5045b10-410c-4c64-8c6b-3059d1727dbc",
+     "Name": "Beilagen",
+     "Description": "",
+     "Preview": "Jasminreis, Süßkartoffelpommes",
+     "ItemIds": [
+      "0b262c24-ab9a-4a42-95f7-f97f41482f5d",
+      "b605f929-5d33-46be-bd29-faeec900f556"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark_generic/v1/uk/generic-products/Jasmine_Rice_SIDES-0",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "c8b1465f-f9f7-4f59-b7ed-9bed1bff95e6",
+     "Name": "Desserts",
+     "Description": "",
+     "Preview": "Kokosraspeln-Klebereisbällchen, Sesambällchen, Hausgemachter Matcha Tiramisu",
+     "ItemIds": [
+      "83b4c122-01aa-435c-b51e-6bd295c9d064",
+      "2bc3d6f5-2c2e-46db-9a37-256f48d8330b",
+      "a96ded10-9d74-4435-9bfb-913881f6cd94"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/9c99538c7a77175a3228c5494526164d",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    }
+   ],
+   "PreOrderEnabledTimes": [
+    {
+     "DayOfWeek": "Sunday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Monday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Tuesday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Wednesday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Thursday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Friday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Saturday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    }
+   ],
+   "HasManyCategoryImages": true,
+   "HasManyProductImages": true
+  },
+  {
+   "MenuGroupId": "3129E2BDB3C0E50D06DAB3DF94A712F9",
+   "Description": "",
+   "ServiceTypes": [
+    "collection"
+   ],
+   "Schedules": [
+    {
+     "DayOfWeek": "Sunday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 15,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 15,
+       "UpperBound": 20
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Monday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 15,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 15,
+       "UpperBound": 20
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Tuesday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 15,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 15,
+       "UpperBound": 20
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Wednesday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 15,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 15,
+       "UpperBound": 20
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Thursday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 15,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 15,
+       "UpperBound": 20
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Friday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 15,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 15,
+       "UpperBound": 20
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Saturday",
+     "Times": [
+      {
+       "FromLocalTime": "11:00:00",
+       "ToLocalTime": "21:59:59"
+      }
+     ],
+     "BaseWorkingTimeMinutes": 15,
+     "OrderTimeSchedule": [
+      {
+       "StartTime": "00:00:00",
+       "EndTime": "1.00:00:00",
+       "LowerBound": 15,
+       "UpperBound": 20
+      }
+     ]
+    }
+   ],
+   "Categories": [
+    {
+     "Id": "3a30bafa-191f-4b0f-8110-f78c4f2daf3a",
+     "Name": "Super Deals",
+     "Description": "",
+     "Preview": "Gedämpfte Fen Guo 3 Stück, Gedämpfte Ha Gao 3 Stück, Gedämpfte Shanghai Suppen-Teigtaschen 3 Stück, Gedämpfte Germteigtaschen 3 Stück, Hausgemachte Teigtaschen Garnelen Und Maishuhn 4 Stück",
+     "ItemIds": [
+      "63317c88-2f6d-439e-b79a-67e7a8c802e3",
+      "f5f7f2e7-2259-486e-9bce-c2ba84f9c3b3",
+      "d1020e9d-1b36-4561-abe7-6e6d1fc763cc",
+      "798b696c-c704-4e44-9969-06260aa5ba6c",
+      "efcf11d3-dd80-4441-b786-ed27c313a0a6",
+      "695ce861-2fab-4186-a6cc-7d0f641136bf",
+      "111df731-fe9b-4831-a049-f3febd0ab968",
+      "36a38dda-4245-4ffd-9d25-f0b07dcf6efb",
+      "80630eab-282c-4d7b-8d08-bf254e23f294",
+      "c4a665fd-4653-4ef3-86c6-b4146b5535f5",
+      "e017629d-58f2-4f72-8192-ad911934b336",
+      "1977c092-e652-4792-8e9b-53006655da9f"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/e7b502bfac90dc932cd6d3410d7d32a2",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "bf039490-1de8-44c1-859c-1bde80b9225e",
+     "Name": "Suppen",
+     "Description": "",
+     "Preview": "Tom Yam Gung Suppe, Pikant-Säuerliche Suppe, Maishähnchen-Garnelen Wan Tan, Klare Gemüsesuppe",
+     "ItemIds": [
+      "df35d0f4-f6a1-4c15-8625-6de27d0a1504",
+      "87988548-0ae3-4507-b5ec-a9fc8141f772",
+      "64f9e613-51e5-4f47-b891-b7aa8749de2a",
+      "887a26b0-bfda-4352-80f1-3fbd3dbbcd6f"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark_generic/v1/uk/generic-products/Hot_and_Sour_Soup_CHINESE-0",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "7c293e11-9931-4bdd-ada2-639b9d1f6dc8",
+     "Name": "Warme Vorspeisen",
+     "Description": "",
+     "Preview": "Frittierter Tofu, Hausgemachte Frühlingsrollen Schwein 2 Stück, Wok Sautierte Tiger Pfefferoni, Hausgemachte Frühlingsrollen Gemüse 2 Stück, Garnelen-Maishuhn Chao Shou 3 Stück",
+     "ItemIds": [
+      "3feea23e-2207-4aeb-ac18-b33985a405ed",
+      "d7ea5308-7e01-446e-8f78-e5b1a72fcae0",
+      "2800b552-cb66-4dbd-a57e-575f02da915a",
+      "aac193a6-d042-47e1-8954-cbf84ee30d72",
+      "31b211fd-9e56-4c98-963a-9c141de56510",
+      "4894ad58-0642-4e07-93ae-d6cf0061a2d6"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/e661cb4299f1e263580d759096d97a96",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "493e9a68-3893-4600-aa7d-954a452ab742",
+     "Name": "Kalte Vorspeisen",
+     "Description": "",
+     "Preview": "Tofu-Streifen, FuQi Feipian, Lachs-Thunfisch-Avocado Tatar, Edamame, Haus-Fermentiertes Gemüse A La Sichuan",
+     "ItemIds": [
+      "0efc04fa-e8d2-4ce9-b71a-50faea74de68",
+      "49694d7f-53b0-45ac-9297-df280fe63c78",
+      "59150585-8021-40ff-a3b3-7bbe146f8a4c",
+      "f1419eda-076d-4fa3-b5a2-241a13bf30e2",
+      "7e0b9d1b-17df-4127-a07e-32fbddd50dc7",
+      "083b3418-526f-49cf-b706-7b07e73763a6",
+      "d5b898b6-d7a4-469b-8876-6dd533b36444",
+      "e77308ec-0bc1-4340-bea2-446d831566fb",
+      "64cd2f15-4535-4250-8df8-fa158064df62",
+      "212f1173-8270-4b7f-847e-4aa006a90cc1",
+      "75ea32b3-a6a1-4f34-9ec3-7ca4a4b539dc"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/41204673bfb74741b37e0a32620a27e7",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "35109654-c1fc-4c48-8d22-1c6c650c8f4b",
+     "Name": "Dim Sum",
+     "Description": "",
+     "Preview": "Gedämpfte Fen Guo 3 Stück, Gedämpfte Ha Gao 3 Stück, Gedämpfte Shanghai Suppen-Teigtaschen 3 Stück, Gedämpfte Germteigtaschen 3 Stück, Gedämpfte Jiu Cai Jiao 3 Stück",
+     "ItemIds": [
+      "63317c88-2f6d-439e-b79a-67e7a8c802e3",
+      "f5f7f2e7-2259-486e-9bce-c2ba84f9c3b3",
+      "d1020e9d-1b36-4561-abe7-6e6d1fc763cc",
+      "798b696c-c704-4e44-9969-06260aa5ba6c",
+      "efcf11d3-dd80-4441-b786-ed27c313a0a6"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/e7b502bfac90dc932cd6d3410d7d32a2",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "3e97f983-a194-4858-8852-2a6d50683618",
+     "Name": "Huhn & Ente",
+     "Description": "wird serviert mit einer Reis Portion",
+     "Preview": "Ente Nach Si Chuan Art, Kokos-Curry Maishuhn, Gong Bao Maishuhn, Gan-Bian Maishuhn, Ente Peking",
+     "ItemIds": [
+      "ec5319af-7851-4694-9efd-3f6f72bea055",
+      "4685c2b7-6b00-4003-a366-4e046b8cf9c6",
+      "4c648191-97d3-49fd-bbc4-66c25268ce89",
+      "afadbed5-3b83-42cd-a980-38064badb541",
+      "a9567d3f-c95a-4438-99ce-37b100783e47",
+      "49102523-0383-4b55-a90d-6b7985bec34d"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/cc692555ad65269d59d34047819e2bd4",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "664afa26-2705-4c88-8c75-653259498bcc",
+     "Name": "Rind & Lamm",
+     "Description": "wird serviert mit einer Reis Portion",
+     "Preview": "Gegrillte Lammkrone 6 Stück, Sichuan Rindsfilet, Rinderbeiried Wok, Rindsfilet Schwarzpfeffersauce, Pochiertes Rinderbeiried",
+     "ItemIds": [
+      "ea3ba2e0-e755-47e7-91e8-550c34e46ea2",
+      "43737b9d-8e1f-47ff-84f2-712b439b96b4",
+      "b35cd339-d47a-4c61-9764-113cf187b199",
+      "4a30ea30-1645-497f-afb4-1a4e6972b75d",
+      "e3563c61-9f42-4efe-bcb5-74020e909b0d"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/32600b48630855152412a644bef343a3",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "f6045a4b-e488-4238-8785-6d03bbeb1292",
+     "Name": "Schwein",
+     "Description": "wird serviert mit einer Reis Portion",
+     "Preview": "Schweinedarm Gan Guo, Schwein Ripperl, Knuspriges Schweinsfilet, Schweinebauch",
+     "ItemIds": [
+      "6b097e55-8fd3-4aba-b60a-a079dab0a292",
+      "67a7b67c-f84b-464e-8288-1e7aa0d1cecf",
+      "c82acff1-4267-48a4-9008-3d68d2b3f862",
+      "f4577081-9257-40bd-aa32-d2f1ee28509d"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/9b0a88bd4a48a1557fc9ebefe30a5eb0",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "a562a425-4e1f-4b13-bdb0-26d04e0fa7a3",
+     "Name": "Teigtaschen",
+     "Description": "",
+     "Preview": "Hausgemachte Teigtaschen Garnelen Und Maishuhn 4 Stück, Hausgemachte Teigtaschen Reisvermicelli Und Gemüse 4 Stück, Hausgemachte Teigtaschen Schwein 4 Stück, Hausgemachte Teigtaschen Schwein Und Garnelen 6 Stück, Hausgemachte Teigtaschen Beiried 4 Stück",
+     "ItemIds": [
+      "e017629d-58f2-4f72-8192-ad911934b336",
+      "36a38dda-4245-4ffd-9d25-f0b07dcf6efb",
+      "111df731-fe9b-4831-a049-f3febd0ab968",
+      "c4a665fd-4653-4ef3-86c6-b4146b5535f5",
+      "80630eab-282c-4d7b-8d08-bf254e23f294",
+      "c2b68b95-48ef-4a00-b7d9-3460bde39b40",
+      "1977c092-e652-4792-8e9b-53006655da9f"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/3b1150961bd0eadd3947eb63fc1781a4",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "3b255c60-5989-4fb7-a326-3055a99a6901",
+     "Name": "Vegan",
+     "Description": "",
+     "Preview": "PACK choi, Mapo Tofu, Wok Sautierte Fisolen, kong xin cai",
+     "ItemIds": [
+      "7fb5f0e0-b4de-4e8a-a8d2-d971724f2d38",
+      "a8cbe729-5333-4ed4-bd35-19c931ad1d57",
+      "f7c57a90-900a-4ce8-bb10-392986b07595",
+      "bbdbfb0f-66a1-498f-85f2-0fbcac42ecdf"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/2af63761c860986bce686e37a3492619",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "a479f546-1a8b-41e4-96d6-123982082d78",
+     "Name": "Hauptspeisen",
+     "Description": "wird serviert mit einer Reis Portion",
+     "Preview": "Tiger-Riesengarnelen Schwarzpfeffersauce 5 Stück, Mapo Tofu, Yu Xiang Melanzani, Ausgelöstes Wolfsbarschfilet, Wok Sautierte Fisolen",
+     "ItemIds": [
+      "e4969a98-7f39-4f30-9e1a-99e560e65568",
+      "ab850f65-7a96-465e-b1c0-6f2d4dbb2a1c",
+      "12d9c8a6-3fa7-4c09-beb7-8b5492ddfdb2",
+      "708efbdf-3cca-4a52-999f-207f8c97c393",
+      "681ccc90-eb56-4dfe-a086-ca741256af66",
+      "b800cad6-cd70-4674-8d88-e7b5c6d2cc51",
+      "bbdbfb0f-66a1-498f-85f2-0fbcac42ecdf",
+      "b02f59a5-4514-4d59-92f8-b7230334a202",
+      "f7c57a90-900a-4ce8-bb10-392986b07595"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/0edff63216a3f6ec4dcaf39d09c63f89",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "62fef06d-2ff9-415a-b7e3-fb2672c97f1a",
+     "Name": "Nudel &  Reisgerichte",
+     "Description": "",
+     "Preview": "Handgezogene Nudelsuppe, Wok Hausnudeln",
+     "ItemIds": [
+      "7f010ed1-ea78-4e97-9532-8d5f1b4ba484",
+      "14dde8a0-1986-4123-99b5-920bb771176b"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/dd6daced87d3f6ffaaedd78148efff95",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "243f9609-08a7-40ed-aef7-b3524332f615",
+     "Name": "A La Carte",
+     "Description": "",
+     "Preview": "Nigiri Wolfsbarsch, Nigiri Lachs, Nigiri Aal, Nigiri Thunfisch, Nigiri Riesengarnele",
+     "ItemIds": [
+      "ff67afb7-269b-4862-8f3e-4939b18d5a6f",
+      "07592a93-3502-45f1-aade-522d86518930",
+      "e559deca-9e2a-440b-981f-423556b71b5b",
+      "dd2d59ce-30ab-4647-8939-fb036aaa5779",
+      "caac20e6-0726-4ecc-bf74-dcde902f2c8d"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/2b69cb7e28d473114fedf07b3ba5779b",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "e36599ad-35ca-4de8-9290-e467ce285544",
+     "Name": "Sushi & Maki",
+     "Description": "",
+     "Preview": "Nigiri-Uramaki-Sashimi Platte, Dragon Roll 8 Stück, Wolfsbarsch-Riesengarnelen-Gurken Maki 8 Stück, Sushi Omakase Set, Tofu-Avocado Roll 8 Stück",
+     "ItemIds": [
+      "83ebc672-11a5-4a7a-8318-ead6b904ce52",
+      "ff2ead3a-7cb6-4975-9bfd-f883bca410a4",
+      "c440e860-9baf-4940-8d3d-b629d84275d3",
+      "74dffafd-1626-4eb2-8797-d9df2e28affd",
+      "06971894-e858-4ab7-ad4f-f18c927d42b1",
+      "850bd6a6-dd57-4a00-8ac5-30bb034f39d8",
+      "bfc9c6d7-e7ae-4ec1-91c3-9b0c266efe92",
+      "1a8f47c7-ba66-42cb-b3a4-cef98064d66e",
+      "f096f912-61f2-4172-8187-56d8003e17a0",
+      "a7eba00c-c2ae-4d45-934b-d66fd5bc9fb7",
+      "5e0bc44d-f018-4eb4-9007-378bad8a5ed8",
+      "61ce9feb-7ca7-4a29-8569-e73a331b7efa"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark/v1/at/dishes/21502508/3e39bfaed0b7509a842311ab0746ccb8",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "a5045b10-410c-4c64-8c6b-3059d1727dbc",
+     "Name": "Beilagen",
+     "Description": "",
+     "Preview": "Jasminreis, Süßkartoffelpommes",
+     "ItemIds": [
+      "0b262c24-ab9a-4a42-95f7-f97f41482f5d",
+      "b605f929-5d33-46be-bd29-faeec900f556"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/t_jet_ai_watermark_generic/v1/uk/generic-products/Jasmine_Rice_SIDES-0",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    },
+    {
+     "Id": "c8b1465f-f9f7-4f59-b7ed-9bed1bff95e6",
+     "Name": "Desserts",
+     "Description": "",
+     "Preview": "Kokosraspeln-Klebereisbällchen, Sesambällchen, Hausgemachter Matcha Tiramisu",
+     "ItemIds": [
+      "83b4c122-01aa-435c-b51e-6bd295c9d064",
+      "2bc3d6f5-2c2e-46db-9a37-256f48d8330b",
+      "a96ded10-9d74-4435-9bfb-913881f6cd94"
+     ],
+     "ParentIds": [],
+     "ImageSources": [
+      {
+       "Path": "https://just-eat-prod-eu-res.cloudinary.com/image/upload/{transformations}/v1/at/dishes/21502508/9c99538c7a77175a3228c5494526164d",
+       "Source": "Cloudinaryv2"
+      }
+     ]
+    }
+   ],
+   "PreOrderEnabledTimes": [
+    {
+     "DayOfWeek": "Sunday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Monday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Tuesday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Wednesday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Thursday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Friday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    },
+    {
+     "DayOfWeek": "Saturday",
+     "Times": [
+      {
+       "FromLocalTime": "07:00:00",
+       "ToLocalTime": "10:59:59"
+      }
+     ]
+    }
+   ],
+   "HasManyCategoryImages": true,
+   "HasManyProductImages": true
+  }
+ ],
+ "ItemsUrl": "chuan-restaurant_at_items.json"
+}
