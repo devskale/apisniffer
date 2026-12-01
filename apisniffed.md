@@ -218,7 +218,7 @@ Potential APIs to discover:
 
 ---
 
-*Last updated: 2026-06-19*
+*Last updated: 2026-12-01 (OSHWLab PCB-Projekt-Suche + OBV-SRU Bibliotheks-API)*
 
 ---
 
@@ -231,6 +231,8 @@ Potential APIs to discover:
 | **RIS OGD v2.6** | `data.bka.gv.at/ris/api/v2.6/` | Open, kein Auth (Rate-Limit 0,5 req/s) | [experiments/spisniff/2026-10-27-ris-vergabe/](experiments/spisniff/2026-10-27-ris-vergabe/) | ✅ Complete — Bundesrecht/Vergaberecht per API suchen + §-Volltext (XML/HTML); Validierungsfehler kommen als HTTP 200 (`OgdSearchResult/Error`); alt `data.ris.bka.gv.at` ist tot |
 | **Lieferando AT** | `rest.api.eu-central-1.production.jet-external.com` + `globalmenucdn.eu-central-1.production.jet-external.com` | Website: Cloudflare-Challenge (curl_cffi löst); APIs: offen mit Browser-Headern | [experiments/spisniff/2026-11-18-lieferando/](experiments/spisniff/2026-11-18-lieferando/) | ✅ Complete — 1308 Wiener Restaurants per PLZ, volle Speisekarten (Preise in EUR!), Offers; Modul + CLI + 6/6 Tests |
 | **Foodora AT** | `disco.deliveryhero.io/listing` + SSR `www.foodora.at/restaurant/{code}/{slug}` | PX auf Homepage/API; Disco + SSR offen | [experiments/spisniff/2026-11-18-foodora/](experiments/spisniff/2026-11-18-foodora/) | ✅ Complete — 966 Wien-Restaurants + volle Speisekarten aus SSR; Modul + CLI + 10/10 Tests |
+| **OBV-SRU** | `services.obvsg.at/sru/OBV-LIT` | Open (SRU 1.2, CQL, kein Auth) | [experiments/spisniff/2026-12-01-obv-sru/](experiments/spisniff/2026-12-01-obv-sru/) | ✅ Complete — Bibliotheks-Katalog TU Wien + Uni Wien + alle österreichischen Uni-Bibliotheken (OBV); Titel/Autor/ISBN/Sachgebiete per CQL; Modul + CLI |
+| **OSHWLab (EasyEDA)** | `oshwlab.com/api/` | Open (POST-JSON, kein Auth) | [experiments/spisniff/2026-12-01-oshwlab/](experiments/spisniff/2026-12-01-oshwlab/) | ✅ Complete — **PCB-Projekt-Suche** (EasyEDA std/pro Designs, JLCPCB-Ökosystem) + Projekt-Details mit BOM inkl. LCSC-Teilenummern; Modul + CLI |
 **FALTER Events Kernpunkte:**
 - `GET /events/suche?region=Wien&is_free=true&katid[0]=22&span=2026-10-12:2026-10-12` — serverseitig gefiltert, 16/Seite, `page=N` (404 über letzter Seite)
 - `span=START:ENDE` (Doppelpunkt!), `katid[N]` Array-Notation, Bools als `true`
@@ -252,3 +254,17 @@ Potential APIs to discover:
 - Speisekarte: SSR `/restaurant/{code}/{slug}` (~1.4MB): Menü im DOM (`menu-category-section-title` + `menu-product-name/-price`), Vendor in `__PRELOADED_STATE__` (JS-`undefined` → null vor dem Parse!)
 - Fallen: requests-ISO-8859-Mojibake (`r.encoding="utf-8"` setzen!), `ab 13.50 €`-Preispräfix, cuisine-IDs nur aus `aggregations` (nie raten), `q=` ist inert, `sort=bogus` reorder stillig
 - AT läuft eigenständig (MJM_AT); api.foodora.de 302t dagegen auf lieferando.de (DE-Merger)
+
+**OSHWLab Kernpunkte (2026-12-01):**
+- **Ja, es gibt eine offene PCB-Projekt-Such-API** — oshwlab.com (ehem. EasyEDA Explore, JLCPCB-Plattform); `easyeda.com/explore` redirectet seit 2026 dorthin
+- Suche: `POST /api/search/data` mit `{"type":"project","keywords":"…","sort":"…","page":1,"pageSize":20}` — Body-Feld heißt `keywords` (nicht `q`), sonst 422; GET liefert Leer
+- Sort verifiziert: `""` (Relevanz), `like`, `new` (letztes Update) — ungültige Werte (`star`, `latest`, `popular`) fallen **still** auf andere Reihenfolge zurück
+- Details: `GET /api/project/<uuid>` (UUID aus Suchergebnis, **nicht** der Path) → `boms` ist doppel-serialisiertes JSON (Tabelle Value/Quantity/Package/Components/CustomPara) mit LCSC-Teilenummern → BOM direkt gegen LCSC/JLCPCB prüfbar
+- Treffer: `esp32` 387, `esp32-cam` 395, `arduino` 182, `solar` 54, `bms` 13 (2026-12-01)
+- API-Entdeckungsweg: Next.js-Bundle der Explore-Seite (`static/chunks/app/layout-*.js`) nach `"/api/..."`-Strings durchsucht
+
+**OBV-SRU Kernpunkte (2026-12-01):**
+- Offener SRU-1.2-Endpunkt `https://services.obvsg.at/sru/OBV-LIT` (CQL, `recordSchema=marcxml`) — deckt TU Wien, Uni Wien und alle OBV-Bibliotheken (österreichische Universitäts- und Hochschulbibliotheken)
+- Funktionierende Indizes: `alma.title`, `alma.creator` (nicht `alma.author`!), `alma.isbn`, `alma.subjects` (z.B. `alma.subjects=elektronik`), `alma.link_inst`
+- Beispiel: `?operation=searchRetrieve&query=alma.title=jazzkomponist&maximumRecords=2` — MARCXML-Antwort mit Holdings (Standorte, Signatur, Verfügbarkeit)
+- Begrenzung: Bibliotheks-Katalog (Bücher/Zeitschriften), keine Komponenten-/Datenblatt-Suche; `The Grid` (Bakke) nicht im Bestand → OBV ≠ Welt-Katalog
