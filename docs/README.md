@@ -34,6 +34,8 @@ datiertes Unterverzeichnis. Reife Befunde wandern als Abschnitt hierher.
 | Experiment | Status |
 |-----------|--------|
 | [firmenabc](../experiments/spisniff/2026-10-11-firmenabc/) | ✅ komplett headless gelöst (curl_cffi + node-Solver) — Anteils-Quelle für firmenbuch_AT |
+| [obv-sru 2026-12-01](../experiments/spisniff/2026-12-01-obv-sru/) | ✅ open SRU 1.2 — Bibliotheks-Katalog TU Wien + Uni Wien + OBV (CQL: alma.creator/alma.subjects) |
+| [oshwlab 2026-12-01](../experiments/spisniff/2026-12-01-oshwlab/) | ✅ open POST-API — **PCB-Projekt-Suche** (EasyEDA/OSHWLab, JLCPCB) + BOM mit LCSC-Teilen |
 
 ## See Also
 

@@ -127,7 +127,9 @@ mcp({ tool: "chrome_devtools_evaluate_script", args: { function: "async () => {
 Historischer Index: [apisniffed.md](apisniffed.md) (die `APIs/*`-Dokumentationen
 selbst sind verloren — ** Nachfolger: `experiments/spisniff/`**, jedes Thema hat ein
 README mit Befunden; aktive Module: [flights 2026-10-15](experiments/spisniff/2026-10-15-flights/README.md),
-[kayak 2026-10-19](experiments/spisniff/2026-10-19-kayak/README.md)).
+[kayak 2026-10-19](experiments/spisniff/2026-10-19-kayak/README.md),
+[obv-sru 2026-12-01](experiments/spisniff/2026-12-01-obv-sru/README.md),
+[oshwlab 2026-12-01](experiments/spisniff/2026-12-01-oshwlab/README.md)).
 
 ## Guardrail
 
