@@ -29,7 +29,8 @@ Reference docs for the APISniffer pack. Generic, reusable across targets.
 
 Live-Experimente (mit Captures, Solvern, Befunden) leben in
 [../experiments/spisniff/](../experiments/spisniff/) — pro Thema ein
-datiertes Unterverzeichnis. Reife Befunde wandern als Abschnitt hierher.
+datiertes Unterverzeichnis. **Kuratierter Modul-Index mit Reifegrad-Tiers
+(produktiv/evaluiert/Befund): [../experiments/spisniff/README.md](../experiments/spisniff/README.md)**.
 
 | Experiment | Status |
 |-----------|--------|
