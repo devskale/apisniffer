@@ -23,6 +23,7 @@ Alle Module folgen dem Muster `<datum>-<thema>/` mit README (Befund, Endpunkte, 
 | [tiss 2026-11-12](2026-11-12-tiss/) | TU Wien Raumbuchungen/Belegungspläne | Open (SSR-Parse) | `tiss/`-Paket | ✅ | `tiss_cli.py room FAV 04 01` |
 | [flights 2026-10-15](2026-10-15-flights/) | Ryanair + Wizz Kalender (Preise) | Cookie-Bootstrap | `ryanair.py`, `wizz.py`, `explore.py` + Airports | ✅ (explore) | `explore.py VIE BTS 2027-07` |
 | [daddylive 2026-10-20](2026-10-20-daddylive/) | Sport-Stream-Links | Open | `daddylive.py` + `resolver_service.py` | — | smoke 7+10 grün |
+| [firmenabc 2026-10-11](2026-10-11-firmenabc/) | FirmenABC.at — Gesellschafter + Anteile %, FN, UID, Bilanz | Anti-Bot (curl_cffi + node-Solver) | `scripts/firmenabc_client.py` + `firmenabc_schema.py` + `firmenabc_solver.js` + `firmenabc_person.py` | ✅ (client) | `scripts/firmenabc_client.py "STRABAG AG" --fn "61689 w"` · Tests 7/7 grün |
 | [willhaben-restapi 2026-10-24](2026-10-24-willhaben-restapi/) | Willhaben Immobilien-Suche (restapi-v2) | App-Token (HMAC lokal) | `wh_api.py` + `wh_reifen.py` | — | `wh_reifen.py` |
 | [reifen-preise 2026-10-28](2026-10-28-reifen-preise/) | Reifenpreis-Vergleich (geizhals etc.) | curl_cffi | `reifen_at.py` + `stahlfelgen_at.py` | — | smoke 5/5 grün |
 | [scribd 2026-11-19](2026-11-19-scribd/) | Scribd-Dokumente downloaden | curl_cffi | `scribd_download.py` | — | smoke 9/9 grün |
@@ -52,7 +53,6 @@ Alle Module folgen dem Muster `<datum>-<thema>/` mit README (Befund, Endpunkte, 
 
 | Modul | API | Auth |
 |-------|-----|------|
-| [firmenabc 2026-10-11](2026-10-11-firmenabc/) | FirmenABC (JS-Challenge) | Anti-Bot (headless gelöst) |
 | [hw-shops 2026-10-21](2026-10-21-hw-shops/) | Hardware-Shops-Vergleich | — |
 | [mietwagen 2026-10-24](2026-10-24-mietwagen/) | Mietwagen-Preise | — |
 
