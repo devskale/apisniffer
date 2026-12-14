@@ -22,28 +22,30 @@ Voller Entscheidungsbaum + SOTA-Check: [docs/sota-check-2026-10-11.md](docs/sota
 
 Chrome Beta must be running (with your normal profile — cookies, logins, everything).
 
-MCP config (`.mcp.json`) — `--workspaceRoots` setzen, damit `filePath`/`responseFilePath` im Repo funktionieren (sonst Kosten-Duplikation durch Inline-Payloads):
+MCP config (`.mcp.json`) — **Standard: immer über den `chrome-autoallow`-Wrapper** (klickt Chromes „Allow remote debugging?"-Dialog; Skill-Heimat `skills/chrome-autoallow/` in skale-skills, wird per `install.sh` als Symlink nach `~/.local/bin/` gesetzt; Details: `~/code/skale-skills/docs/browser-use/chrome-dev.md`). `--workspaceRoots` setzen, damit `filePath`/`responseFilePath` im Repo funktionieren (sonst Kosten-Duplikation durch Inline-Payloads):
 ```json
 {
   "mcpServers": {
     "chrome-devtools": {
-      "command": "npx",
+      "command": "chrome-autoallow",
       "args": [
-        "chrome-devtools-mcp@latest",
+        "run",
         "--autoConnect",
         "--channel=beta",
-        "--workspaceRoots=/Users/johannwaldherr/code/clones/apisniffer"
+        "--workspaceRoots=/Users/johannwaldherr/code/clones/apisniffer,/Users/johannwaldherr/code"
       ]
     }
   }
 }
 ```
 
-Then: `mcp({ connect: "chrome-devtools" })`
+Der Wrapper ruft selbst `npx -y chrome-devtools-mcp@latest "$@"` auf — **kein** `-y chrome-devtools-mcp@latest` in den args. Der Block muss in jedem Tier (global `~/.config/mcp/mcp.json`, Projekt-`.mcp.json`) gleich sein: ein Projekt-Eintrag mit plain `npx` oder `--browserUrl` überstimmt die globale Wrapper-Config, und niemand klickt den Dialog (2026-12-09).
+
+Then: `mcp({ connect: "chrome-devtools" })` — nach `.mcp.json`-Änderungen erst `/reload`.
 
 **How it works:** `--channel=beta` + `--autoConnect` uses Chrome's built-in remote debugging (Chrome 144+). No `--remote-debugging-port` flag needed. Uses your default profile with all cookies.
 
-**One-time setup:** Open `chrome://inspect/#remote-debugging` in Chrome Beta and click **Enable remote debugging**. Then `mcp({ connect: "chrome-devtools" })` works.
+**One-time setup:** Open `chrome://inspect/#remote-debugging` in Chrome Beta and click **Enable remote debugging**. The consent prompt („Allow remote debugging?") appears **once per Chrome run** — der Wrapper klickt ihn. Dann: `mcp({ connect: "chrome-devtools" })`.
 
 **Docs:** https://developer.chrome.com/blog/chrome-devtools-mcp-debug-your-browser-session
 
@@ -52,6 +54,9 @@ Then: `mcp({ connect: "chrome-devtools" })`
 - `Could not connect to Chrome` → open `chrome://inspect/#remote-debugging` and enable remote debugging
 - `Could not find DevToolsActivePort for chrome at .../Chrome/` → `--channel=beta` not taking effect. Check `.mcp.json` has `--channel=beta`.
 - Stale connection → close/reopen Chrome Beta, reconnect MCP
+- Gate zu, trotz Wrapper → Probe: `curl -s -D - http://localhost:9222/json/version` (**`localhost`**, nicht `127.0.0.1`). `404` + `Content-Length: 0` = Consent-Prompt verpasst (once per Chrome run) → `chrome-autoallow arm --channel=beta`, Chrome Beta neu starten, dann connect
+- **Chrome Beta neu starten? Erst `SURF_APP="Google Chrome Beta" surf tabs`** — andere Sessions (E2E, Orchestrator) nutzen dasselbe Chrome oft als aktives Ziel; fremde Tabs nie schließen/navigieren
+- `surf` auf geteiltem Chrome: nie `surf open` (Pin-Verfall → navigiert den fremden aktiven Tab); eigenen Tab per `surf select` pinnen, nur `fetch` im Seitenkontext, jedes `eval` mit Origin-Guard
 
 ### 2. sweet-cookie
 

@@ -56,7 +56,7 @@ A living index of all HTTP APIs reverse-engineered through this project.
 
 | API | Base URL | Auth | Docs | Status |
 |-----|----------|------|------|--------|
-| **Geizhals** | `geizhals.at` | Weiches Anonymous-Budget hinter Cloudflare (frische Session: 200; Burst → IP-Flag 403, Minuten Abkühlung) — **keine Produkt-JSON-APIs mehr**, Suche = SSR-HTML | [experiments/spisniff/2026-10-23-geizhals/](experiments/spisniff/2026-10-23-geizhals/README.md) | ✅ Re-documented 2026-10-23 — Reader läuft |
+| **Geizhals** | `geizhals.at` · `api.geizhals.net` | Weiches Anonymous-Budget hinter Cloudflare — **2026-12-09: IP-Flag global (429 auf .at/.de/.eu, Website-API und App-API mit gemeinsamer `ban_id`)** für alle Skript-Clients inkl. isoliertem Headless; nur die Homepage im echten Chrome-Beta-Profil war grün. Suche = SSR-HTML (keine Produkt-JSON-APIs mehr) | [2026-10-23](experiments/spisniff/2026-10-23-geizhals/README.md) · [2026-11-17](experiments/spisniff/2026-11-17-geizhals/README.md) · [2026-12-09](experiments/spisniff/2026-12-09-geizhals/README.md) | ⚠️ Re-documented 2026-12-09 — Skript-Routen gebannt, Cooldown-Messung offen |
 | **Energie APIs** | Various | TBD | `APIs/EnergieApis/` *(verloren — Ziel-Ordner weg)* | ✅ Documented |
 
 ---

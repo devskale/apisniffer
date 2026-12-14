@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "chrome-devtools": {
-      "command": "npx",
+      "command": "chrome-autoallow",
       "args": [
-        "chrome-devtools-mcp@latest",
+        "run",
         "--autoConnect",
         "--channel=beta",
         "--workspaceRoots=/Users/johannwaldherr/code/clones/apisniffer,/Users/johannwaldherr/code"
