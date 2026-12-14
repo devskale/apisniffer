@@ -76,6 +76,7 @@ xvfb-run -a google-chrome --remote-debugging-port=9222 --user-data-dir ~/.cache/
 **C. Headless-first drivers** — `rodney` (CI forms/PDFs, persistent session, not stealth) or `nodriver` (CDP-stealth). Both drive a Chrome/Chromium binary on the box (`apt install chromium` or `google-chrome-stable`; `ROD_CHROME_BIN` when it is not auto-detected). `rodney js "<expression>"` and a page-context `fetch(..., {credentials:'include'})` give the same browser-context transport.
 
 **Headless caveats:**
+- **A machine without a browser stays without one.** Headless setups still need a Chrome binary and its RAM; on a weak box stop at rung 2c and hand rung 3/4 targets to a desktop machine — the probe's verdict line is the handoff note.
 - **Headless is the most detectable browser shape.** If anonymous rung 3 still gets reputation `403`/`429`, run a real Chrome under `xvfb-run` (B) or move to `nodriver`/`Camoufox` before touching headers.
 - **Datacenter IPs are gated harder than home lines.** Cloud/CI egress is commonly rate-limited or banned outright (Geizhals `429 ban_id`), and no browser flavor fixes that — run such targets from the desktop or through a residential exit.
 - Hard dependencies are only `curl`, `python3` + `curl_cffi`, `node` (rung 2c) and `npx` (A/B); nothing in rungs 1–2c needs a GUI or a browser.

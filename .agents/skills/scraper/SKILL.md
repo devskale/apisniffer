@@ -37,6 +37,8 @@ Use `--max-step 1` when IP budget is tight (single request).
 
 On a headless server or CI runner, read the headless section of `references/transport.md` before rung 3: no `surf`/`chrome-autoallow`, and datacenter IPs are gated harder than home lines.
 
+**No browser on the machine — or too weak for one?** Check once with `command -v google-chrome chromium chromium-browser`; if nothing is found, rungs 1–2c are the ceiling. Never install a browser as part of a sniff: record the probe's verdict (which rung failed, which gate) and hand rung 3/4 targets to a machine with a desktop.
+
 Completion criterion for Step 1: you know the **minimum green rung** and have a saved response body on disk that proves real data arrived.
 
 ## 2. Diagnose the gate — never loop blindly
