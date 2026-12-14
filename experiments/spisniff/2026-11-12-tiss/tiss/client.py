@@ -101,6 +101,23 @@ class Tiss:
         except json.JSONDecodeError as e:
             raise TissError(f"quickSearch: kein JSON: {raw[:120]}") from e
 
+    def room(self, code: str) -> dict:
+        """Rauminfo: {name, building, address, room_nr, capacity, map_url}.
+
+        `code` ist der interne roomCode (z.B. 'H17'), nicht die Raumnummer
+        (AE0341) — Tiss.room_code(course_nr, semester) liefert ihn.
+        """
+        return parse_room(
+            self._page(f"/events/roomSchedule.xhtml?roomCode={code}"))
+
+    def room_code(self, course_nr: str, semester: str) -> str | None:
+        """Ersten roomCode der Termine einer LVA (für Tiss.room)."""
+        nr = course_nr.replace(".", "")
+        html = self._page(
+            f"/course/courseDetails.xhtml?semester={semester}&courseNr={nr}")
+        m = re.search(r"roomCode=([A-Za-z0-9]+)", html)
+        return m.group(1) if m else None
+
 
 # ================================================================ parser
 # Reine Funktionen — Testfläche sind die Fixtures, nicht das Netz.

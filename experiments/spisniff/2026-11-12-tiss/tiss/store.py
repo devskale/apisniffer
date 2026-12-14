@@ -142,3 +142,81 @@ class Store:
         cols = ("course_nr type title ects tag zeit_von zeit_bis "
                 "datum_von datum_bis ort").split()
         return [dict(zip(cols, r)) for r in self.db.execute(q, params)]
+
+    # ------------------------------------------------------------ deep search
+
+    def search_courses(self, query: str, semester: str, type_: str | None = None,
+                       with_schedule: bool = False) -> list[dict]:
+        """Freitext-Suche über Titel (offline, LIKE %query%).
+
+        with_schedule=True joint die Termine dazu (eine Zeile pro Termin).
+        """
+        q, params = f"SELECT {_COLS} FROM courses WHERE semester=? AND title LIKE ?", \
+            [semester, f"%{query}%"]
+        if type_:
+            q += " AND type=?"
+            params.append(type_)
+        rows = [dict(zip(_COLS.split(", "), r)) for r in self.db.execute(q, params)]
+        if with_schedule:
+            for row in rows:
+                row["schedules"] = self.schedules_of(row["course_nr"], semester)
+        return rows
+
+    def schedules_of(self, course_nr: str, semester: str) -> list[dict]:
+        """Alle Termine einer LVA (aufsteigend nach Datum)."""
+        q = ("SELECT tag, zeit_von, zeit_bis, datum_von, datum_bis, ort, beschreibung "
+             "FROM schedules WHERE course_nr=? AND semester=? "
+             "AND zeit_von IS NOT NULL ORDER BY datum_von")
+        cols = ("tag zeit_von zeit_bis datum_von datum_bis ort "
+                "beschreibung").split()
+        return [dict(zip(cols, r)) for r in self.db.execute(q, (course_nr, semester))]
+
+    def lecturers_of(self, course_nr: str, semester: str) -> list[str]:
+        """Vortragende einer LVA."""
+        return [r[0] for r in self.db.execute(
+            "SELECT name FROM lecturers WHERE course_nr=? AND semester=? ORDER BY name",
+            (course_nr, semester))]
+
+    def next_dates(self, semester: str, after: str, type_: str | None = None,
+                   title_like: str | None = None, limit: int = 20) -> list[dict]:
+        """Kommende Termine nach Datum 'DD.MM.YYYY' — sortiert, mit LVA-Daten.
+
+        Filtert Prüfungen ohne Uhrzeit (wie courses_on_day).
+        """
+        q = ("SELECT c.course_nr, c.type, c.title, c.ects, s.tag, s.zeit_von, "
+             "s.zeit_bis, s.datum_von, s.datum_bis, s.ort, s.beschreibung "
+             "FROM courses c JOIN schedules s "
+             "ON c.course_nr=s.course_nr AND c.semester=s.semester "
+             "WHERE s.semester=? AND s.zeit_von IS NOT NULL "
+             "AND date(substr(s.datum_von,7,4)||'-'||substr(s.datum_von,4,2)||'-'||"
+             "substr(s.datum_von,1,2)) >= date(?)")
+        params = [semester, _to_iso(after)]
+        if type_:
+            q += " AND c.type=?"
+            params.append(type_)
+        if title_like:
+            q += " AND c.title LIKE ?"
+            params.append(title_like)
+        q += " ORDER BY 8, s.zeit_von LIMIT ?"
+        params.append(limit)
+        cols = ("course_nr type title ects tag zeit_von zeit_bis "
+                "datum_von datum_bis ort beschreibung").split()
+        return [dict(zip(cols, r)) for r in self.db.execute(q, params)]
+
+    def course_info(self, course_nr: str, semester: str) -> dict:
+        """Alles zu einer LVA: Stammdaten + Termine + Vortragende."""
+        rows = self.courses(semester)
+        base = next((r for r in rows if r["course_nr"] == course_nr), None)
+        if not base:
+            return {}
+        return {**base,
+                "schedules": self.schedules_of(course_nr, semester),
+                "lecturers": self.lecturers_of(course_nr, semester)}
+
+
+def _to_iso(d: str) -> str:
+    """'17.11.2026' -> '2026-11-17' (auch ISO-Passthrough)."""
+    if "." in d:
+        dd, mm, yy = d.split(".")
+        return f"{yy}-{mm}-{dd}"
+    return d
