@@ -69,3 +69,11 @@ HTTP-Status; 429/503 → Retry (max 2) mit Backoff.
 - Vernoxvernax/geizhals-api — OpenAPI-Doku (dist.json) + bearer_token.md
 - Samxel/geizhals-mcp — JWT-Flow-Implementierung (Secret, Fingerprint-Format)
 - HTML-Scraper (dennstack/geizhals-api-go u.a.) — unnötig, API ist besser
+
+## Nachtrag 2026-12-09 — 429/403 vom gebannten Anschluss
+
+Re-Sniff ([2026-12-09-geizhals](../2026-12-09-geizhals/README.md)): Unit-Tests 9/9 grün,
+live aber `/search_product` + `/price_history` **429** mit `ban_id` (gleicher Ban-Store wie
+die Website) und `/acs` **403** (`text/plain`, leer, `Server: GH61`) — der Abschnitt
+"Offene Endpunkte" ist damit für gebannte IPs hinfällig. Ob `/acs` generell geschlossen
+wurde oder nur für gebannte Clients, ist offen (Cooldown-Sonde steht aus).

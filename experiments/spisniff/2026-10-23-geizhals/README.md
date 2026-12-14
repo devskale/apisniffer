@@ -69,3 +69,12 @@ Ausnahme: die Preisverlauf-API lief im Test unabhängig vom HTML-Budget.
 | `raw/product-kingston-nv3.html` | Produkt-Sample (504 KB, JSON-LD + gh-chart-ID) |
 | `raw/product-kingston-nv3.jsonld` | JSON-LD-Extrakt (schema.org ProductGroup) |
 | `raw/price-history-req/-resp.network-*` | API-Capture (Body: `{id, params{days, loc}}` → Serie) |
+
+## Nachtrag 2026-12-09 — Budget-Befund gilt so nicht mehr
+
+Re-Sniff ([2026-12-09-geizhals](../2026-12-09-geizhals/README.md)): Statuscode heute **429**
+("Too Fast, you are temporarily banned"), nicht 403; Flag domain-übergreifend (.at/.de/.eu)
+und gemeinsam mit der App-API; `--phist` lief ebenfalls 429 (nicht unabhängig vom Budget);
+der Ban bestand vor dem ersten Request und hielt ≥ 55 Min. Einziger grüner Punkt: Homepage
+im echten Chrome-Beta-Profil. Die Budget-Regeln oben (1 Request/Min) bleiben die Messlatte,
+aber erst nach einer grünen Einzelprobe wieder anwenden.
