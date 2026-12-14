@@ -56,6 +56,7 @@ Alle Module folgen dem Muster `<datum>-<thema>/` mit README (Befund, Endpunkte, 
 | [hw-shops 2026-10-21](2026-10-21-hw-shops/) | Hardware-Shops-Vergleich | — |
 | [mietwagen 2026-10-24](2026-10-24-mietwagen/) | Mietwagen-Preise | — |
 | [geizhals 2026-12-09](2026-12-09-geizhals/) | Geizhals (3. Re-Sniff: IP-Flag-Analyse) | IP-Flag global (429) für Skript-Clients; nur Homepage im Echt-Profil grün |
+| [temu 2026-12-14](2026-12-14-temu/) | Temu (App-Shell + Anti-Content) | anti-bot: Dokumente ohne Daten, XHR mit JS-generiertem `Anti-Content`, Headless → Login-Wand |
 
 ---
 

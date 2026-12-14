@@ -1,0 +1,33 @@
+# Temu — API-Requests der Suchseite im Headless-Profil (rodney 0.13.6, Collector, 2026-12-14)
+# 245 Requests gesamt, 93 mit /api/. Query-Strings reduziert auf Parameternamen (_x_sessn_id ist eine Session-ID).
+# Format: METHOD STATUS(xN) HOST PATH ?param-namen
+
+GET  200x2     www.temu.com       /api/server/_stm
+POST 200x22    eu.pftk.temu.com   /pmm/api/pmm/defined
+POST 424x2     www.temu.com       /api/passport/token/touch
+POST 200x7     www.temu.com       /api/faas-abtest-server/firefly-api/exp-config
+GET  200x1     www.temu.com       /api/bg/buffon/fuji/region/pay/icon
+GET  200x2     www.temu.com       /api/phantom/xg/pfb/b
+GET  200x2     www.temu.com       /api/phantom/xg/pfb/a3
+GET  200x2     www.temu.com       /api/phantom/dm/wl/cg
+POST 200x2     www.temu.com       /api/phantom/xg/pfb/l1
+POST 200x28    eu.pftk.temu.com   /pmm/api/pmm/api
+POST 200x1     www.temu.com       /api/bg/huygens/setting/query
+POST 200x1     www.temu.com       /api/bg/bg-uranus-api/uranus_cart/user_cart_num
+POST 200x1     www.temu.com       /api/alexa/pc/homepage/activity
+POST 200x1     www.temu.com       /api/bg-barbera-api/home/footer/pc
+POST 200x5     eu.pftk.temu.com   /pmm/api/pmm/front_err
+POST 429x1     www.temu.com       /api/poppy/v2/search_activation ?scene
+POST 403x1     www.temu.com       /api/poppy/v1/title_bar_list ?scene
+GET  200x1     www.temu.com       /api/static/config/get_front_end_page_config ?client,useAntiToken
+POST 200x1     www.temu.com       /api/bg/sigerus/abtest/trigger
+POST 200x1     www.temu.com       /api/bg/sigerus/mobile_rule/get
+POST 200x1     www.temu.com       /api/bg/sigerus/auth/login_type/query
+POST 200x1     www.temu.com       /api/bg/sigerus/auth/email_suffix_list/recommend
+POST 429x1     www.temu.com       /api/bg/sigerus/auth/history_login_info/query
+POST 200x1     www.temu.com       /api/bg/sigerus/biz/encrypt/pub_key/get
+POST 200x1     www.temu.com       /api/v3/rubicon/benefit/query
+POST 200x1     www.temu.com       /api/bg/huygens/region/phoneCodes
+POST 200x1     www.temu.com       /api/phantom/xg/pfb/a4
+POST 200x1     www.temu.com       /api/bg/tampa/web_device/record
+POST 0x1       www.temu.com       /api/poppy/v1/search ?scene
