@@ -1,0 +1,89 @@
+==============================================================================
+RIS OGD API v2.6 — WAS GEHT / WAS NICHT GEHT  (Demo, 2026-10-27 22:49
+==============================================================================
+
+### ✅ WAS GEHT ###
+
+[1] Ein-Wort-Volltext auf §-Ebene, nur geltende Fassung (Stichtag heute)
+    ?Applikation=BrKons&Suchworte=Bietergemeinschaft&Index=97&Typ=BG&Fassung.FassungVom=2026-10-27&DokumenteProSeite=Fifty
+    → 16 Treffer
+       BVergG 2018: § 2, § 21, § 80, § 98, § 194, § 251, § 268, § 340
+       BVergGKonz 2018: § 2, § 15, § 46, § 84
+       BVergGVS 2012: § 3, § 18, § 59, Anl. 6
+
+[2] Boolean + Wildcard kombiniert: (Nachhaltigkeit ODER Lebenszykluskosten) UND Schwellenwert*
+    ?Applikation=BrKons&Suchworte=%28Nachhaltigkeit+oder+Lebenszykluskosten%29+und+Schwellenwert%2A&Index=97&Typ=BG&Fassung.FassungVom=2026-10-27&Dokumente
+    → 2 Treffer
+       BVergG 2018: § 0
+       BVergGKonz 2018: § 123
+
+[3] Mehrwort-Phrase (echt vorkommend): "des Auftraggebers"
+    ?Applikation=BrKons&Suchworte=%22des+Auftraggebers%22&Index=97&Typ=BG&Fassung.FassungVom=2026-10-27&DokumenteProSeite=Twenty
+    → 89 Treffer
+       BVergG 2018: § 0, § 2, § 334, § 342, § 344, § 345, § 346, § 347 …
+
+[4] Zeitreise: gleiche Suche, Fassung von 2019-01-01 (vor VergRechtG 2026 …)
+    ?Applikation=BrKons&Suchworte=Bietergemeinschaft&Index=97&Typ=BG&Fassung.FassungVom=2019-01-01&DokumenteProSeite=Fifty
+    → 16 Treffer
+       BVergG 2018: § 2, § 21, § 80, § 98, § 194, § 251, § 268, § 340
+       BVergGKonz 2018: § 2, § 15, § 46, § 84
+       BVergGVS 2012: § 3, § 18, § 59, Anl. 6
+
+[5] Exakter Zugriff per Gesetzesnummer (BVergG 2018 = 20010295)
+    ?Applikation=BrKons&Gesetzesnummer=20010295&DokumenteProSeite=Ten
+    → 563 Treffer
+       BVergG 2018: § 0, § 0, § 0, § 0, § 0, § 1 …
+    (jeder § ist ein Dokument → Trefferzahl ≈ Paragraphenzahl, vollständige Liste per Pagination)
+
+[6] §-Bereich filtern: Abschnitt 1–5, nur Bundesgesetze, Stichtag heute
+    ?Applikation=BrKons&Index=97&Typ=BG&Fassung.FassungVom=2026-10-27&Abschnitt.Von=1&Abschnitt.Bis=5&Abschnitt.Typ=Paragraph&DokumenteProSeite=Twenty
+    → 20 Treffer
+       BVergG 2018: § 1, § 2, § 3, § 4, § 5
+       BVergGKonz 2018: § 1, § 2, § 3, § 4, § 5
+       BVergGVS 2012: § 1, § 2, § 3, § 4, § 5
+       SFBG: § 1, § 2, § 3, § 4, § 5
+
+[7] Andere Applikation: BGBl AUTHENTISCH (VergRechtG 2026, BGBl I 8/2026)
+    ?Applikation=BgblAuth&Titel=Vergaberechtsgesetz&DokumenteProSeite=Ten
+    [Anomalie: non-dict ref übersprungen: Data]
+    → 1 Treffer
+
+### ❌ WAS NICHT GEHT ###
+
+[N1] Phrase strikt adjazent: "direkte Vergabe" → 0 (Gesetz sagt 'Direktauftrag', § 10)
+    ?Applikation=BrKons&Suchworte=%22direkte+Vergabe%22&Index=97&Typ=BG&Fassung.FassungVom=2026-10-27&DokumenteProSeite=Ten
+    → 0 Treffer
+    → KEIN Fehler, sondern Präzision: Phrase existiert so nicht. AND-Variante bringt 2 Treffer.
+
+[N2] Kein Stemming: vergab (ohne Wildcard)
+    ?Applikation=BrKons&Suchworte=vergab&Index=97&Typ=BG&Fassung.FassungVom=2026-10-27&DokumenteProSeite=Ten
+    → 0 Treffer
+
+[N3] Kein Fuzzy/Tippfehler-Toleranz: 'Bidergemeinschaft' (verdrehtes i/e)
+    ?Applikation=BrKons&Suchworte=Bidergemeinschaft&Index=97&Typ=BG&Fassung.FassungVom=2026-10-27&DokumenteProSeite=Ten
+    → 0 Treffer
+
+[N4] Titel-Suche unzuverlässig: Titel=Kartellvergabegesetz (Gesetz existiert!)
+    ?Applikation=BrKons&Titel=Kartellvergabegesetz&DokumenteProSeite=Ten
+    → 0 Treffer
+
+[N5] Relevance-Ranking: Sortierung.SortedByColumn=Relevanz (gibt es nicht)
+    ?Applikation=BrKons&Suchworte=Bietergemeinschaft&Sortierung.SortedByColumn=Relevanz&Sortierung.SortDirection=Descending&DokumenteProSeite=Ten
+
+[N6] Mehr als 100 pro Seite: DokumenteProSeite=TwoHundred
+    ?Applikation=BrKons&Suchworte=Vergabe&DokumenteProSeite=TwoHundred
+    → erlaubt nur Ten/Twenty/Fifty/OneHundred
+
+[N7] Keine Snippets/Highlights/Score im Response (Beweis aus [1])
+    Felder eines Treffers: ['apa', 'kurz', 'nr', 'xml']
+    → kein Feld mit Highlight/Snippet/Score — Kontext nur per Nachladen des §-Dokuments
+
+[N8] Rate-Limit (nicht live getestet, Vorgabe aus OGD-FAQ):
+    max 0,5 req/s, keine Parallelschlüsse; Massendownload nur 20–05 Uhr + Anmeldung ris.it@bka.gv.at
+
+### 🎁 BONUS: §-Volltext nachladen (XML) aus Treffer [1] ###
+    GET https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276078/NOR40276078.xml
+    → 36457 Bytes XML; Textprobe: itel Bundesvergabegesetz 2018 Kundmachungsorgan BGBl. I Nr. 65/2018 zuletzt geändert durch BGBl. I Nr. 8/2026 Typ BG §/Artikel/Anlage § 2 Inkrafttretensdatum 01.10.2026 Abkürzung BVergG 2018 Index 97 Öffentliches Auftragswesen Text Begriffsbestimmungen § 2. Im Geltungsbereich dieses Bundesgesetzes s…
+
+==============================================================================
+Ende. Details: experiments/spisniff/2026-10-27-ris-vergabe/README.md
