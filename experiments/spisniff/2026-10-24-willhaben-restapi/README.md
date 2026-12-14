@@ -58,6 +58,36 @@ Kategorie: `/restapi/v2/search/atz/seo/kaufen-und-verkaufen/marktplatz/{category
 
 Token-Cache: `~/.cache/willhaben-restapi-token.json` (bewusst außerhalb des Repos).
 
+## wh_reifen.py — Reifen-Tiefensuche (2026-10-28, für „4 Stk 215/65R16 98T Tiguan")
+
+Zweischichtiges, reusable Spezialmodul auf wh_api.py:
+
+1. **Suche**: mehrere Keyword-Varianten der Dimension (mit/ohne Index, mit/ohne Leerzeichen,
+   mit Fahrzeug kombiniert) → restapi-Suche → nach Anzeigen-ID dedupliziert.
+2. **Detail-Scrape je Kandidat**: Beschreibung aus `data-testid="ad-description-Beschreibung"`
+   (JSON-LD-Fallback), dann Analyse: normalisierte Dimension, Tragfähigkeits-/Speedindex,
+   **C-Variante-Warnung** (R16C = Transporter, passt NICHT auf Tiguan), **Satz-Erkennung**
+   („4 Stück/Stk/x", Kompletträder, Radsatz, Garnitur …) mit Beweis-String, Fahrzeug-Passung.
+
+```
+./wh_reifen.py 215/65R16 98T --auto tiguan --nur-saetze   # 4er-Sätze für Tiguan
+./wh_reifen.py 225/45R17 --auto golf --preis-max 400
+./wh_reifen.py 205/55R16 --json                          # maschinenlesbar
+./wh_reifen.py 215/65R16 --keine-details                 # nur Suche, schnell
+```
+
+Output-Report: Relevanz-Sortierung (Auto-Treffer > Satz > Dimensions-Treffer > Preis),
+Preis-Statistik (min/median/max), Flags je Anzeige (SATZ(beweis), C-Variante!, andere Dim).
+
+Smoke: `smoke_wh_reifen.py` (5 Unit-Tests, kein Netz) — Normalisierung, Index-Parsing,
+Keyword-Varianten, Satz-/C-Erkennung. Läuft im Repo-Smoke mit.
+
+**Live-Befund 2026-10-28 (215/65R16 98T Tiguan, 4 Stk):** 30 Anzeigen, 21 Sätze erkannt,
+Median 189 €. Beste 4er-Passungen: Tiguan Winterkompletträder 199 € (Kainbach, 2×),
+neuwertig 4×215/65R16 250 € (Wr. Neustadt, Hankook+Continental 6–6,5 mm), Semperit
+Speedgrip 5 inkl. Felgen 360 € (Innsbruck), 4 Stück Alpin 7 inkl. Felgen 399 € (Dobersberg).
+Achtung C-Fallen: Goodyear Ultra Grip Cargo 109/107T (T5/T6!) und alle R16C-Angebote.
+
 ## Offen
 
 - **Jobs (Vertical 1): `atz/1/*` → 500** auf allen Varianten (searchId 1 + 3, mit/ohne
