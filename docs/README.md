@@ -27,13 +27,16 @@ Reference docs for the APISniffer pack. Generic, reusable across targets.
 
 ## Scraper-Skill installieren (andere Maschinen, auch headless)
 
-Der Skill liegt in `.agents/skills/scraper/` und wird über die `package.json` (`pi.skills`) als Pi-Paket verteilt:
+Der Skill liegt in `.agents/skills/scraper/`. Auf anderen Maschinen als Einzel-Skill über die skills-CLI — dieselbe Route, die skillbert für Fremd-Skills nutzt:
 
 ```bash
-pi install git:github.com/devskale/apisniffer     # global; Update: pi update --extensions
+npx -y skills@latest add devskale/apisniffer -g -y     # nach ~/.agents/skills/scraper
+skillbert source-register scraper devskale/apisniffer   # Update-Pfad: skillbert update scraper
 ```
 
-Alternativen: Repo klonen und pi darin starten (Skill wirkt projektlokal, einmal Trust bestätigen) oder nur den Skill verlinken — `ln -s <repo>/.agents/skills/scraper ~/.agents/skills/scraper`. Check: `/skill:scraper`.
+Danach ist er für skillbert ein normaler Skill (`list`/`why`/`enable`/`disable`/`share`), und pi lädt ihn in jedem Projekt. Check: `/skill:scraper`.
+
+Alternativen: `pi install git:github.com/devskale/apisniffer` lädt das ganze Repo als Pi-Paket (`package.json` → `pi.skills`) — das sieht skillbert nicht, es kennt nur Pakete mit `skills/`-Ordner und Filter-Eintrag. Oder Repo klonen und pi darin starten (Skill wirkt projektlokal, einmal Trust bestätigen).
 
 Headless (Linux-Server, CI): Stufe 1–2c brauchen nur `curl`, `python3` + `curl_cffi` und `node`. Stufe 3 läuft dort ohne `surf`/`chrome-autoallow` über `chrome-devtools-mcp --headless` (`--isolated` für Wegwerf-Profil, `--userDataDir` für Login-State) oder `nodriver`; Rezepte und IP-/Headless-Fallen: `.agents/skills/scraper/references/transport.md`, Abschnitt „Stufe 3 (headless)“.
 
