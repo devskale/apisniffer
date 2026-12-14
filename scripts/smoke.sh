@@ -148,6 +148,28 @@ if getattr(ryanair, "GREEK_ISLANDS", None) != airports.GREEK_ISLANDS:
 print("OK  IATA Single-Source (ryanair.GREEK_ISLANDS == airports.GREEK_ISLANDS)")
 PYEOF
 
+# ---- 4b. Secret-Hygiene: Cookie-/Token-Werte in getrackten Captures ---------
+# Zwei Klassen, zwei Instanzen. secret_scan.py deckt ab, was beim Sniffen in
+# Captures landet (Sitzungs-Cookies, Authorization-Header, JWTs, App-Tokens).
+# gitleaks (strukturierte Credentials) ist optional — wo installiert, prüft es
+# den Index (pre-commit): brew install gitleaks.
+if python3 scripts/secret_scan.py > /tmp/smoke_secrets.log 2>&1; then
+  ok "secret-scan (keine Cookie-/Token-Werte getrackt)"
+else
+  bad "secret-scan — Captures redigieren (scripts/secret_scan.py)"
+  grep -v '^secret-scan' /tmp/smoke_secrets.log | head -10
+fi
+if command -v gitleaks > /dev/null 2>&1; then
+  if gitleaks git --staged --redact --no-banner > /tmp/smoke_gitleaks.log 2>&1; then
+    ok "gitleaks (Index sauber)"
+  else
+    bad "gitleaks — Credentials im Index"
+    grep -v '^$' /tmp/smoke_gitleaks.log | tail -12
+  fi
+else
+  step "SKIP gitleaks (nicht installiert: brew install gitleaks)"
+fi
+
 # ---- 6. Netzwerk-Canary (optional) -----------------------------------------
 if [ "$SKIP_NET" = "--skip-network" ]; then
   step "SKIP Netzwerk-Canaries (--skip-network)"

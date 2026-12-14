@@ -1,2 +1,10 @@
 __pycache__/
 *.pyc
+.DS_Store
+# lokale Repo-Links: Symlinks auf andere Klone, maschinenspezifisch
+.links/
+.work
+# fremder Download, nicht unsere Arbeit: RIS-API-Doku samt kommerzieller Kendo-JS (10 MB)
+experiments/spisniff/2026-10-27-ris-vergabe/specs/
+# heruntergeladenes Scribd-Dokument + Seitenscans (94 MB, Urheberrecht) — nur lokal
+experiments/spisniff/2026-11-19-scribd/raw/
