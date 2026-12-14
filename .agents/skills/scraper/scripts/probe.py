@@ -52,7 +52,7 @@ VALUE_KEYS = {"price", "value", "amount", "fares", "results", "items", "data",
               "content", "entries", "flights", "offers", "products"}
 OK_CODES = {0, "0", 200, "200", "ok", "OK"}
 CHALLENGE_CLASSES = {"Cloudflare", "Interstitial", "Kasada", "HUMAN/PerimeterX",
-                     "DataDome", "Captcha"}
+                     "DataDome", "Captcha", "JS-Shell"}
 
 
 def clip(s, n=120):
@@ -128,6 +128,12 @@ def analyze(status, ctype, headers, body, cookie_names):
     title = re.search(r"<title[^>]*>(.*?)</title>", text, re.S | re.I)
     if title:
         out["title"] = clip(title.group(1).strip(), 80)
+    elif status == 200 and "html" in out["ctype"] and "<script" in text:
+        # 200 mit nur einem (obfuskierten) Inline-Script: Challenge-Loader, keine Seite
+        # (Temu 2026-12-14: 2,9 KB ohne Titel und Text — sah für die Sonde grün aus)
+        visible = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>", " ", text).split()
+        if len(visible) < 3:
+            out["markers"].append("JS-Shell (inline script, no title, no visible text)")
     if "json" in out["ctype"] or text.lstrip()[:1] in "{[":
         try:
             out["json"] = json_shape(json.loads(text))
