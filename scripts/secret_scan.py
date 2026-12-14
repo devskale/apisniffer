@@ -93,7 +93,12 @@ def main(argv):
     if args:
         files = list(iter_files(args))
     elif flags == ["--staged"] or flags == ["--uncommitted"] or not flags:
-        files = git_files(flags[0] if flags else "--tracked")
+        try:
+            files = git_files(flags[0] if flags else "--tracked")
+        except subprocess.CalledProcessError as e:
+            print(f"FEHLER kein git-repo (git {e.cmd[1]}: exit {e.returncode}) — Pfade explizit angeben",
+                  file=sys.stderr)
+            return 2
     else:
         print(__doc__, file=sys.stderr)
         return 2
