@@ -9,6 +9,7 @@ Deckt ab:
 - Determinismus bei Preisgleichheit ('same' gewinnt)
 - Cache-Roundtrip (kein Zweit-Call)
 - month_list / Datums-Fenster-Logik
+- Retro 2026-11-19: Mixed nur auf der GLEICHEN Route (kein Rückflug ab fremdem Ziel)
 """
 import os
 import sys
@@ -78,6 +79,18 @@ def test_mixed_true_when_other_airline_cheaper():
     assert r.get("back_airline") == "wizz", r
     assert r["total"] == 82.52 + 35.65, r
     print("OK  explore: MIX bei echt gemischter, günstigerer Rückleg")
+
+
+def test_mixed_only_on_same_route():
+    """Retro 2026-11-19: ein Rückflug ab einem FREMDEN Ziel ist kein
+    Mixed-Kandidat (BTS→EVN mit Rückflug LCA→BTS)."""
+    explore.day_map = _fake_map({
+        ("ryanair", "BTS", "EVN"): {"2026-10-24": 300.00},
+        ("wizz", "LCA", "BTS"): {"2026-10-26": 20.00},   # Rück ab LCA, nicht EVN
+    })
+    rows = explore.weekends(["BTS"], ["EVN", "LCA"], ["2026-10"], 5, 0, (1, 4))
+    assert rows == [], f"Rückflug ab fremdem Ziel als MIX gewertet: {rows}"
+    print("OK  explore: Rückflug ab fremdem Ziel ist kein MIX-Kandidat")
 
 
 def test_month_list():

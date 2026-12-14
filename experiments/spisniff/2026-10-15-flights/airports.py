@@ -57,4 +57,26 @@ MED = ["NAP", "FCO", "PMO", "PSA", "AHO", "CTA",  # Italien
 # routes.py, explore.py importieren von hier; keine zweite Kopie).
 GREEK_ISLANDS = [a for a in GREECE if a not in ("ATH", "SKG")]
 
-GROUPS = {"greece": GREECE, "summer": SUMMER_LEISURE, "city": CITY, "med": MED}
+# Hidden Gems — weniger bekannte, aber interessante Ziele (Adria/Balkan,
+# Klein-Italien, Nord-Griechenland, kleine Ägäis-Inseln, Dodekanes).
+# Route-Existenz via `explore.py discover` klären — viele sind ab BTS/VIE tot.
+HIDDEN = [
+    "TIA", "TIV", "DBV", "SPU", "ZAD", "PUY", "RJK",   # Balkan/Adria
+    "PMF", "AHO", "CAG",                                # Klein-Italien
+    "KVA", "PVK", "VOL",                                 # Nord-Griechenland
+    "JTY", "SMI", "MJT", "LRS", "JKH", "JIK",            # kleine Ägäis-Inseln
+    "AOK", "AXD", "KZS",                                 # Dodekanes
+]
+
+# Exotic — Fern-/Nischen-Ziele, die Wizz/Ryanair evtl. ab VIE fliegen
+# (Georgien/Armenien, Naher Osten, Nordafrika, Atlantik). Route-Existenz
+# via `explore.py discover` klären — vermutlich Mischung aus live und tot.
+EXOTIC = [
+    "KUT", "TBS", "EVN",          # Georgien / Armenien
+    "AMM", "TLV", "AUH",          # Jordanien / Israel / VAE
+    "RAK", "AGA", "FEZ", "TNG",  # Marokko
+    "OPO", "FNC",                  # Porto / Madeira
+]
+
+GROUPS = {"greece": GREECE, "summer": SUMMER_LEISURE, "city": CITY, "med": MED,
+          "hidden": HIDDEN, "exotic": EXOTIC}

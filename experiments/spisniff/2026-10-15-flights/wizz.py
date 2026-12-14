@@ -53,6 +53,25 @@ CANARY = ("BTS", "LTN")  # known-good Wizz-Route ab BTS
 CANARY_DAYS_AHEAD = 21
 
 
+def _real_eur(flight: dict):
+    """EUR-Betrag eines timetable-Eintrags, wenn es ein ECHTER Preis ist — sonst None.
+
+    Retro 2026-11-19: "checkPrice"-Einträge tragen amount 0.0 (der echte
+    Preis steckt in originalPrice), und GBP-Preise (LGW-Routen) wurden als
+    EUR gecacht. Canary und Kalender teilen diese EINE Regel — ein Canary,
+    der Placeholder akzeptiert, wäre bei leerem Kalender grün.
+    """
+    price = flight.get("price") or {}
+    amount = price.get("amount")
+    if (flight.get("priceType") == "checkPrice"
+            or price.get("currencyCode") != "EUR"
+            or isinstance(amount, bool)
+            or not isinstance(amount, (int, float))
+            or amount <= 0):
+        return None
+    return amount
+
+
 class WizzSession:
     def __init__(self, timeout: int = 40):
         self.timeout = timeout
@@ -141,16 +160,16 @@ class WizzSession:
             return out
         per_day = {}
         for f in res.get("flights", []):
-            price = (f.get("price") or {}).get("amount")
-            if price is None:
+            eur = _real_eur(f)
+            if eur is None:
                 continue
             for d in f.get("departureDates", []):
                 day = d[:10]
                 if not day.startswith(month):
                     continue
                 cur = per_day.get(day)
-                if cur is None or price < cur["eur"]:
-                    per_day[day] = {"eur": price, "dep": d[11:16]}
+                if cur is None or eur < cur["eur"]:
+                    per_day[day] = {"eur": eur, "dep": d[11:16]}
         days = sorted(per_day.items())
         out.update({"priced_days": len(days),
                     "fares": [{"day": d, **v} for d, v in days]})
@@ -166,17 +185,15 @@ class WizzSession:
         Wichtig (Retro 2026-10-20): der alte Canary.acceptierte 200 *und* 400
         und war damit IMMER grün — auch bei toter Session. Ein Canary, der
         nicht rot werden kann, tarnt WAF-/Session-Ausfälle als „keine Route".
-        Kriterium jetzt: 200 + mind. 1 Flug + Preis > 0.
+        Kriterium jetzt: 200 + mind. 1 Flug mit ECHTEM EUR-Preis (siehe
+        _real_eur — dieselbe Regel wie calendar()).
         """
         self._ensure()
         day = (dt.date.today() + dt.timedelta(days=CANARY_DAYS_AHEAD)).isoformat()
         res = self.timetable(CANARY[0], CANARY[1], day, day)
         if res["status"] != 200:
             return False
-        for f in res.get("flights", []):
-            if (f.get("price") or {}).get("amount"):
-                return True
-        return False
+        return any(_real_eur(f) is not None for f in res.get("flights", []))
 
 
 def scan(dep: str, month: str, airports: list, pause: float = 0.5):

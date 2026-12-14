@@ -173,10 +173,14 @@ def weekends(origins, dests, months, out_wd, back_wd, span=(1, 4), refresh=False
                     continue
                 # Rück: gleiche Airline gleiche Route (normal)
                 cands = [("same", rm.get(b.isoformat()))]
-                # Mixed: andere Airline
-                for (a2, _, _), rm2 in rev.items():
+                # Mixed: andere Airline, aber GLEICHE Route (dep-arr fix).
+                # (Retro 2026-11-19: der alte Loop iterierte über ALLE
+                # rev-Entries — Rückflüge ab FREMDEN Zielen wurden als
+                # Mixed-Kandidaten gewertet, z.B. BTS-EVN mit Rück ab LCA.)
+                for a2 in ("ryanair", "wizz"):
                     if a2 != airline:
-                        cands.append((a2, rm2.get(b.isoformat())))
+                        cands.append((a2, rev.get((a2, dep, arr), {}).get(
+                            b.isoformat())))
                 # GLEICHSTAND: das gewählte Kandidaten-Objekt entscheidet,
                 # nicht der Preis-Vergleich (Retro 2026-10-20: bei
                 # identischem Preis wurde MIX gemeldet, obwohl derselbe
@@ -194,6 +198,44 @@ def weekends(origins, dests, months, out_wd, back_wd, span=(1, 4), refresh=False
                     "back_airline": None if tag == "same" else tag,
                 })
     return sorted(results, key=lambda x: x["total"])
+
+
+# ---------------------------------------------------------------- discover
+
+
+def discover(origins, dests, months, refresh=False):
+    """Route-Existenz + Min-Preise pro Origin×Ziel×Monat (cache-first).
+
+    Antwortet die Frage: welche der Ziele sind ab welchem Origin wirklich
+    erreichbar (priced_days > 0) — und was kostet der günstigste Tag?
+    Resumable: 503-Cooldowns werden als Skip vermerkt, Cache wächst weiter.
+    """
+    rows = []
+    for airline in ("ryanair", "wizz"):
+        for dep in origins:
+            for arr in dests:
+                if dep == arr:
+                    continue
+                for m in months:
+                    try:
+                        cal = _cal_cached(airline, dep, arr, m, refresh)
+                    except RuntimeError as e:  # Wizz 503 Cooldown
+                        print(f"cooldown {airline} {dep}-{arr} {m}: später",
+                              file=sys.stderr)
+                        continue
+                    except Exception as e:
+                        print(f"skip {airline} {dep}-{arr} {m}: {str(e)[:60]}",
+                              file=sys.stderr)
+                        continue
+                    priced = {d: p for d, p in cal.items() if p}
+                    if priced:
+                        day, eur = min(priced.items(), key=lambda kv: kv[1])
+                        rows.append({
+                            "airline": airline, "route": f"{dep}-{arr}",
+                            "month": m, "priced_days": len(priced),
+                            "min_day": day, "min_eur": eur,
+                        })
+    return sorted(rows, key=lambda r: (r["route"], r["month"], r["min_eur"]))
 
 
 # ---------------------------------------------------------------- cli
@@ -223,6 +265,12 @@ def main():
     w.add_argument("--span", default="1-4", help="Nächte-Spanne out→back")
     w.add_argument("--top", type=int, default=15)
     w.add_argument("--refresh", action="store_true")
+    d = sub.add_parser("discover", help="Route-Existenz + Min-Preise")
+    d.add_argument("from_month"); d.add_argument("to_month")
+    d.add_argument("--origins", default="BTS,VIE")
+    d.add_argument("--dests", default="hidden")
+    d.add_argument("--refresh", action="store_true")
+    d.add_argument("--json", action="store_true")
     a = p.parse_args()
 
     init_sessions()
@@ -260,6 +308,25 @@ def main():
                 if om: parts.append(f"Hin {a.out} €{min(om):.2f}")
                 if rm: parts.append(f"Rück {a.back} €{min(rm):.2f}")
                 print(f"{arr:6} nur 1 Leg: {', '.join(parts)}")
+    elif a.cmd == "discover":
+        months = month_list(a.from_month, a.to_month)
+        print(f"discovering {len(origins)} origins × {len(dests)} Ziele × "
+              f"{len(months)} Monate × 2 Airlines…\n", file=sys.stderr)
+        rows = discover(origins, dests, months, a.refresh)
+        if a.json:
+            print(json.dumps(rows, indent=2))
+        else:
+            # kompakte Tabelle: pro Route+Monat die beste Airline
+            best = {}
+            for r in rows:
+                key = (r["route"], r["month"])
+                if key not in best or r["min_eur"] < best[key]["min_eur"]:
+                    best[key] = r
+            for (route, m), r in sorted(best.items(),
+                                         key=lambda kv: kv[1]["min_eur"]):
+                print(f"{route:9} {m} {r['min_day']} "
+                      f"€{r['min_eur']:>6.2f} ({r['priced_days']} Tage) "
+                      f"[{r['airline']}]")
     else:
         o_wd, b_wd = [WD[x] if x.isalpha() else int(x)
                       for x in a.pattern.lower().split("-")]
