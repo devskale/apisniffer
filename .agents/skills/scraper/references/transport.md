@@ -45,11 +45,44 @@ if (!sandbox.document.cookie) process.exit(1);
 console.log(sandbox.document.cookie);
 ```
 
-Parse the `name=value` pair out of stdout and call `s.cookies.set(name, value, domain=".target.example")` on the `curl_cffi` session. Worked example: `experiments/spisniff/scripts/firmenabc_solver.js`.
+Parse the `name=value` pair out of stdout and call `s.cookies.set(name, value, domain=".target.example")` on the `curl_cffi` session. Worked example: `<repo>/experiments/spisniff/scripts/firmenabc_solver.js`.
 
-## Stufe 3a — `surf` (real macOS Chrome session, background-safe)
+## Stufe 3 (headless) — Linux server, CI, no desktop
 
-First choice on macOS for logged-in sessions, cookie-auth, and JS challenges.
+On a headless machine `surf`, `chrome-autoallow` and the shared-Chrome rules do not apply (no AppleScript Chrome; the browser is yours alone). Rungs 1–2c work unchanged; for a browser context pick one of these:
+
+**A. Throwaway headless Chrome via Chrome DevTools MCP** — anonymous, no login state, profile removed after exit. Enough for JS challenges, server-minted tokens and network capture on sites that need no login:
+
+```json
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest", "--headless", "--isolated", "--workspaceRoots=/srv/work"]
+    }
+  }
+}
+```
+
+`npx` launches its own Chrome on first use — no `chrome-autoallow` wrapper, no consent dialog, no `--autoConnect`. A Chrome/Chromium binary must be installed; point `--executablePath` (or `--channel`) at it when the stable channel is not found. The MCP tool names and the sniffing sequence are the same as in Stufe 3b.
+
+**B. Logged-in headless Chrome** — keep a persistent profile instead of `--isolated`: `--userDataDir ~/.cache/scraper-chrome-profile`. Log in once (desktop session, VNC, or by starting the same profile non-headless under Xvfb) and attach instead of launching:
+
+```bash
+xvfb-run -a google-chrome --remote-debugging-port=9222 --user-data-dir ~/.cache/scraper-chrome-profile &
+# MCP: npx -y chrome-devtools-mcp@latest --browserUrl http://127.0.0.1:9222 --workspaceRoots=/srv/work
+```
+
+**C. Headless-first drivers** — `rodney` (CI forms/PDFs, persistent session, not stealth) or `nodriver` (CDP-stealth). Both drive a Chrome/Chromium binary on the box (`apt install chromium` or `google-chrome-stable`; `ROD_CHROME_BIN` when it is not auto-detected). `rodney js "<expression>"` and a page-context `fetch(..., {credentials:'include'})` give the same browser-context transport.
+
+**Headless caveats:**
+- **Headless is the most detectable browser shape.** If anonymous rung 3 still gets reputation `403`/`429`, run a real Chrome under `xvfb-run` (B) or move to `nodriver`/`Camoufox` before touching headers.
+- **Datacenter IPs are gated harder than home lines.** Cloud/CI egress is commonly rate-limited or banned outright (Geizhals `429 ban_id`), and no browser flavor fixes that — run such targets from the desktop or through a residential exit.
+- Hard dependencies are only `curl`, `python3` + `curl_cffi`, `node` (rung 2c) and `npx` (A/B); nothing in rungs 1–2c needs a GUI or a browser.
+
+## Stufe 3a — `surf` (desktop macOS: real Chrome session, background-safe)
+
+First choice on a desktop Mac for logged-in sessions, cookie-auth, and JS challenges.
 
 **Prerequisites:** Chrome ▸ View ▸ Developer ▸ *Allow JavaScript from Apple Events* (enabled in Chrome Beta; usually OFF in regular Chrome). Check with `surf doctor`. Note: `x.com`, Chrome app/PWA windows, and incognito tabs report JS-from-AppleScript as "turned off" even when enabled globally — pin a normal tab instead.
 
@@ -89,9 +122,9 @@ surf select reset
 
 ## Stufe 3b — Chrome DevTools MCP (live network capture + `evaluate_script`)
 
-Best for sniffing unknown XHR/fetch requests, reading HttpOnly cookies/headers, and running async `evaluate_script` directly.
+Best for sniffing unknown XHR/fetch requests, reading HttpOnly cookies/headers, and running async `evaluate_script` directly. The config below is the **desktop macOS** form that attaches to your logged-in Chrome Beta; on a headless machine use the launch config from *Stufe 3 (headless)*.
 
-**Config rule (all tiers):** `.mcp.json` and `~/.config/mcp/mcp.json` must both use `chrome-autoallow` — a plain `npx` or `--browserUrl` in project `.mcp.json` overrides global config and nobody clicks Chrome's once-per-run consent dialog:
+**Config rule (desktop, all tiers):** `.mcp.json` and `~/.config/mcp/mcp.json` must both use `chrome-autoallow` — a plain `npx` or `--browserUrl` in project `.mcp.json` overrides global config and nobody clicks Chrome's once-per-run consent dialog:
 
 ```json
 {
@@ -117,7 +150,7 @@ curl -s -D - http://localhost:9222/json/version | head -10
 2. Trigger the action or wait for load, then `chrome-devtools_list_network_requests` (`pageId`, `resourceTypes: ["xhr", "fetch"]`).
 3. `chrome-devtools_get_network_request` — `reqid` must be a **number**; pass `responseFilePath` / `requestFilePath` (inside `--workspaceRoots`) to write payloads to disk instead of bloating context.
 4. Replay or harvest tokens via `chrome-devtools_evaluate_script` (`credentials: 'include'`, return compact JSON or write to `filePath`).
-5. Close your page (`chrome-devtools_close_page`) or run `python3 scripts/cleanup_tabs.py --list` then `cleanup_tabs.py` after MCP rounds.
+5. Close the page you opened (`chrome-devtools_close_page` with your `pageId`). `<repo>/scripts/cleanup_tabs.py` closes **every** non-active tab (`--list` shows them first) — only on a browser that is yours alone.
 
 **Capture template via `fetch` hook** (when DevTools network list is noisy):
 ```js

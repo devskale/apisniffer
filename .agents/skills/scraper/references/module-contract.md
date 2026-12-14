@@ -1,6 +1,6 @@
 # Module Contract (apisniffer)
 
-Follow this contract when turning a verified API discovery into a reusable module under `experiments/spisniff/<YYYY-MM-DD>-<thema>/`.
+Follow this contract when turning a verified API discovery into a reusable module under `<repo>/experiments/spisniff/<YYYY-MM-DD>-<thema>/` (`<repo>` = the apisniffer repository; every path below is relative to its root).
 
 ## Directory layout
 

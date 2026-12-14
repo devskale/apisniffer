@@ -25,6 +25,18 @@ Reference docs for the APISniffer pack. Generic, reusable across targets.
 | **Camoufox** | Fingerprint-lastige Ziele (Cloudflare Turnstile, DataDome) |
 | **Chrome DevTools MCP** | Live-Traffic-Sniffing im Chrome Beta, evaluate_script, Netzwerk-Inspect |
 
+## Scraper-Skill installieren (andere Maschinen, auch headless)
+
+Der Skill liegt in `.agents/skills/scraper/` und wird über die `package.json` (`pi.skills`) als Pi-Paket verteilt:
+
+```bash
+pi install git:github.com/devskale/apisniffer     # global; Update: pi update --extensions
+```
+
+Alternativen: Repo klonen und pi darin starten (Skill wirkt projektlokal, einmal Trust bestätigen) oder nur den Skill verlinken — `ln -s <repo>/.agents/skills/scraper ~/.agents/skills/scraper`. Check: `/skill:scraper`.
+
+Headless (Linux-Server, CI): Stufe 1–2c brauchen nur `curl`, `python3` + `curl_cffi` und `node`. Stufe 3 läuft dort ohne `surf`/`chrome-autoallow` über `chrome-devtools-mcp --headless` (`--isolated` für Wegwerf-Profil, `--userDataDir` für Login-State) oder `nodriver`; Rezepte und IP-/Headless-Fallen: `.agents/skills/scraper/references/transport.md`, Abschnitt „Stufe 3 (headless)“.
+
 ## Experiments
 
 Live-Experimente (mit Captures, Solvern, Befunden) leben in

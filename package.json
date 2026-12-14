@@ -1,0 +1,9 @@
+{
+  "name": "apisniffer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Discover, validate, and document HTTP APIs from live browser traffic. Installs the `scraper` skill (Transport-Leiter probe + recipes) as a Pi package.",
+  "pi": {
+    "skills": ["./.agents/skills/scraper"]
+  }
+}
